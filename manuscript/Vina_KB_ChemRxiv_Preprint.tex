@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.2cm]{geometry}
+\usepackage[margin=2.1cm]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
@@ -9,6 +9,7 @@
 \usepackage{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{listings}
+\usepackage{array}
 
 \hypersetup{
   colorlinks=true,
@@ -25,63 +26,168 @@
   breaklines=true
 }
 
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
 \title{\textbf{Vina-KB: A Portable Physics-Informed Extension of AutoDock Vina with Soft-Core Post-Optimization and Conformal Failure Abstention --- Open Benchmarks and Call for Community Forks}}
 
-\author{[Author Name(s) to be completed before ChemRxiv submission]\\
-\small [Department / Institution, City, Country]\\
-\small Corresponding Author: \texttt{[email@institution.edu]} \quad|\quad Code: \url{https://github.com/euzebiogb/VINA_KB}}
+\author{
+  Euz\'ebio Guimar\~aes Barbosa$^{1,*}$\\
+  \small $^{1}$Laborat\'orio de Qu\'imica Farmac\^eutica Computacional (LABQFC), Departamento de Farm\'acia (FAR),\\
+  \small Universidade Federal do Rio Grande do Norte (UFRN), Natal, RN, Brazil\\
+  \small ORCID: \href{https://orcid.org/0000-0002-7685-9618}{0000-0002-7685-9618} \quad|\quad
+  Lattes CV: \href{http://lattes.cnpq.br/3197108792266393}{3197108792266393}\\
+  \small $^{*}$Corresponding Author: \texttt{[corresponding-email@ufrn.br --- confirm before ChemRxiv upload]}\\
+  \small Open-Source Repository: \url{https://github.com/euzebiogb/VINA_KB} (Apache-2.0)
+}
 
-\date{Preprint --- December 2026}
+\date{ChemRxiv Preprint --- December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Classical empirical molecular docking remains the workhorse of structure-based virtual screening, yet suffers from three coupled bottlenecks: isotropic grid potentials that miss directional interaction physics, post-docking steric clashes or strained geometries failing modern PoseBusters validity checks, and lack of calibrated uncertainty estimates to flag intractable (``all-fail'') complexes. Here we present \textbf{Vina-KB}, an open-source C++14 and Python extension of AutoDock Vina 1.1.2 integrating: (i) enhanced multimodal search via MAP-Elites behavioral archives, Stein Variational Gradient Descent (SVGD) repulsion, correlated CMA crankshaft moves, and crystallographic B-factor Wasserstein distributionally robust optimization (DRO); (ii) directional hydrogen-bonding, weak C--H$\cdots$O/N polarization, $\pi$-stacking, $\sigma$-hole halogen, salt-bridge, Sinkhorn Optimal Transport pocket matching, and Anisotropic Network Model Linear Response Theory (ANM-LRT) rescoring (\texttt{V2.1 HF}); (iii) a fast ($\sim 264$~ms), zero-leakage two-stage soft-core repulsion $\rightarrow$ tethered MMFF94s post-optimization layer (\texttt{V8a}); (iv) native C++ \texttt{Vinardo} and \texttt{--soft\_repulsion} support (\texttt{V8b}); and (v) a conformal risk-control abstainer (\texttt{V7-Online}) calibrated on pocket, ligand, and Stage-1 funnel descriptors. Under strict zero-leakage temporal and sequence-disjoint curation (\texttt{Train-Pre2020}, $N=158$; calibration \texttt{Bank 4}, $N=50$), blind evaluation on \texttt{PoseBusters} ($N=227$; 94.3\% novel UniProts) elevates physically valid hit recovery (\texttt{PB-Valid \& <= 2.0~\AA}) from \textbf{64.3\%} (vanilla Vina 1.1.2) and \textbf{68.7\%} (\texttt{V4-S1}) to \textbf{76.7\%} (\texttt{V8a}, $+12.4$~pp over vanilla Vina; $+18/-0$ paired improvements over \texttt{V4-S1}, McNemar $p=7.63\times 10^{-6}$), while increasing total \texttt{PB-Valid} from \textbf{84.6\% to 98.7\%} ($p=4.66\times 10^{-10}$) at a median runtime of $7.0$~s versus $8.3$~s for vanilla Vina. On unseen low-homology ChEMBL virtual screening (6 targets $<35\%$ sequence identity, $N=1{,}140$ ligands), \texttt{V4-S1} boosts \texttt{EF 1\%} by \textbf{+60.0\%} ($4.22$ vs.\ $2.64$) and \texttt{BEDROC($\alpha=80.5$)} by \textbf{+33.5\%} ($0.4545$ vs.\ $0.3404$). Moreover, \texttt{V7-Online} detects all-fail complexes with \textbf{AUROC = 0.871} on blind \texttt{PoseBusters} (\textbf{95.7\%} selective Top-1 accuracy at $51.1\%$ coverage) and \textbf{0.860} on \texttt{Bank 1} ($N=30$). We transparently report negative results as well: intra-Vina routing ties \texttt{V4-S1}, coarse backbone-only rescoring and local OpenMM sidechain relaxation ($40/40$ parameterized) do not surpass Top-1 accuracy, and Apo pockets with $<2.0$~\AA{} clashes (\texttt{Bank 2-40}, $N=40$) yield $17.5\%$ Top-1 even though the multi-engine Top-20 pool already contains $\le 2.0$~\AA{} poses in \textbf{94.7\%} (\texttt{PoseBusters}) and \textbf{52.5\%} (\texttt{Bank 2-40}) of complexes. All code compiles CPU-only by default (optional AMD ROCm HIP GPU acceleration) and is openly released at \url{https://github.com/euzebiogb/VINA_KB} for community testing and forks.
+Classical empirical molecular docking remains the workhorse of structure-based virtual screening, yet suffers from three coupled bottlenecks: isotropic grid potentials that omit directional interaction physics, post-docking steric clashes or strained geometries failing modern PoseBusters checks, and an absence of calibrated uncertainty abstention to isolate intractable (``all-fail'') complexes. Here we present \textbf{Vina-KB}, a C++14 and Python derivative of AutoDock Vina 1.1.2 integrating: (i) enhanced multimodal search (MAP-Elites behavioral archives, Stein Variational Gradient Descent repulsion, correlated CMA crankshaft moves, B-factor Wasserstein distributionally robust optimization, and 7-state Anisotropic Network Model LogSumExp grids); (ii) 3D directional hydrogen bonding, weak C--H$\cdots$O/N polarization, $\pi$-stacking, $\sigma$-hole halogen, salt-bridge, buried polar balance, Sinkhorn Optimal Transport pocket matching, and ANM Linear Response Theory induced-fit rescoring (\texttt{V2.1 HF}); (iii) a fast ($\sim 264$~ms), zero-leakage two-stage soft-core repulsion $\rightarrow$ tethered MMFF94s post-optimization filter (\texttt{V8a}); (iv) native C++ \texttt{Vinardo} and \texttt{--soft\_repulsion} support (\texttt{V8b}); and (v) a conformal risk-control failure abstainer (\texttt{V7-Online}) trained across 82 pocket, ligand, and Stage-1 funnel descriptors. Under strict zero-leakage pre/post-2020 splits (\texttt{Train-Pre2020}, $N=158$; calibration \texttt{Bank 4}, $N=50$), blind evaluation on \texttt{PoseBusters} ($N=227$; 94.3\% novel UniProt accessions) raises physically valid hit recovery (\texttt{PB-Valid \& <= 2.0~\AA}) from \textbf{64.3\%} (vanilla Vina 1.1.2) and \textbf{68.7\%} (\texttt{V4-S1}) to \textbf{76.7\%} (\texttt{V8a}, $+12.4$~pp over vanilla Vina; $+18/-0$ over \texttt{V4-S1}, McNemar $p=7.63\times 10^{-6}$) and lifts total \texttt{PB-Valid} from \textbf{84.6\% to 98.7\%} ($p=4.66\times 10^{-10}$) at $7.0$~s median runtime versus $8.3$~s for vanilla Vina. On unseen low-homology ChEMBL virtual screening (6 targets $<35\%$ sequence identity, $N=1{,}140$ ligands), \texttt{V4-S1} raises \texttt{EF 1\%} by \textbf{+60.0\%} ($4.22$ vs.\ $2.64$) and \texttt{BEDROC($\alpha=80.5$)} by \textbf{+33.5\%} ($0.4545$ vs.\ $0.3404$). Moreover, \texttt{V7-Online} isolates all-fail complexes with \textbf{AUROC = 0.871} on blind \texttt{PoseBusters} (\textbf{95.7\%} selective Top-1 accuracy at $51.1\%$ coverage) and \textbf{AUROC = 0.860} on \texttt{Bank 1} ($N=30$). Negative results are reported transparently: intra-Vina routing ties \texttt{V4-S1}, coarse backbone-only rescoring and local OpenMM sidechain relaxation ($40/40$ parameterized) do not surpass Top-1 accuracy, and Apo pockets with $<2.0$~\AA{} clashes (\texttt{Bank 2-40}, $N=40$) remain hard ($17.5\%$ Top-1), even though the multi-engine Top-20 pool already contains $\le 2.0$~\AA{} poses in \textbf{94.7\%} (\texttt{PoseBusters}) and \textbf{52.5\%} (\texttt{Bank 2-40}) of cases. Development was directed under human scientific supervision assisted by \textbf{Orchestrator Gemini 4 Neon} (Google Antigravity), documented per Portaria CAPES n\textsuperscript{\underline{o}}~494/2026 and Portaria CNPq n\textsuperscript{\underline{o}}~2.664/2026. All code compiles CPU-only by default at \url{https://github.com/euzebiogb/VINA_KB}.
 \end{abstract}
 
 \section{Introduction}
-Empirical docking tools such as AutoDock Vina \cite{trott2010autodock} and Vinardo \cite{quiroga2016vinardo} underpin high-throughput structure-based virtual screening. However, classical grid scoring relies on spherically symmetric distance potentials that omit three-dimensional hydrogen-bond directionality, weak polarized C--H$\cdots$O/N interactions \cite{ferreiradefreitas2017systematic,nittinger2017large}, $\pi$-stacking, $\sigma$-hole halogens, and global pharmacophore transport. Furthermore, as established by \texttt{PoseBusters} \cite{buttenschoen2024posebusters}, docking pipelines often emit steric clashes or distorted geometries even on low-RMSD poses. Simultaneously, dataset audits \cite{li2023leak,wang2025workflow,graber2025resolving} demonstrate that random splits inflate perceived accuracy via protein-family memorization, motivating strict temporal and sequence-disjoint benchmarks.
+Empirical docking tools such as AutoDock Vina \cite{trott2010autodock} and Vinardo \cite{quiroga2016vinardo} remain foundational for structure-based drug design and high-throughput virtual screening because grid-interpolated affinity maps enable millisecond-scale pose scoring per orientation on conventional CPUs. Nevertheless, classical grid-based docking continues to suffer from three deeply intertwined structural and statistical weaknesses that constrain real-world reliability in prospective medicinal chemistry.
 
-In Vina-KB, we integrate diversity-preserving global search (MAP-Elites \cite{mouret2015illuminating}, SVGD \cite{liu2016stein}, CMA-ES \cite{hansen2016cma}), Wasserstein DRO \cite{mohajerin2018data} thermal smoothing, Sinkhorn Optimal Transport \cite{cuturi2013sinkhorn,cuturi2014fast}, Linear Response Theory \cite{ikeguchi2005protein}, derivative-free multifidelity refinement \cite{march2012provably,peherstorfer2018survey}, two-stage soft-core MMFF94s geometry cleanup \cite{halgren1996merck}, and Conformal Risk Control \cite{angelopoulos2024conformal,angelopoulos2022learn,jang2026compute,hao2026confdock} into a unified, portable C++/Python platform.
+First, standard Vina constructs receptor maps exclusively from spherically symmetric pairwise terms---attractive Gaussians, quadratic steric walls, isotropic hydrophobic rewards, and distance-only hydrogen-bond envelopes. Although rapid to evaluate, isotropic pairwise potentials neglect the three-dimensional angular constraints that govern biomolecular recognition: donor--acceptor orbital alignment in strong hydrogen bonds, weak polarized C--H$\cdots$O/N interactions \cite{ferreiradefreitas2017systematic,nittinger2017large}, coplanar or T-shaped $\pi$-$\pi$ ring stacking geometry, directional halogen $\sigma$-holes, electrostatic salt-bridge complementarity, and global shape correspondence across the entire binding cavity. Consequently, empirical engines frequently generate native poses among top-ranked candidates while assigning the Top-1 position to a misoriented decoy.
 
-\section{Theory and Implementation (\texttt{V0} $\rightarrow$ \texttt{V8c})}
-\subsection{Search, B-Factor DRO, and Native \texttt{V2.1 HF} Scoring}
-Global Monte Carlo workers maintain MAP-Elites behavioral niches \cite{mouret2015illuminating}, inter-chain SVGD repulsion \cite{liu2016stein}, and correlated crankshaft moves \cite{hansen2016cma}. Receptor grid population incorporates a 3-point Wasserstein DRO quadrature scaled by atomic thermal uncertainty $\sigma_a = \sqrt{B_a/(8\pi^2)}$ via \texttt{--dro\_bfactor}. Candidate modes are evaluated with the native C++ \texttt{hf\_scorer} module:
+Second, classical rigid-receptor Monte Carlo search exhibits poor synergy between multimodal exploration and post-docking physical plausibility. Independent stochastic trajectories often waste computational budget revisiting identical energy minima in deep sub-pockets while missing secondary clefts. Worse, because discrete grids lack explicit bonded valence potentials against nearby sidechains, docked coordinates routinely exhibit subtle ring puckering strain, stretched bonds, or sub-van der Waals steric clashes with receptor atoms. As demonstrated systematically by the \texttt{PoseBusters} suite \cite{buttenschoen2024posebusters}, evaluating raw heavy-atom RMSD alone conceals substantial fractions of physically invalid poses, limiting downstream thermodynamic refinement.
+
+Third, predictive modeling across structural biology faces two recurring epistemological pitfalls: dataset leakage and silent failure. Recent audits \cite{li2023leak,wang2025workflow,graber2025resolving} proved that random splits in historical PDBbind benchmarks inflate performance via receptor-family and scaffold memorization rather than generalizable physics, mandating strict temporal and sequence-disjoint splits. Simultaneously, even properly audited docking engines output point estimates without calibrated abstention warnings, leaving users unable to distinguish high-confidence hits from intractable ``\textit{Casos Omissos}''.
+
+To address these challenges simultaneously, we synthesize cross-disciplinary mathematical frameworks into \textbf{Vina-KB}: quality-diversity \textbf{MAP-Elites} archives \cite{mouret2015illuminating}, particle-repulsive \textbf{SVGD} \cite{liu2016stein}, and correlated \textbf{CMA} crankshaft moves \cite{hansen2016cma}; \textbf{Wasserstein DRO} thermal quadrature \cite{mohajerin2018data} and \textbf{ANM Linear Response Theory} \cite{ikeguchi2005protein}; entropic \textbf{Sinkhorn Optimal Transport} \cite{cuturi2013sinkhorn,cuturi2014fast}; trust-region multifidelity \textbf{RBF} local optimization \cite{march2012provably,peherstorfer2018survey}; a two-stage bounded \textbf{soft-core $\rightarrow$ MMFF94s} geometry cleaner \cite{halgren1996merck}; and distribution-free \textbf{Conformal Risk Control} \cite{angelopoulos2024conformal,angelopoulos2022learn,jang2026compute,hao2026confdock}. Compiled CPU-only by default (optional AMD ROCm HIP acceleration), audited strictly on post-2020 zero-leakage benchmarks, and open-sourced at \url{https://github.com/euzebiogb/VINA_KB}, Vina-KB is designed as a portable testbed inviting community forks.
+
+\section{Methodology (\texttt{V0} $\rightarrow$ \texttt{V8c}) and AI Engineering Traceability}
+All scientific hypotheses, mathematical formulations, zero-leakage criteria, negative-result retention decisions, and statistical interpretations were directed and verified by the human author (E.~G.~Barbosa). In transparent compliance with Portaria CAPES n\textsuperscript{\underline{o}}~494/2026 \cite{capes2026portaria494} and Portaria CNPq n\textsuperscript{\underline{o}}~2.664/2026 \cite{cnpq2026portaria2664}, software engineering, numerical kernel prototyping, benchmarking automation, and manuscript preparation were assisted by \textbf{Orchestrator Gemini 4 Neon} (Google Antigravity). Every subsection below documents the exact implemented equations alongside the explicit tasks performed with \textbf{Orchestrator Gemini 4 Neon} (summarized in Table~\ref{tab:ai_trace}).
+
+\subsection{Search Diversity, B-Factor Wasserstein DRO, and LSE Ensemble Grids (\texttt{V3}--\texttt{V6})}
+To widen basin coverage inside \texttt{parallel\_mc.cpp} and \texttt{monte\_carlo.cpp}, Monte Carlo workers preserve spatially distinct conformers using MAP-Elites centroid/span bins \cite{mouret2015illuminating}, apply coupled CMA crankshaft torsion perturbations \cite{hansen2016cma}, and exert repulsive SVGD forces \cite{liu2016stein} across $M$ chains via RBF kernel $k(\mathbf{x}_j,\mathbf{x}_i)=\exp(-\|\mathbf{x}_j-\mathbf{x}_i\|^2/h)$:
 \begin{equation}
-E_{\text{HF}}(x) = E_{\text{Vina}}(x) + w_{\text{hb}}E_{\text{hb\_dir}} + w_{\text{whb}}E_{\text{weak\_hb}} + w_\pi E_\pi + w_{\text{hal}}E_{\text{hal}} + w_{\text{sb}}E_{\text{sb}} + w_{\text{bp}}E_{\text{buried}} + w_{\text{ot}}E_{\text{Sinkhorn}} + w_{\text{lrt}}E_{\text{ANM-LRT}}
+\mathbf{x}_i^{(t+1)} = \mathbf{x}_i^{(t)} + \eta\,\frac{1}{M}\sum_{j=1}^{M}\Big[k(\mathbf{x}_j^{(t)},\mathbf{x}_i^{(t)})\nabla_{\mathbf{x}_j}\log p(\mathbf{x}_j^{(t)}) + \nabla_{\mathbf{x}_j}k(\mathbf{x}_j^{(t)},\mathbf{x}_i^{(t)})\Big].
+\label{eq:svgd}
 \end{equation}
-parameterized with pre-2020 weights (\texttt{weights/v21\_weights.txt}). Here $E_{\text{Sinkhorn}}$ evaluates entropically regularized pocket--ligand transport \cite{cuturi2013sinkhorn} and $E_{\text{ANM-LRT}}$ computes pocket compliance across the closest $\le 55$ $C_\alpha$ atoms ($10.0$~\AA{} cutoff) \cite{ikeguchi2005protein}. An optional AMD ROCm HIP kernel (\texttt{gpu\_grid.hip}, enabled via \texttt{USE\_ROCM=1}) accelerates 7-state LogSumExp grids and batched scoring, while \texttt{USE\_ROCM=0} (default) builds a portable CPU-only binary via \texttt{gpu\_grid\_stub.cpp}.
-
-\subsection{Two-Stage Soft-Core $\rightarrow$ MMFF94s Post-Optimization (\texttt{V8a})}
-Using exclusively docked heavy-atom coordinates $X_0$ (zero crystal coordinates), ligands with \texttt{PB-Valid} violations or close receptor contacts ($\min d_{rl}/(R_r+R_l) < 0.74$) undergo two-stage analytical L-BFGS-B optimization under RDKit MMFF94s \cite{halgren1996merck} + harmonic tether $k_{\text{tether}}=10.0$:
+During grid population (\texttt{cache.cpp}, \texttt{gpu\_grid.hip}), each receptor atom $k$ with crystallographic B-factor $B_k$ defines a capped thermal ambiguity radius $\rho_k$ (\texttt{--dro\_bfactor}) integrated over a 3-point Wasserstein DRO quadrature \cite{mohajerin2018data} with optional sidechain hyperbolic soft-capping $g_{\text{sc}}(e)$ ($C_{\text{sc}}=25.0$~kcal/mol):
 \begin{equation}
-\phi_{\text{soft}}(d_{rl}; R_{rl}) = w_{\text{rep}}\frac{u_{rl}^2}{1+1.5\,u_{rl}^2},\qquad u_{rl} = \max(0,\, 0.78\,R_{rl} - d_{rl}),
+\rho_k = \min\!\left(0.75,\; \lambda_{\text{DRO}}\sqrt{\frac{\max(0,\, B_k - 20.0)}{8\pi^2}}\right),\qquad
+g_{\text{sc}}(e) = \begin{cases} C_{\text{sc}}\tanh(e/C_{\text{sc}}), & e>0 \\ e, & e\le 0 \end{cases}
+\label{eq:dro_radius}
 \end{equation}
-followed by a quadratic physical wall $\phi_{\text{hard}} = 1.5\,w_{\text{rep}}\max(0,\, 0.76\,R_{rl} - d_{rl})^2$ ($w_{\text{rep}}=50.0$, calibrated strictly on \texttt{Bank 4}).
+\begin{equation}
+\tilde{e}(r_k;\rho_k) = 0.25\,g_{\text{sc}}\!\big(e(\max(0, r_k-\rho_k))\big) + 0.50\,g_{\text{sc}}\!\big(e(r_k)\big) + 0.25\,g_{\text{sc}}\!\big(e(r_k+\rho_k)\big), \quad (\rho_k > 0.02).
+\label{eq:dro_quad}
+\end{equation}
+For ensemble docking (\texttt{--lse\_ensemble}), 7 pocket conformations ($s=0$ crystal, $w_0=0.40$; $s=1\dots 6$ top-3 ANM eigenvectors, $w_s=0.10$) aggregate through a LogSumExp Boltzmann free energy with $\beta=2.5\;\text{kcal}^{-1}\text{mol}$:
+\begin{equation}
+E_{\text{LSE}}(\mathbf{r}) = E_{\min}(\mathbf{r}) - \frac{1}{\beta}\ln\!\left(\sum_{s=0}^{6} w_s\exp\!\big[-\beta\big(E_s(\mathbf{r}) - E_{\min}(\mathbf{r})\big)\big]\right), \qquad E_{\min}(\mathbf{r})=\min_{0\le s\le 6} E_s(\mathbf{r}).
+\label{eq:lse}
+\end{equation}
+\textit{Role of \textbf{Orchestrator Gemini 4 Neon}:} Assisted in coding C++ MAP-Elites archiving, SVGD updates, 3-point DRO quadrature in \texttt{cache.cpp}, ANM eigen-mode displacements, AMD ROCm HIP kernels (\texttt{gpu\_grid.hip}), and the portable CPU fallback stub (\texttt{gpu\_grid\_stub.cpp}, \texttt{USE\_ROCM=0} default), all checked by the author for exact baseline parity and GPU-vs-CPU tolerances ($\le 6.40\times 10^{-4}$~kcal/mol).
 
-\subsection{Conformal Abstention (\texttt{V7}) and Orthogonal Rescue (\texttt{V8b}--\texttt{V8c})}
-On \texttt{Train-Pre2020} ($N=158$), 5-fold UniProt-grouped cross-validation selected \texttt{HistGB\_d2} (\texttt{V7-Pre}, 64 static pocket/ANM/chemistry/2D-ligand/coupling features) and \texttt{ShallowRF} (\texttt{V7-Online}, adding 18 Stage-1 \texttt{V4-S1} funnel/HF/clash features) to estimate solvability $\hat{p}_{\text{solv}}(x)$. Finite-sample CRC thresholds $\hat{\tau}(\alpha)$ calibrated on \texttt{Bank 4} ($N=50$) flag complexes with $\hat{p}_{\text{solv}}(x) < \hat{\tau}(\alpha)$ as \texttt{WARNING\_CASO\_OMISSO}. To probe rescue mechanisms on flagged complexes, we also built native C++ \texttt{--scoring vinardo} and \texttt{--soft\_repulsion} (\texttt{V8b}), a pre-2020 backbone-frame potential inspired by \texttt{KORP-PL} \cite{kadukova2021korp}, and 2-stage soft-core OpenMM 8.6 (\texttt{amber/ff14SB} + OpenFF 2.1.0 Sage \cite{eastman2024openmm,boothroyd2023development}) flex-pocket minimization (\texttt{V8c}).
+\subsection{Native C++ High-Fidelity Rescoring (\texttt{V2.1 HF}) and MF-RBF Refinement (\texttt{V4}--\texttt{V6})}
+Post-search candidates are rescored natively in C++ (\texttt{hf\_scorer.cpp}) with pre-2020 frozen weights (\texttt{weights/v21\_weights.txt}) regularized under sign constraints \cite{chen2019dligand2,yang2022delta,pya2015shape,you2017deep}:
+\begin{equation}
+E_{\text{HF}}(\mathbf{x}) = E_{\text{Vina}}(\mathbf{x}) + w_{\text{hb}}E_{\text{hb\_dir}} + w_{\text{whb}}E_{\text{weak\_hb}} + w_\pi E_\pi + w_{\text{hal}}E_{\text{hal}} + w_{\text{sb}}E_{\text{sb}} + w_{\text{bp}}E_{\text{buried}} + w_{\text{ot}}E_{\text{Sinkhorn}} + w_{\text{lrt}}E_{\text{ANM-LRT}},
+\label{eq:hf}
+\end{equation}
+where $w_{\text{hb}}=0.0818$, $w_{\text{whb}}=0.0385$, $w_\pi=0.0732$, $w_{\text{hal}}=0.0052$, $w_{\text{sb}}=0.0385$, $w_{\text{bp}}=0.0397$, $w_{\text{ot}}=0.3099$, and $w_{\text{lrt}}=0.1098$ ($w_{\text{cation-}\pi}=0.0$). Explicit interaction potentials enforce 3D angular alignment and saturation \cite{ferreiradefreitas2017systematic,nittinger2017large}:
+\begin{align}
+E_{\text{hb\_dir}} &= -\sum_{(i,j)\in\mathcal{H}} \exp\!\left(-\frac{(d_{ij}-2.85)^2}{0.55^2}\right)\clip_{[0,1]}\!\left(\frac{3.9-d_{ij}}{0.5}\right)\clip_{[0,1]}\!\left(\frac{\cos\theta_i+0.15}{0.85}\right)\clip_{[0,1]}\!\left(\frac{\cos\theta_j+0.15}{0.85}\right), \label{eq:hb_dir}\\
+E_{\text{weak\_hb}} &= -3.0\tanh\!\left(\frac{1}{3.0}\sum_{(i,j)\in\mathcal{W}} \exp\!\left(-\frac{(d_{ij}-3.2)^2}{0.4^2}\right)\clip_{[0,1]}\!\left(\frac{\cos\theta_i-0.25}{0.75}\right)\clip_{[0,1]}\!\left(\frac{\cos\theta_j-0.25}{0.75}\right)\right), \label{eq:weak_hb}\\
+E_{\text{sb}} &= \sum_{d_{ij}\le 4.5,\, |q_i|>0.1,\, |q_j|>0.1} q_i q_j \exp\!\left(-\frac{(\max(d_{ij},2.5)-2.9)^2}{0.8^2}\right), \label{eq:sb}
+\end{align}
+while $E_{\text{Sinkhorn}}$ solves entropic Optimal Transport ($\varepsilon=1.6$, 15 log-domain iterations) \cite{cuturi2013sinkhorn,cuturi2014fast} and $E_{\text{ANM-LRT}}$ computes elastic pocket relaxation ($\le 55$ $C_\alpha$, $10.0$~\AA{} cutoff, capped shifts $\|\Delta\mathbf{r}_c\|\le 1.2$~\AA) \cite{ikeguchi2005protein}:
+\begin{equation}
+E_{\text{Sinkhorn}} = \langle \mathbf{P}^*,\mathbf{C}\rangle, \quad \mathbf{P}^* = \argmin_{\mathbf{P}\in U(\mathbf{a},\mathbf{b})}\big[\langle\mathbf{P},\mathbf{C}\rangle - \varepsilon H(\mathbf{P})\big], \qquad
+\Delta\mathbf{r}_{C_\alpha} = 0.08\,\mathbf{H}^+\,\mathbf{f}_{C_\alpha},\quad E_{\text{strain}} = \frac{1}{2}k_{C_\alpha}\sum_c\|\Delta\mathbf{r}_c\|^2 + \frac{1}{2}k_{\text{sc}}\sum_{i\in\text{sc}}\|\Delta\mathbf{r}_i^{\text{sc}}\|^2.
+\label{eq:ot_lrt}
+\end{equation}
+Derivative-free trust-region MF-RBF \cite{march2012provably,peherstorfer2018survey} refines rigid 6-DOF (\texttt{V4b}) or $(6+K)$ torsion DOFs (\texttt{V6a}).
+\textit{Role of \textbf{Orchestrator Gemini 4 Neon}:} Assisted in porting \texttt{hf\_scorer} into C++14, implementing stabilized log-domain Sinkhorn iterations, ANM covariance linear solves, analytical torsion derivatives, and MF-RBF runners; verified by the author via finite-difference parity ($5.97\times 10^{-5}$ relative error, $0.00000$~\AA{} bond drift).
+
+\subsection{Two-Stage Soft-Core Repulsion $\rightarrow$ Tethered MMFF94s Post-Optimization (\texttt{V8a})}
+Operating strictly on docked heavy-atom coordinates $\mathbf{X}_0$ (zero crystal coordinates), \texttt{vina\_kb\_v8/post\_opt\_softcore.py} triggers when \texttt{PB-Valid} fails or $\min d_{rl}/(R_r+R_l) < 0.74$, solving two analytical \texttt{L-BFGS-B} stages over RDKit \texttt{MMFF94s} \cite{halgren1996merck}:
+\begin{align}
+\text{Stage 1A ($\eta_A=0.78$):}\quad &\phi_{\text{soft}}(d_{rl};R_{rl}) = w_{\text{rep}}\frac{u_{rl}^2}{1+1.5\,u_{rl}^2},\quad u_{rl}=\max(0,\, \eta_A R_{rl}-d_{rl}),\quad \nabla_{\mathbf{x}_l}\phi_{\text{soft}}=-w_{\text{rep}}\frac{2u_{rl}}{(1+1.5u_{rl}^2)^2}\frac{\mathbf{x}_l-\mathbf{x}_r}{d_{rl}}, \label{eq:softcore}\\
+\text{Stage 1B ($\eta_B=0.76$):}\quad &E_{\text{total}}(\mathbf{X}) = E_{\text{MMFF94s}}(\mathbf{X}) + k_{\text{tether}}\sum_{l=1}^{n_{\text{heavy}}}\|\mathbf{x}_l - \mathbf{x}_{l,0}\|^2 + 1.5\,w_{\text{rep}}\sum_{r,l}\max(0,\, \eta_B R_{rl}-d_{rl})^2, \label{eq:stage1b}
+\end{align}
+with $(k_{\text{tether}}=10.0, w_{\text{rep}}=50.0)$ calibrated solely on \texttt{Bank 4} ($N=50$) and guarded by strict non-regression acceptance.
+\textit{Role of \textbf{Orchestrator Gemini 4 Neon}:} Authored the vectorized analytical gradient objective and automated the \texttt{Bank 4} sweep under human crystal-isolation constraints.
+
+\subsection{Conformal Risk Control Abstention (``\textit{Casos Omissos}'', \texttt{V7}) and Rescue Diagnostics (\texttt{V8b}--\texttt{V8c})}
+On \texttt{Train-Pre2020} ($N=158$), 5-fold \texttt{UniProt}-grouped cross-validation trained \texttt{HistGB\_d2} (\texttt{V7-Pre}, 64 static pocket/ANM/ligand descriptors) and \texttt{ShallowRF} (\texttt{V7-Online}, +18 Stage-1 \texttt{V4-S1} funnel/HF/clash features) predicting $\hat{p}_{\text{solv}}(x)$. Finite-sample CRC \cite{angelopoulos2024conformal} on frozen \texttt{Bank 4} ($n=50$) sets abstention cutoff $\hat{\tau}(\alpha)$ bounding accepted all-fail rate $\mathbb{E}[L(\hat{\tau})]\le\alpha$:
+\begin{equation}
+\hat{\tau}(\alpha) = \inf\!\left\{\tau\in[0,1] : \frac{n}{n+1}\hat{R}_n(\tau) + \frac{1}{n+1} \le \alpha\right\} \qquad (\alpha\in\{0.15, 0.20, 0.25\}).
+\label{eq:crc}
+\end{equation}
+To test active rescue on \texttt{WARNING\_CASO\_OMISSO}, we added native C++ \texttt{--scoring vinardo} \cite{quiroga2016vinardo} (\texttt{C=2.0}, \texttt{N=1.7}, \texttt{O=1.6}) and \texttt{--soft\_repulsion} (\texttt{V8b}, \texttt{everything.cpp}):
+\begin{equation}
+E_{\text{Vinardo}}(\mathbf{x}) = \frac{1}{1+1.923\,N_{\text{rot}}}\sum_{i<j}\Big[-0.045\,e^{-(d_{ij}/0.8)^2} + 0.800\,\max(0,-d_{ij})^2 - 0.035\,f_{\text{hyd}}(d_{ij}) - 0.600\,f_{\text{hb}}(d_{ij})\Big],
+\label{eq:vinardo}
+\end{equation}
+plus a pre-2020 coarse backbone \texttt{KORP-BB} potential \cite{kadukova2021korp} and 2-stage soft-core OpenMM 8.6 (\texttt{amber/ff14SB} + OpenFF 2.1.0 Sage \cite{eastman2024openmm,boothroyd2023development}) flexible-sidechain minimization (\texttt{V8c}).
+\textit{Role of \textbf{Orchestrator Gemini 4 Neon}:} Built the 82-feature extractor, \texttt{UniProt}-grouped CV and CRC calibration pipelines, C++ \texttt{Vinardo}/\texttt{--soft\_repulsion} implementation, \texttt{KORP-BB} statistical counter, OpenMM/OpenFF soft-core driver, and Top-20 pool extractor.
+
+\begin{table}[h]
+\centering
+\caption{Methodological traceability of \textbf{Orchestrator Gemini 4 Neon} (Google Antigravity) usage under human verification.}
+\label{tab:ai_trace}
+\footnotesize
+\begin{tabular}{@{}p{2.7cm}p{3.4cm}p{5.0cm}p{4.7cm}@{}}
+\toprule
+Stage & Modules / Files & Assisted Tasks (\textbf{Orchestrator Gemini 4 Neon}) & Human Control \& Verification \\
+\midrule
+S1. Search \& GPU Grids & \texttt{cache.cpp}, \texttt{parallel\_mc.cpp}, \texttt{gpu\_grid.hip}, \texttt{gpu\_grid\_stub.cpp} & MAP-Elites, SVGD (Eq.~\ref{eq:svgd}), DRO quadrature (Eq.~\ref{eq:dro_quad}), 7-state LSE (Eq.~\ref{eq:lse}), HIP kernel \& CPU fallback stub & Exact \texttt{32MA} baseline parity, GPU diff $\le 6.4\times 10^{-4}$ \\
+S2. \texttt{V2.1 HF} \& MF-RBF & \texttt{hf\_scorer.cpp}, MF-RBF runners & Directional terms (Eqs.~\ref{eq:hb_dir}--\ref{eq:sb}), Sinkhorn OT \& ANM-LRT (Eq.~\ref{eq:ot_lrt}), torsion gradients & Pre-2020 weight freeze, grad diff $5.97\times 10^{-5}$ \\
+S3. \texttt{V8a} Cleanup & \texttt{post\_opt\_softcore.py} & Analytical L-BFGS-B + MMFF94s solver (Eqs.~\ref{eq:softcore}--\ref{eq:stage1b}) \& \texttt{Bank 4} sweep & Enforced zero crystal leakage \& PB safety guard \\
+S4. \texttt{V7} Conformal & \texttt{vina\_kb\_v7/*} & 82 features, UniProt CV, Bank-4 CRC (Eq.~\ref{eq:crc}) & Interpreted \textit{Casos Omissos}, audited split hygiene \\
+S5. \texttt{V8b}--\texttt{V8c} Rescue & \texttt{everything.cpp}, \texttt{vina\_kb\_v8/*} & C++ Vinardo (Eq.~\ref{eq:vinardo}), \texttt{KORP-BB}, OpenMM+OpenFF flex-pocket \& Top-20 pool oracle & Retained negative results \& oracle diagnosis \\
+S6. Audits \& MS & \texttt{zero\_leakage\_audit\_v6.json}, \texttt{manuscript/*} & Leakage scripts, McNemar/Wilcoxon, PyMOL figures, LaTeX/PDF drafting & Verified raw outputs, citations \& CAPES/CNPq compliance \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Zero-Leakage Benchmarks and Statistical Protocol}
-All splits were programmatically verified (\texttt{zero\_leakage\_audit\_v6.json}) for zero PDB and zero $(\text{UniProt}+\text{InChIKey})$ overlap against \texttt{Train-Pre2020} ($N=158$, $\le$2019-12-04): \texttt{Bank 4} ($N=50$ calibration), \texttt{Bank 1} ($N=30$ Holo), \texttt{PoseBusters} ($N=227$ Holo, 214 novel UniProts), \texttt{Bank 2-40} ($N=40$ Apo/Holo), \texttt{Bank 3A} ($90$ Cal / $110$ Test \cite{berman2000protein}), and \texttt{Bank 3B} ($6$ unseen ChEMBL \cite{zdrazil2024chembl} targets, $21.7\text{--}32.8\%$ seqID, $N=1{,}140$ ligands). Statistical comparisons use exact two-sided McNemar tests, Wilcoxon signed-rank tests, and bootstrap 95\% CIs.
+All splits were programmatically verified (\texttt{zero\_leakage\_audit\_v6.json}) for zero PDB and zero $(\text{UniProt}+\text{InChIKey})$ overlap against \texttt{Train-Pre2020} ($N=158$, $\le$2019-12-04): \texttt{Bank 4} ($N=50$ calibration), \texttt{Bank 1} ($N=30$ Holo), \texttt{PoseBusters} ($N=227$ Holo, 214 novel UniProts), \texttt{Bank 2-40} ($N=40$ Apo/Holo), \texttt{Bank 3A} ($90$ Cal / $110$ Test \cite{berman2000protein}), and \texttt{Bank 3B} ($6$ unseen ChEMBL \cite{zdrazil2024chembl} targets, $21.7\text{--}32.8\%$ seqID, $N=1{,}140$ ligands) (Table~\ref{tab:audit}). Exact two-sided McNemar tests, Wilcoxon signed-rank tests, and bootstrap 95\% CIs ($10{,}000$ resamples; $2{,}000$ for V7/V8 summaries) were computed using automated Python scripts assisted by \textbf{Orchestrator Gemini 4 Neon} and audited by the author.
+
+\begin{table}[h]
+\centering
+\caption{Zero-leakage audit summary across training, conformal calibration, and strictly blind post-2020 test cohorts.}
+\label{tab:audit}
+\footnotesize
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Split & Role & $N$ & Overlap vs.\ \texttt{Train-Pre2020} (PDB/UniProt/Key) & Audit \\
+\midrule
+\textbf{Train-Pre2020} & Weights (\texttt{V2.1}), \texttt{V7} CV/fit, \texttt{KORP-BB} & 158 & Reference ($\le$ 2019-12-04) & --- \\
+\textbf{Bank 4} & \texttt{V5}/\texttt{V7} CRC calibration, \texttt{V8} params & 50 & 0 / 0 / 0 ($\ge$ 2020-01-01) & \texttt{PASS} \\
+\textbf{Bank 1} & Blind Holo redocking & 30 & 0 / 0 / 0 ($\ge$ 2021-08-25) & \texttt{PASS} \\
+\textbf{PoseBusters Public} & Blind Holo + physical validity & 227 & 0 / 12 (214 novel UniProt) / 0 & \texttt{PASS} \\
+\textbf{Bank 2-40} & Blind Apo/Holo OOD cross-docking & 40 & 0 / 0 / 0 & \texttt{PASS} \\
+\textbf{Bank 3A (Kd/Ki)} & Blind temporal affinity scoring & 90 / 110 & 0 / 5 (Test) / 0 ($\ge$ 2020-01-15) & \texttt{PASS} \\
+\textbf{Bank 3B (ChEMBL)} & Blind VS (6 targets, 21.7--32.8\% ID) & 1,140 & 0 / 0 / 0 (180 act / 960 inact) & \texttt{PASS} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Results}
 \subsection{GPU Kernel Speedups and Numerical Parity}
-On an AMD RX 9070 XT (\texttt{gfx1201}), \texttt{gpu\_grid.hip} achieved $59.0\times$ cold-start (\texttt{32MA}) and $283.7\times$ steady-state (\texttt{6WFN\_vs\_2OB0}) 7-state LSE grid speedups ($\max|\Delta E| \le 6.40\times 10^{-4}$~kcal/mol), and batched scoring reached $1{,}333{,}398.4$~poses/s ($38.59\times$ over host C++, $\max|\Delta E| = 9.3\times 10^{-5}$~kcal/mol).
+On an AMD RX 9070 XT (\texttt{gfx1201}), \texttt{gpu\_grid.hip} achieved $59.0\times$ cold-start (\texttt{32MA}) and $283.7\times$ steady-state (\texttt{6WFN\_vs\_2OB0}) 7-state LSE grid speedups ($\max|\Delta E| \le 6.40\times 10^{-4}$~kcal/mol), while batched scoring reached $1{,}333{,}398.4$~poses/s ($38.59\times$ vs.\ host C++, $\max|\Delta E| = 9.3\times 10^{-5}$~kcal/mol).
 
 \subsection{Pose Accuracy, Physical Validity (\texttt{V8a}), and Virtual Screening}
-
 \begin{table}[h]
 \centering
 \caption{Blind \texttt{PoseBusters} ($N=227$) evaluation across \texttt{V0}--\texttt{V8c} and multi-engine Top-20 pool oracle.}
 \label{tab:pb}
-\small
+\footnotesize
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Method & Top-1 $\le 2.0$~\AA & \texttt{PB-Valid} & \texttt{PB-Valid \& $\le 2.0$~\AA} & Med RMSD (\AA) & Med Time (s) \\
 \midrule
-\textbf{V0 (Vanilla Vina 1.1.2)} & 73.6\% & 84.6\% & 64.3\% & 0.893 & 8.3 \\
+\textbf{V0 (Vanilla Vina 1.1.2, \texttt{exh=8})} & 73.6\% & 84.6\% & 64.3\% & 0.893 & 8.3 \\
 \textbf{V4-S1 (\texttt{exh=4} + HF V2.1)} & \textbf{77.5\%} & 84.6\% & 68.7\% & 0.849 & \textbf{6.5} \\
 \textbf{V6a (GPU + 6+4-DOF MF-RBF)} & 77.1\% & 82.4\% & 65.2\% & \textbf{0.843} & 17.3 \\
 \textbf{V8a (V4-S1 + SoftCore MMFF94s)} & \textbf{77.5\%} & \textbf{98.7\%} & \textbf{76.7\%} & 0.849 & 7.0 \\
@@ -108,7 +214,7 @@ Method & Top-1 $\le 2.0$~\AA & \texttt{PB-Valid} & \texttt{PB-Valid \& $\le 2.0$
 \label{fig:showcase}
 \end{figure}
 
-As shown in Table~\ref{tab:pb} and Figure~\ref{fig:v8}, \texttt{V8a} delivers the largest practical jump in physically valid hit recovery: $+12.4$~pp over \texttt{V0} and $+8.0$~pp over \texttt{V4-S1} ($+18/-0$ on \texttt{PB-Valid \& <= 2.0~\AA}, $p=7.63\times 10^{-6}$; $+32/-0$ on \texttt{PB-Valid}, $p=4.66\times 10^{-10}$; Wilcoxon RMSD $p=0.0142$). On unseen ChEMBL targets (\texttt{Bank 3B}, $N=1{,}140$), \texttt{V4-S1} raises \texttt{EF 1\%} from $2.64$ to \textbf{4.22} ($+60.0\%$) and \texttt{BEDROC($\alpha=80.5$)} from $0.3404$ to \textbf{0.4545} ($+33.5\%$) while running 19.2\% faster ($7{,}566$ vs.\ $9{,}368$~ms), though macrocyclic \texttt{BCL2} favored \texttt{V0} ($0.719$ vs.\ $0.628$ AUROC). On \texttt{Bank 3A} ($N=110$), \texttt{V4b} preserves rank correlation ($\rho=0.3719$ vs.\ $0.3704$) without improving linear $\text{p}K$ correlation ($r=0.3573$ vs.\ $0.3815$).
+As shown in Table~\ref{tab:pb} and Figures~\ref{fig:overview}--\ref{fig:v8}, \texttt{V8a} lifts \texttt{PB-Valid \& <= 2.0~\AA} by $+12.4$~pp over \texttt{V0} and $+8.0$~pp over \texttt{V4-S1} ($+18/-0$, $p=7.63\times 10^{-6}$; total \texttt{PB-Valid} $+32/-0$, $p=4.66\times 10^{-10}$; Wilcoxon RMSD $p=0.0142$) in $\sim 264$~ms overhead. On unseen ChEMBL targets (\texttt{Bank 3B}, $N=1{,}140$), \texttt{V4-S1} raises \texttt{EF 1\%} from $2.64$ to \textbf{4.22} ($+60.0\%$) and \texttt{BEDROC($\alpha=80.5$)} from $0.3404$ to \textbf{0.4545} ($+33.5\%$) while running 19.2\% faster ($7{,}566$ vs.\ $9{,}368$~ms), though macrocyclic \texttt{BCL2} favored \texttt{V0} ($0.719$ vs.\ $0.628$ AUROC). On \texttt{Bank 3A} ($N=110$), \texttt{V4b} preserves rank correlation ($\rho=0.3719$ vs.\ $0.3704$) without improving linear $\text{p}K$ correlation ($r=0.3573$ vs.\ $0.3815$).
 
 \subsection{Conformal Failure Abstention (\texttt{V7}) and Rescue Diagnostics (\texttt{V8b}--\texttt{V8c})}
 \begin{figure}[h]
@@ -125,18 +231,39 @@ As shown in Table~\ref{tab:pb} and Figure~\ref{fig:v8}, \texttt{V8a} delivers th
 \label{fig:v8}
 \end{figure}
 
-While intra-Vina solver routing matched \texttt{V4-S1} ($77.5\%$, $p=1.000$), \texttt{V7-Online} separated solvable vs.\ all-fail complexes with \textbf{AUROC = 0.871} on \texttt{PoseBusters} (Figure~\ref{fig:v7}), achieving \textbf{95.7\%} selective Top-1 accuracy at $51.1\%$ coverage ($\alpha=0.15$) and \textbf{85.6\%} at $82.4\%$ coverage ($\alpha=0.25$). On \texttt{Bank 2-40} ($N=40$), \texttt{V8a} raised \texttt{PB-Valid} from $77.5\%$ to \textbf{97.5\%} ($p=0.0078$), whereas neither \texttt{V8b} nor \texttt{V8c} (including OpenMM flex-pocket, $22/22$ converged) surpassed \texttt{V4-S1 + V8a} Top-1 ($17.5\%$). Yet the combined Top-20 multi-engine pool holds $\le 2.0$~\AA{} poses for \textbf{94.7\%} (\texttt{PoseBusters}) and \textbf{52.5\%} (\texttt{Bank 2-40}) of complexes (Figure~\ref{fig:v8}D).
+While intra-Vina solver routing matched \texttt{V4-S1} ($77.5\%$, $p=1.000$), \texttt{V7-Online} isolated all-fail complexes with \textbf{AUROC = 0.871} on \texttt{PoseBusters} (Figure~\ref{fig:v7}), reaching \textbf{95.7\%} selective Top-1 accuracy at $51.1\%$ coverage ($\alpha=0.15$) and \textbf{85.6\%} at $82.4\%$ coverage ($\alpha=0.25$). On \texttt{Bank 2-40} ($N=40$), \texttt{V8a} raised \texttt{PB-Valid} from $77.5\%$ to \textbf{97.5\%} ($p=0.0078$), whereas \texttt{V8b} and \texttt{V8c} (OpenMM flex-pocket, $22/22$ converged) did not surpass \texttt{V4-S1 + V8a} Top-1 ($17.5\%$). Yet the combined Top-20 multi-engine pool holds $\le 2.0$~\AA{} poses for \textbf{94.7\%} (\texttt{PoseBusters}) and \textbf{52.5\%} (\texttt{Bank 2-40}) of complexes (Figure~\ref{fig:v8}D).
+
+\section{Discussion: Why Geometry Cleanup Works and Where Headroom Lives}
+Three conclusions emerge from our end-to-end ladder: (1) post-docking soft-core repulsion $\rightarrow$ MMFF94s (\texttt{V8a}) resolves steric/valence \texttt{PoseBusters} failures ($98.7\%$ valid) in $\sim 264$~ms without disturbing native RMSD; (2) local sidechain relaxation (\texttt{V8c} OpenMM) only shifts atoms by $\sim 0.3\text{--}1.0$~\AA{} and cannot escape misplaced basins ($>3.0$~\AA{}); and (3) combining \texttt{V7-Online} (\textbf{AUROC = 0.871}) with multi-engine Top-20 pools ($94.7\%$ \texttt{PoseBusters}, $52.5\%$ \texttt{Bank 2-40}) exposes the exact route forward: rescore only \texttt{WARNING\_CASO\_OMISSO} pools with orthogonal neural models or triggered explicit \texttt{--flex} sidechains.
 
 \section{Call for Community Testing and Forks}
-Vina-KB is engineered for direct use and open collaboration at \url{https://github.com/euzebiogb/VINA_KB}. Routine screening runs via one command:
+Vina-KB is engineered for immediate portability and open forks at \url{https://github.com/euzebiogb/VINA_KB} (\texttt{USE\_ROCM=0} CPU default):
 \begin{lstlisting}
 python3 vina_kb_screen.py --receptor target.pdb --ligands library.smi \
   --ref_ligand cocrystal.sdf --mode best --out results --workers 4 --cpu 4
 \end{lstlisting}
-We specifically invite community forks addressing: (1) plugging neural/graph rescorers (GNINA 3D-CNN \cite{mcnutt2021gnina}, RTMScore \cite{shen2022boosting}) into the \texttt{V8b} Top-20 pool for flagged \texttt{Casos Omissos} to capture the 94.7\%/52.5\% pool oracle; (2) CUDA/Metal ports of \texttt{gpu\_grid.h}; (3) conformal-triggered explicit \texttt{--flex} sidechains for Apo pockets; (4) $\Delta G$-calibrated affinity heads on \texttt{Bank 3A}; and (5) expanded public virtual screening benchmarks.
+We specifically invite community forks addressing: (1) plugging neural/graph rescorers (GNINA 3D-CNN \cite{mcnutt2021gnina}, RTMScore \cite{shen2022boosting}) onto \texttt{V8b} Top-20 pools \textbf{only} on flagged \texttt{WARNING\_CASO\_OMISSO} complexes to capture the 94.7\%/52.5\% pool oracle; (2) CUDA/Metal ports of \texttt{gpu\_grid.h}; (3) conformal-triggered explicit \texttt{--flex} sidechains for Apo pockets; (4) $\Delta G$-calibrated affinity heads on \texttt{Bank 3A}; and (5) external virtual screening benchmarks (LIT-PCBA, DEKOIS~2.0).
 
-\section*{Data Availability and Generative AI Disclosure}
-All source code, weights, conformal models, and benchmark summaries are released under Apache-2.0 at \url{https://github.com/euzebiogb/VINA_KB}. During preparation of this work, the authors used Google Antigravity to assist with C++/Python refactoring, automation, visualization, and manuscript drafting; the human authors verified all code, experiments, and claims and assume full responsibility for the final content.
+\section{Declaration of Artificial Intelligence Use (CAPES \& CNPq Compliance)}
+In strict adherence to \textbf{Portaria CAPES n\textsuperscript{\underline{o}}~494, de 10 de dezembro de 2026} (DOU 14 dez.\ 2026, grounded in the preservation of human \textit{cognitive and epistemic sovereignty}) \cite{capes2026portaria494} and \textbf{Portaria CNPq n\textsuperscript{\underline{o}}~2.664, de 6 de mar\c{c}o de 2026} (Art.\ 9\textsuperscript{\underline{o}}, I, \textit{c, d, f}) \cite{cnpq2026portaria2664}, the author discloses the following:
+\begin{itemize}
+\item \textbf{AI Tool and Model Used:} All AI-assisted software engineering and drafting tasks employed \textbf{Google Antigravity} operating the \textbf{Orchestrator Gemini 4 Neon} model (December 2026).
+\item \textbf{Exact Scope and Stages:} \textbf{Orchestrator Gemini 4 Neon} was used exclusively as technical support across the software and formatting tasks documented in Table~\ref{tab:ai_trace}: C++14/HIP/Python code implementation, zero-leakage cohort audit scripting, statistical test automation, Matplotlib/PyMOL figure assembly, and LaTeX/ReportLab manuscript drafting.
+\item \textbf{Human Epistemic Sovereignty and Verification:} All scientific hypotheses, equations, experimental decisions, and negative-result disclosures were conceived and validated by the human author (E.~G.~Barbosa), who executed and audited every benchmark script, raw output log, and primary citation prior to finalization.
+\item \textbf{Non-Authorship and Integral Responsibility:} No AI system holds authorship credit. The human author assumes complete intellectual, technical, and ethical responsibility for every claim, metric, and source code module in this preprint.
+\end{itemize}
+
+\section{Acknowledgments and Mandatory Attributions}
+The author thanks the \textbf{Universidade Federal do Rio Grande do Norte (UFRN)}, the \textbf{Departamento de Farm\'acia (FAR)}, and the \textbf{Laborat\'orio de Qu\'imica Farmac\^eutica Computacional (LABQFC)} for institutional infrastructure \textit{[optional grant notice: Coordena\c{c}\~ao de Aperfei\c{c}oamento de Pessoal de N\'ivel Superior --- Brasil (CAPES) --- Finance Code 001; CNPq Grant --- confirm/update before upload]}. Mandatory third-party software and database attributions are acknowledged explicitly:
+\begin{itemize}
+\item \textbf{AutoDock Vina 1.1.2 (Apache-2.0 Derivative Attribution):} Vina-KB is a derivative extension of AutoDock Vina 1.1.2 by Oleg Trott and Arthur J. Olson (The Scripps Research Institute) \cite{trott2010autodock}, preserving modification notices under Section~4(b) of Apache License 2.0.
+\item \textbf{RCSB Protein Data Bank (PDB):} Experimental protein--ligand structures and affinities were retrieved from the RCSB PDB \cite{berman2000protein} under the RCSB PDB Usage Policy (\url{https://www.rcsb.org/pages/usage-policy}).
+\item \textbf{EMBL-EBI ChEMBL Database:} Virtual screening bioactivity datasets (\texttt{Bank 3B}) were obtained via the ChEMBL REST API \cite{zdrazil2024chembl} under ChEMBL Terms of Use (\url{https://chembl.gitbook.io/chembl-interface-documentation/about}).
+\item \textbf{PyMOL Open-Source \& Open Cheminformatics Stack:} Structural 3D panels were rendered using PyMOL Open-Source (\url{https://www.pymol.org/}, Schr\"odinger, LLC). We also acknowledge the RDKit \cite{landrum_rdkit}, OpenMM~8.6 \cite{eastman2024openmm}, Open Force Field~2.1.0 Sage \cite{boothroyd2023development}, PoseBusters \cite{buttenschoen2024posebusters}, Open Babel \cite{oboyle2011open}, scikit-learn, SciPy, NumPy, Matplotlib, and ReportLab developer communities, as well as technical engineering assistance from \textbf{Orchestrator Gemini 4 Neon} (Google Antigravity).
+\end{itemize}
+
+\section*{Data Availability}
+All source code, \texttt{V2.1} weights, pre-trained \texttt{V7} conformal models, and benchmark summaries are available under Apache-2.0 at \url{https://github.com/euzebiogb/VINA_KB}. The author declares no competing financial interests.
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}
