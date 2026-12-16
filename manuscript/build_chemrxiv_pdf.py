@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import shutil
 import tempfile
 
@@ -10,6 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 matplotlib.rcParams["mathtext.fontset"] = "cm"
 import matplotlib.pyplot as plt
+import numpy as np
 from PIL import Image
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
@@ -58,12 +60,118 @@ def prepare_figures() -> dict[str, Path]:
     plt.close(fig)
 
     f3 = FIG_OUT / "Fig3_v7_conformal_abstention.png"
-    shutil.copy2(REPO_ROOT / "benchmark" / "results" / "v7_meta_router" / "v7_meta_router_results.png", f3)
+    sum_candidates = [
+        REPO_ROOT / "benchmark" / "results" / "v7_meta_router" / "v7_meta_router_summary.json",
+        MAN_DIR / "v7_meta_router_summary.json",
+    ]
+    sum_path = next((p for p in sum_candidates if p.exists()), None)
+    if sum_path is not None:
+        _plot_fig3_english(json.loads(sum_path.read_text(encoding="utf-8")), f3)
+    else:
+        shutil.copy2(REPO_ROOT / "benchmark" / "results" / "v7_meta_router" / "v7_meta_router_results.png", f3)
 
     f4 = FIG_OUT / "Fig4_v8_ladder_progression.png"
     shutil.copy2(REPO_ROOT / "benchmark" / "results" / "v8_ladder" / "v8_ladder_progression.png", f4)
 
     return {"fig1": f1, "fig2": f2, "fig3": f3, "fig4": f4}
+
+
+def _plot_fig3_english(summary: dict, out_png: Path) -> None:
+    """Regenerate Figure 3 in idiomatic English labels directly from V7 summary JSON."""
+    fig, axes = plt.subplots(2, 2, figsize=(13.5, 9.6), dpi=200)
+    pb_top1 = summary["cohorts"]["posebusters"]["top1_2A"]
+    pb_pbv = summary["cohorts"]["posebusters"]["pb_valid_2A"]
+
+    ax = axes[0, 0]
+    labels = ["V0\n(Vanilla)", "V4-S1\n(SBS)", "V4b", "V6a", "V6b", "V7-Pre\n(Static)", "V7-Online\n(S1+Feat)", "Oracle\n(VBS)"]
+    keys = ["v0", "v4_s1", "v4b", "v6a", "v6b"]
+    t1_vals = [pb_top1["V7-Pre"]["solvers"][k]["success_pct"] for k in keys] + [
+        pb_top1["V7-Pre"]["routed_tradeoff"]["success_pct"],
+        pb_top1["V7-Online"]["routed_tradeoff"]["success_pct"],
+        pb_top1["V7-Pre"]["vbs_oracle_pct"],
+    ]
+    pb_vals = [pb_pbv["V7-Pre"]["solvers"][k]["pb_valid_2A_pct"] for k in keys] + [
+        pb_pbv["V7-Pre"]["routed_tradeoff"]["pb_valid_2A_pct"],
+        pb_pbv["V7-Online"]["routed_tradeoff"]["pb_valid_2A_pct"],
+        pb_pbv["V7-Pre"]["vbs_oracle_pct"],
+    ]
+    x = np.arange(len(labels))
+    w = 0.36
+    b1 = ax.bar(x - w / 2, t1_vals, width=w, color=["#7f8c8d"] * 5 + ["#2980b9", "#16a085", "#2c3e50"], label="Top-1 <= 2.0 A")
+    ax.bar(x + w / 2, pb_vals, width=w, color=["#bdc3c7"] * 5 + ["#85c1e9", "#76d7c4", "#7f8c8d"], label="PB-Valid & <= 2.0 A")
+    for bar in b1:
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.8, f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=7.5)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_ylim(50, 95)
+    ax.set_ylabel("Success Rate (%)")
+    ax.set_title("A. PoseBusters Blind Test (N = 227): Routed V7 vs Solvers & Oracle", fontweight="bold")
+    ax.legend(loc="lower right", frameon=True, fontsize=8)
+    ax.grid(axis="y", alpha=0.25)
+
+    ax = axes[0, 1]
+    for mode, col, ls in [("V7-Pre", "#2980b9", "--"), ("V7-Online", "#16a085", "-")]:
+        rc_pb = pb_top1[mode]["risk_coverage_curve"]
+        ax.plot(rc_pb["coverage_pct"], rc_pb["accepted_success_pct"], color=col, linestyle=ls, lw=2.2, label=f"PoseBusters {mode}")
+        rc_b2 = summary["cohorts"]["bank2_40"]["top1_2A"][mode]["risk_coverage_curve"]
+        ax.plot(rc_b2["coverage_pct"], rc_b2["accepted_success_pct"], color=col, linestyle=ls, lw=1.6, alpha=0.65, marker="o", markevery=6, markersize=3.5, label=f"Bank 2-40 {mode}")
+    ax.axhline(pb_top1["V7-Pre"]["solvers"]["v4_s1"]["success_pct"], color="#7f8c8d", ls=":", lw=1.2, label="PoseBusters SBS (77.5%)")
+    ax.set_xlabel("Coverage (% Accepted Complexes after Abstention)")
+    ax.set_ylabel("Selective Top-1 <= 2.0 A (%)")
+    ax.set_title("B. Selective Risk-Coverage (Rejecting Intractable Cases)", fontweight="bold", fontsize=10.6)
+    ax.set_xlim(20, 102)
+    ax.set_ylim(15, 100)
+    ax.grid(alpha=0.25)
+    ax.legend(loc="lower left", fontsize=7.5, frameon=True)
+
+    ax = axes[1, 0]
+    cohorts_order = ["bank1", "posebusters", "bank2_40"]
+    c_names = ["Bank 1\n(N=30 Holo)", "PoseBusters\n(N=227 Holo)", "Bank 2-40\n(N=40 Apo/Holo)"]
+    sbs_rates = [summary["cohorts"][c]["top1_2A"]["V7-Pre"]["solvers"][summary["cohorts"][c]["top1_2A"]["V7-Pre"]["sbs_name"]]["success_pct"] for c in cohorts_order]
+    pre_rates = [summary["cohorts"][c]["top1_2A"]["V7-Pre"]["routed_tradeoff"]["success_pct"] for c in cohorts_order]
+    onl_rates = [summary["cohorts"][c]["top1_2A"]["V7-Online"]["routed_tradeoff"]["success_pct"] for c in cohorts_order]
+    vbs_rates = [summary["cohorts"][c]["top1_2A"]["V7-Pre"]["vbs_oracle_pct"] for c in cohorts_order]
+    xc = np.arange(len(c_names))
+    wc = 0.20
+    for idx_b, (vals, lbl, clr) in enumerate([
+        (sbs_rates, "Best Single Solver", "#7f8c8d"),
+        (pre_rates, "V7-Pre (Static)", "#2980b9"),
+        (onl_rates, "V7-Online (S1+Feat)", "#16a085"),
+        (vbs_rates, "Oracle (VBS)", "#2c3e50"),
+    ]):
+        bars = ax.bar(xc + (idx_b - 1.5) * wc, vals, width=wc, color=clr, label=lbl)
+        for bar in bars:
+            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.0, f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=7.5)
+    ax.set_xticks(xc)
+    ax.set_xticklabels(c_names)
+    ax.set_ylim(0, 100)
+    ax.set_ylabel("Top-1 <= 2.0 A (%)")
+    ax.set_title("C. Generalization Across 3 Disjoint Blind Cohorts", fontweight="bold")
+    ax.legend(loc="upper right", fontsize=8)
+    ax.grid(axis="y", alpha=0.25)
+
+    ax = axes[1, 1]
+    imp_onl = summary["models"]["top1_2A"]["V7-Online"]["top_features"]["solv_direct"][:8]
+    f_names = [f for f, _ in imp_onl][::-1]
+    f_vals = [v for _, v in imp_onl][::-1]
+    is_signed = any(v < 0 for v in f_vals)
+    clrs = [("#16a085" if v >= 0 else "#c0392b") for v in f_vals]
+    ax.barh(range(len(f_names)), np.abs(f_vals), color=clrs)
+    ax.set_yticks(range(len(f_names)))
+    ax.set_yticklabels(f_names, fontsize=8.5)
+    for i, v in enumerate(f_vals):
+        lbl_txt = f"{v:+.3f} {'(+Solvable)' if v >= 0 else '(-All-Fail)'}" if is_signed else f"{v:.4f}"
+        ax.text(abs(v) + 0.002, i, lbl_txt, va="center", fontsize=7.5)
+    ax.set_xlabel("|Model Weight / Importance| on Train-Pre2020 (N=158)")
+    ax.set_title(
+        f"D. Key Pocket/Ligand/Stage-1 Drivers of Solvability\n(V7-Online PoseBusters All-Fail AUROC={pb_top1['V7-Online']['omisso_detection']['auroc']:.3f} vs V7-Pre={pb_top1['V7-Pre']['omisso_detection']['auroc']:.3f})",
+        fontweight="bold", fontsize=10.2,
+    )
+    ax.set_xlim(0, max(abs(v) for v in f_vals) * 1.45 if f_vals else 1.0)
+    ax.grid(axis="x", alpha=0.25)
+    plt.tight_layout()
+    plt.savefig(out_png, dpi=200)
+    plt.close(fig)
 
 
 def render_eq_png(
@@ -180,7 +288,7 @@ def build_pdf(figs: dict[str, Path], out_pdf: Path) -> None:
         "Lattes CV: <font color='#0e6251'>lattes.cnpq.br/3197108792266393</font><br/>"
         "<sup>1</sup><i>Laboratório de Química Farmacêutica Computacional (LABQFC), Departamento de Farmácia (FAR), "
         "Universidade Federal do Rio Grande do Norte (UFRN), Natal, RN, Brazil</i><br/>"
-        "<sup>*</sup>Corresponding Author: <i>[corresponding-email@ufrn.br — confirm before ChemRxiv upload]</i> &nbsp;|&nbsp; "
+        "<sup>*</sup>Corresponding Author: <font color='#0e6251'>euzebio.guimaraes@ufrn.br</font> &nbsp;|&nbsp; "
         "<b>Code &amp; Pre-Trained Models:</b> <font color='#0e6251'>https://github.com/euzebiogb/VINA_KB</font> (Apache-2.0)",
         s_author,
     ))
@@ -220,7 +328,7 @@ def build_pdf(figs: dict[str, Path], out_pdf: Path) -> None:
         s_body,
     ))
     story.append(Paragraph(
-        "Third, empirical evaluation and deployment suffer from dataset leakage and silent failure. Independent hygiene audits [13–15] demonstrated that random splits of legacy benchmarks allow parameterized and machine-learning scoring functions to memorize homologous protein families rather than learn transferable binding physics, making strict pre/post-2020 and low-homology splits mandatory. Even after leak-proof validation, deterministic engines score every ligand without uncertainty abstention, leaving practitioners blind to intractable complexes (\"<i>Casos Omissos</i>\").",
+        "Third, empirical evaluation and deployment suffer from dataset leakage and silent failure. Independent hygiene audits [13–15] demonstrated that random splits of legacy benchmarks allow parameterized and machine-learning scoring functions to memorize homologous protein families rather than learn transferable binding physics, making strict pre/post-2020 and low-homology splits mandatory. Even after leak-proof validation, deterministic engines score every ligand without uncertainty abstention, leaving practitioners blind to intractable (all-fail) complexes.",
         s_body,
     ))
     story.append(Paragraph(
@@ -318,7 +426,7 @@ def build_pdf(figs: dict[str, Path], out_pdf: Path) -> None:
         "(8)", eq_dir / "eq8.png", fontsize=7.9,
     ))
     story.append(Paragraph(
-        "Concurrently, <b>V7-Pre</b> (64 static descriptors) and <b>V7-Online</b> (82 descriptors adding 18 Stage-1 funnel terms, <font face='Courier'>ShallowRF</font> selected via UniProt-grouped CV on Train-Pre2020) predict solvability <i>p<sub>solv</sub></i>(<i>x</i>), while Conformal Risk Control (CRC) [16] on Bank 4 (<i>n</i>=50) selects cutoff <i>tau</i>(alpha) flagging <font face='Courier'>WARNING_CASO_OMISSO</font>:",
+        "Concurrently, <b>V7-Pre</b> (64 static descriptors) and <b>V7-Online</b> (82 descriptors adding 18 Stage-1 funnel terms, <font face='Courier'>ShallowRF</font> selected via UniProt-grouped CV on Train-Pre2020) predict solvability <i>p<sub>solv</sub></i>(<i>x</i>), while Conformal Risk Control (CRC) [16] on Bank 4 (<i>n</i>=50) selects cutoff <i>tau</i>(alpha) flagging intractable complexes (<font face='Courier'>WARNING_CASO_OMISSO</font> in CLI output):",
         s_body,
     ))
     story.append(render_eq_png(
@@ -344,7 +452,7 @@ def build_pdf(figs: dict[str, Path], out_pdf: Path) -> None:
         ("S1. Search & GPU Grids", "cache.cpp, parallel_mc.cpp,<br/>gpu_grid.hip, gpu_grid_stub.cpp", "MAP-Elites, SVGD (Eq. 1), DRO quadrature (Eq. 2), 7-state LSE (Eq. 3), ROCm HIP kernel & CPU stub", "Exact 32MA baseline parity & GPU parity (<=6.4e-4 kcal/mol)"),
         ("S2. V2.1 HF & MF-RBF", "hf_scorer.cpp,<br/>precalculate.h, MF-RBF scripts", "Directional terms (Eq. 5), Sinkhorn OT (Eq. 6), ANM-LRT (Eq. 7), torsion gradients", "Pre-2020 weight freeze & finite-diff check (5.97e-5)"),
         ("S3. V8a Soft-Core Cleanup", "vina_kb_v8/<br/>post_opt_softcore.py", "Analytical L-BFGS-B + MMFF94s solver (Eq. 8) & Bank 4 parameter sweep", "Zero crystal leakage guard & PB non-regression check"),
-        ("S4. V7 Conformal Abstainer", "vina_kb_v7/<br/>extract_v7_features.py,<br/>meta_router.py", "82 pocket/ANM/ligand/Stage-1 descriptors, UniProt CV, Bank-4 CRC (Eq. 9)", "Framed Casos Omissos & verified zero fold/test leakage"),
+        ("S4. V7 Conformal Abstainer", "vina_kb_v7/<br/>extract_v7_features.py,<br/>meta_router.py", "82 pocket/ANM/ligand/Stage-1 descriptors, UniProt CV, Bank-4 CRC (Eq. 9)", "Conceived intractable-case abstention & verified zero fold/test leakage"),
         ("S5. V8b–V8c Rescue", "everything.cpp, atom_constants.h,<br/>vina_kb_v8/*", "C++ Vinardo (Eq. 10), KORP-BB potential, OpenMM+OpenFF flex-pocket & Top-20 pool", "Transparent negative-result retention & oracle diagnosis"),
         ("S6. Audits, CLI & Preprint", "zero_leakage_audit_v6.json,<br/>vina_kb_screen.py, manuscript/*", "Leakage checks, McNemar/Wilcoxon stats, PyMOL figures, LaTeX/ReportLab manuscript", "Full human audit of raw CSVs, DOIs & CAPES/CNPq compliance"),
     ]
@@ -429,7 +537,7 @@ def build_pdf(figs: dict[str, Path], out_pdf: Path) -> None:
 
     story.append(Paragraph("5. Discussion: Why Geometry Cleanup Works and Where Headroom Lives", s_h1))
     story.append(Paragraph(
-        "Three lessons emerge from our zero-leakage progression: (1) <b>Post-docking soft-core to MMFF94s (V8a) eliminates physical geometry failures:</b> roughly 42% (24/57) of PoseBusters validity-adjusted failures in Vina outputs reflect mild steric overlaps or bond/ring distortions despite accurate basin placement, which Eq. (8) repairs cleanly in ~264 ms (98.7% PB-Valid). (2) <b>Local minimization cannot escape misplaced energy basins:</b> even Amber ff14SB + OpenFF 2.1.0 sidechain relaxation shifts atoms by only ~0.3–1.0 A, leaving wrong-subpocket Top-1 poses trapped locally. (3) <b>Surgical Top-20 pool rescoring on Casos Omissos is the key missing lever:</b> V7-Online (AUROC = 0.871) already isolates the ~18–25% failure cohort whose combined multi-engine Top-20 pool already contains &lt;= 2.0 A poses in <b>94.7%</b> (PoseBusters) and <b>52.5%</b> (Bank 2-40) of cases.",
+        "Three lessons emerge from our zero-leakage progression: (1) <b>Post-docking soft-core to MMFF94s (V8a) eliminates physical geometry failures:</b> roughly 42% (24/57) of PoseBusters validity-adjusted failures in Vina outputs reflect mild steric overlaps or bond/ring distortions despite accurate basin placement, which Eq. (8) repairs cleanly in ~264 ms (98.7% PB-Valid). (2) <b>Local minimization cannot escape misplaced energy basins:</b> even Amber ff14SB + OpenFF 2.1.0 sidechain relaxation shifts atoms by only ~0.3–1.0 A, leaving wrong-subpocket Top-1 poses trapped locally. (3) <b>Surgical Top-20 pool rescoring on intractable cases is the key missing lever:</b> V7-Online (AUROC = 0.871) already isolates the ~18–25% failure cohort whose combined multi-engine Top-20 pool already contains &lt;= 2.0 A poses in <b>94.7%</b> (PoseBusters) and <b>52.5%</b> (Bank 2-40) of cases.",
         s_body,
     ))
 
@@ -448,7 +556,7 @@ def build_pdf(figs: dict[str, Path], out_pdf: Path) -> None:
     ))
 
     t5_raw = [
-        ("1. Neural Pool Rescoring", "vina_kb_v8/run_v8b_vinardo_rescue.py", "Unlock 94.7%/52.5% Top-20 Pool Oracle via GNINA / RTMScore on Casos Omissos"),
+        ("1. Neural Pool Rescoring", "vina_kb_v8/run_v8b_vinardo_rescue.py", "Unlock 94.7%/52.5% Top-20 Pool Oracle via GNINA / RTMScore on abstention-flagged intractable cases"),
         ("2. CUDA / Metal Backend", "vina_src/src/lib/gpu_grid.h", "Port 59–284x grid & 1.33M poses/s batch kernels beyond AMD ROCm"),
         ("3. Conformal --flex Apo", "vina_kb_v7/meta_router.py", "Trigger flexible sidechains when V7 flags severe Apo clash risk"),
         ("4. dG Affinity Head", "vina_src/src/lib/hf_scorer.cpp", "Calibrate desolvation/entropy on Bank 3A for cross-target Kd/Ki"),
@@ -478,7 +586,7 @@ def build_pdf(figs: dict[str, Path], out_pdf: Path) -> None:
 
     story.append(Paragraph("8. Acknowledgments and Mandatory Attributions", s_h1))
     story.append(Paragraph(
-        "The author thanks the <b>Universidade Federal do Rio Grande do Norte (UFRN)</b>, the <b>Departamento de Farmácia (FAR)</b>, and the <b>Laboratório de Química Farmacêutica Computacional (LABQFC)</b> for institutional support <i>[optional grant notice: CAPES Finance Code 001 / CNPq Grant — confirm before upload]</i>. "
+        "The author thanks the <b>Universidade Federal do Rio Grande do Norte (UFRN)</b>, the <b>Departamento de Farmácia (FAR)</b>, and the <b>Laboratório de Química Farmacêutica Computacional (LABQFC)</b> for institutional support, as well as the <b>Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq)</b> for financial support via a Research Productivity Fellowship (<i>Bolsa de Produtividade em Pesquisa – PQ</i>, Chamada CNPq nº 23/2025, Process <font face='Courier'>304208/2026-4</font>). "
         "<b>Mandatory Software &amp; Database Attributions:</b> Vina-KB builds upon <b>AutoDock Vina 1.1.2</b> (Oleg Trott &amp; Arthur J. Olson, The Scripps Research Institute) [1] under the Apache-2.0 License with full modification notices preserved. Experimental protein–ligand coordinates and affinities were retrieved from the <b>RCSB Protein Data Bank</b> (<font color='#0e6251'>https://www.rcsb.org/</font>) [33] under the RCSB PDB Usage Policy. Virtual screening bioactivity cohorts were retrieved from the <b>EMBL-EBI ChEMBL Database</b> [34] under ChEMBL Terms of Use. Structural 3D overlays were rendered with <b>PyMOL Open-Source</b> (<font color='#0e6251'>https://www.pymol.org/</font>, Schrödinger, LLC). We also acknowledge <b>RDKit</b>, <b>OpenMM 8.6</b> [28], <b>Open Force Field 2.1.0 Sage</b> [29], <b>PoseBusters</b> [5], <b>Open Babel</b>, <b>scikit-learn</b>, <b>SciPy</b>, <b>NumPy</b>, <b>Matplotlib</b>, <b>ReportLab</b>, and technical engineering support from <b>Orchestrator Gemini 4 Neon</b> (Google Antigravity).",
         s_body,
     ))
