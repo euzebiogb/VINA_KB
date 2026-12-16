@@ -230,7 +230,7 @@ def build_dock_flags(mode: str, weights_file: Path, use_gpu_grid: bool) -> tuple
     if mode in ("best", "fast"):
         return shlex.split(f"{gpu_flag}{v4_base}"), 4
     elif mode == "high_accuracy":
-        return shlex.split(f"--gpu_grid {v4_base} --hf_refine --hf_refine_top 5 --hf_refine_evals 24 --hf_refine_torsions 4"), 8
+        return shlex.split(f"{gpu_flag}{v4_base} --hf_refine --hf_refine_top 5 --hf_refine_evals 24 --hf_refine_torsions 4"), 8
     elif mode == "vinardo":
         return shlex.split(f"{gpu_flag}--scoring vinardo --map_elites --svgd_search --cma_mutate --dro_bfactor 1.0"), 8
     raise ValueError(mode)

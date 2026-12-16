@@ -38,13 +38,22 @@ conda activate vina-kb
 ```
 *(Or install Python dependencies into an existing environment containing `openbabel`, `g++`, `make`, and `libboost`: `pip install -r requirements.txt`.)*
 
-### 2. Compile the Native C++ Vina-KB Engine
-Check that the Boost include/lib paths in `vina_src/build/linux/release/Makefile` match your environment (e.g. `$CONDA_PREFIX`), then build:
+### 2. Compile the Native C++ Vina-KB Engine (No GPU Required!)
+**No GPU (AMD or NVIDIA) is required.** By default, `make` builds a **pure CPU binary** with zero ROCm/CUDA dependencies (`V4-S1 + V8a + V7` runs 100% on CPU at ~3–7 s/ligand):
+
 ```bash
 cd vina_src/build/linux/release
 make -j8
 cd ../../../..
 ```
+
+*(Optional — AMD ROCm HIP GPU Grid Acceleration)*: If you have an AMD GPU with ROCm installed and want hardware-accelerated grid setup (`--gpu_grid`), build with `USE_ROCM=1`:
+```bash
+cd vina_src/build/linux/release
+make clean && make USE_ROCM=1 ROCM_PATH=/opt/rocm GPU_ARCH=gfx1201 -j8
+cd ../../../..
+```
+Even if `--gpu_grid` is passed on a CPU-only build, Vina-KB automatically falls back to CPU cleanly.
 Verify the binary runs:
 ```bash
 ./vina_src/build/linux/release/vina --help_advanced | grep -E "hf_rescore|scoring|soft_repulsion"

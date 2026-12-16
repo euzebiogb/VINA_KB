@@ -1,4 +1,13 @@
-LIBOBJ = cache.o coords.o current_weights.o everything.o grid.o hf_scorer.o szv_grid.o manifold.o model.o monte_carlo.o mutate.o my_pid.o naive_non_cache.o non_cache.o parallel_mc.o parse_pdbqt.o pdb.o quasi_newton.o quaternion.o random.o ssd.o terms.o weighted_terms.o
+USE_ROCM ?= 0
+ROCM_PATH ?= /opt/rocm
+GPU_ARCH ?= gfx1201
+
+LIBOBJ_COMMON = cache.o coords.o current_weights.o everything.o grid.o hf_scorer.o szv_grid.o manifold.o model.o monte_carlo.o mutate.o my_pid.o naive_non_cache.o non_cache.o parallel_mc.o parse_pdbqt.o pdb.o quasi_newton.o quaternion.o random.o ssd.o terms.o weighted_terms.o
+ifeq ($(USE_ROCM),1)
+LIBOBJ = $(LIBOBJ_COMMON)
+else
+LIBOBJ = $(LIBOBJ_COMMON) gpu_grid_stub.o
+endif
 MAINOBJ = main.o
 SPLITOBJ = split.o
 
@@ -26,21 +35,30 @@ LIBS = -lboost_system -lboost_thread -lboost_serialization -lboost_filesystem -l
 %.o : ../../../src/split/%.cpp 
 	$(CC) $(CFLAGS) -I ../../../src/lib -o $@ -c $< 
 
+ifeq ($(USE_ROCM),1)
 all: libvina_gpu_grid.so vina vina_split
+else
+all: vina vina_split
+endif
 
 include dependencies
 
+ifeq ($(USE_ROCM),1)
 libvina_gpu_grid.so: ../../../src/lib/gpu_grid.hip ../../../src/lib/gpu_grid.h
-	/opt/rocm-6.4.0/bin/hipcc -O3 --offload-arch=gfx1201 -shared -fPIC ../../../src/lib/gpu_grid.hip -I../../../src/lib -o $@
+	$(ROCM_PATH)/bin/hipcc -O3 --offload-arch=$(GPU_ARCH) -shared -fPIC ../../../src/lib/gpu_grid.hip -I../../../src/lib -o $@
 
 vina: $(MAINOBJ) $(LIBOBJ) | libvina_gpu_grid.so
-	$(CC) $(LDFLAGS) -o $@ $^ -L. -lvina_gpu_grid -L/opt/rocm-6.4.0/lib -lamdhip64 -Wl,-rpath,'$$ORIGIN' -Wl,-rpath,/opt/rocm-6.4.0/lib $(LIBS)
+	$(CC) $(LDFLAGS) -o $@ $^ -L. -lvina_gpu_grid -L$(ROCM_PATH)/lib -lamdhip64 -Wl,-rpath,'$$ORIGIN' -Wl,-rpath,$(ROCM_PATH)/lib $(LIBS)
+else
+vina: $(MAINOBJ) $(LIBOBJ)
+	$(CC) $(LDFLAGS) -o $@ $^ $(LIBS)
+endif
 
 vina_split: $(SPLITOBJ)
 	$(CC) $(LDFLAGS) -o $@ $^ $(LIBS)
 
 clean:
-	rm -f *.o
+	rm -f *.o libvina_gpu_grid.so vina vina_split
 
 depend:
 	ln -sf `${GPP} -print-file-name=libstdc++.a`
