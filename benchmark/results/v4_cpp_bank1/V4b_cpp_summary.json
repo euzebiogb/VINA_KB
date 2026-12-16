@@ -1,0 +1,58 @@
+{
+  "tag": "V4b_cpp",
+  "extra_args": "--map_elites --svgd_search --cma_mutate --dro_bfactor 0.35 --hf_refine --hf_weights /home/euzebiogb/vina_kb_work/v21_weights.txt",
+  "overall": {
+    "n": 30,
+    "top1_success_2A_pct": 53.3,
+    "top3_success_2A_pct": 63.3,
+    "top9_success_2A_pct": 66.7,
+    "rmsd_top1_median": 1.533,
+    "rmsd_top1_mean": 3.193,
+    "local_drift_median": 0.326,
+    "local_drift_mean": 0.469,
+    "redock_time_mean_ms": 11007.3,
+    "redock_time_median_ms": 9304.7,
+    "local_time_mean_ms": 71.6
+  },
+  "by_stratum": {
+    "rigid": {
+      "n": 10,
+      "top1_success_2A_pct": 40.0,
+      "top3_success_2A_pct": 50.0,
+      "top9_success_2A_pct": 50.0,
+      "rmsd_top1_median": 4.254,
+      "rmsd_top1_mean": 4.183,
+      "local_drift_median": 0.377,
+      "local_drift_mean": 0.555,
+      "redock_time_mean_ms": 3373.4,
+      "redock_time_median_ms": 3588.2,
+      "local_time_mean_ms": 79.0
+    },
+    "medium": {
+      "n": 10,
+      "top1_success_2A_pct": 70.0,
+      "top3_success_2A_pct": 90.0,
+      "top9_success_2A_pct": 90.0,
+      "rmsd_top1_median": 0.827,
+      "rmsd_top1_mean": 2.186,
+      "local_drift_median": 0.323,
+      "local_drift_mean": 0.401,
+      "redock_time_mean_ms": 9985.2,
+      "redock_time_median_ms": 9304.7,
+      "local_time_mean_ms": 68.9
+    },
+    "flexible": {
+      "n": 10,
+      "top1_success_2A_pct": 50.0,
+      "top3_success_2A_pct": 50.0,
+      "top9_success_2A_pct": 60.0,
+      "rmsd_top1_median": 1.928,
+      "rmsd_top1_mean": 3.211,
+      "local_drift_median": 0.382,
+      "local_drift_mean": 0.452,
+      "redock_time_mean_ms": 19663.3,
+      "redock_time_median_ms": 20145.2,
+      "local_time_mean_ms": 66.9
+    }
+  }
+}

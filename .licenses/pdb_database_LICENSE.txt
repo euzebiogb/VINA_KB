@@ -1,0 +1,4 @@
+RCSB Protein Data Bank Usage Policy Notification
+URL: https://www.rcsb.org/pages/usage-policy
+Recorded at: 2026-12-15T14:36:00-03:00
+Notice: The user has been notified to review the RCSB PDB usage policy at https://www.rcsb.org/pages/usage-policy before using downloaded PDB metadata and coordinate files.

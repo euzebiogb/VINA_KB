@@ -1,0 +1,48 @@
+HETATM    1  C 0 NAT N 901      42.996 -26.708  10.409  1.00  0.00           C  
+HETATM    2  C 1 NAT N 901      35.214 -25.205   7.677  1.00  0.00           C  
+HETATM    3  C 2 NAT N 901      36.405 -24.918   8.298  1.00  0.00           C  
+HETATM    4  C 3 NAT N 901      36.737 -25.530   9.494  1.00  0.00           C  
+HETATM    5  C 4 NAT N 901      35.445 -26.497  12.528  1.00  0.00           C  
+HETATM    6  C 5 NAT N 901      40.293 -28.131  13.344  1.00  0.00           C  
+HETATM    7  C 6 NAT N 901      41.593 -27.891  13.769  1.00  0.00           C  
+HETATM    8  C 7 NAT N 901      42.556 -27.432  12.884  1.00  0.00           C  
+HETATM    9  C 8 NAT N 901      40.787 -27.105   9.701  1.00  0.00           C  
+HETATM   10  C 9 NAT N 901      39.719 -27.164   8.803  1.00  0.00           C  
+HETATM   11  C 0 NAT N 901      39.938 -26.794   7.484  1.00  0.00           C  
+HETATM   12  C 1 NAT N 901      42.194 -27.201  11.570  1.00  0.00           C  
+HETATM   13  C 2 NAT N 901      41.186 -26.358   7.065  1.00  0.00           C  
+HETATM   14  C 3 NAT N 901      42.252 -26.290   7.954  1.00  0.00           C  
+HETATM   15  C 4 NAT N 901      42.037 -26.666   9.264  1.00  0.00           C  
+HETATM   16  C 5 NAT N 901      40.872 -27.435  11.130  1.00  0.00           C  
+HETATM   17  C 6 NAT N 901      39.914 -27.899  12.020  1.00  0.00           C  
+HETATM   18  C 7 NAT N 901      38.513 -28.155  11.558  1.00  0.00           C  
+HETATM   19  C 8 NAT N 901      36.229 -27.156  11.365  1.00  0.00           C  
+HETATM   20  C 9 NAT N 901      35.876 -26.448  10.070  1.00  0.00           C  
+HETATM   21  C 0 NAT N 901      34.680 -26.732   9.435  1.00  0.00           C  
+HETATM   22  C 1 NAT N 901      34.344 -26.108   8.245  1.00  0.00           C  
+HETATM   23  N 2 NAT N 901      37.649 -27.119  11.699  1.00  0.00           N  
+HETATM   24  O 3 NAT N 901      44.174 -26.414  10.402  1.00  0.00           O  
+HETATM   25  O 4 NAT N 901      36.063 -25.660  13.241  1.00  0.00           O  
+HETATM   26  O 5 NAT N 901      34.256 -26.815  12.670  1.00  0.00           O  
+HETATM   27  O 6 NAT N 901      38.201 -29.241  11.063  1.00  0.00           O  
+CONECT    1   12   15   24   24
+CONECT    2    3    3   22
+CONECT    3    4
+CONECT    4   20   20
+CONECT    5   19   25   25   26
+CONECT    6    7    7   17
+CONECT    7    8
+CONECT    8   12   12
+CONECT    9   10   10   15   16
+CONECT   10   11
+CONECT   11   13   13
+CONECT   12   16
+CONECT   13   14
+CONECT   14   15   15
+CONECT   16   17   17
+CONECT   17   18
+CONECT   18   23   27   27
+CONECT   19   20   23
+CONECT   20   21
+CONECT   21   22   22
+END

@@ -1,0 +1,1 @@
+{"n_rec":1145,"n_uniq":190,"batch_poses":19000,"max_parity_diff":0.000093,"cpu_ms":549.83,"gpu_ms":14.25,"speedup":38.59,"gpu_poses_per_sec":1333398.37,"cpu_poses_per_sec":34556.39,"cpu_chk_sum":153131.12}

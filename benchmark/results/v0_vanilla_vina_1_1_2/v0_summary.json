@@ -1,0 +1,61 @@
+{
+  "engine": "AutoDock Vina 1.1.2 (V0 Vanilla Baseline)",
+  "exhaustiveness": 8,
+  "num_modes": 9,
+  "cpu_per_ligand": 4,
+  "seed": 42,
+  "overall": {
+    "n": 30,
+    "top1_success_2A_pct": 46.7,
+    "top3_success_2A_pct": 60.0,
+    "top9_success_2A_pct": 66.7,
+    "rmsd_top1_median": 3.135,
+    "rmsd_top1_mean": 4.116,
+    "local_drift_median": 0.364,
+    "local_drift_mean": 0.448,
+    "redock_time_mean_ms": 7681.3,
+    "redock_time_median_ms": 5660.8,
+    "local_time_mean_ms": 38.1
+  },
+  "by_stratum": {
+    "rigid": {
+      "n": 10,
+      "top1_success_2A_pct": 40.0,
+      "top3_success_2A_pct": 50.0,
+      "top9_success_2A_pct": 50.0,
+      "rmsd_top1_median": 5.079,
+      "rmsd_top1_mean": 4.775,
+      "local_drift_median": 0.404,
+      "local_drift_mean": 0.469,
+      "redock_time_mean_ms": 1917.7,
+      "redock_time_median_ms": 1960.9,
+      "local_time_mean_ms": 46.9
+    },
+    "medium": {
+      "n": 10,
+      "top1_success_2A_pct": 70.0,
+      "top3_success_2A_pct": 80.0,
+      "top9_success_2A_pct": 90.0,
+      "rmsd_top1_median": 1.039,
+      "rmsd_top1_mean": 2.574,
+      "local_drift_median": 0.315,
+      "local_drift_mean": 0.413,
+      "redock_time_mean_ms": 6525.5,
+      "redock_time_median_ms": 5660.8,
+      "local_time_mean_ms": 34.9
+    },
+    "flexible": {
+      "n": 10,
+      "top1_success_2A_pct": 30.0,
+      "top3_success_2A_pct": 50.0,
+      "top9_success_2A_pct": 60.0,
+      "rmsd_top1_median": 4.661,
+      "rmsd_top1_mean": 4.999,
+      "local_drift_median": 0.388,
+      "local_drift_mean": 0.461,
+      "redock_time_mean_ms": 14600.8,
+      "redock_time_median_ms": 13537.8,
+      "local_time_mean_ms": 32.5
+    }
+  }
+}

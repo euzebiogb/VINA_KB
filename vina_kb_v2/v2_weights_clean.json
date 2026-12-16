@@ -1,0 +1,16 @@
+{
+  "n_pre2020_complexes": 45,
+  "best_l2_reg": 0.15,
+  "cv_top1_pct": 37.8,
+  "weights": {
+    "e_hb_dir": 0.0,
+    "e_weak_hb": 0.0,
+    "e_pi_stack": 0.0565,
+    "e_cation_pi": 0.0,
+    "e_halogen": 0.029,
+    "e_salt_bridge": 0.0349,
+    "e_buried_polar": 0.0,
+    "e_sinkhorn": 0.2641,
+    "e_lrt_if": 0.0506
+  }
+}

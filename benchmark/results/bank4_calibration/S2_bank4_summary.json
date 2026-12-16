@@ -1,0 +1,9 @@
+{
+  "tag": "S2_bank4",
+  "n": 50,
+  "top1_2A_pct": 48.0,
+  "top3_2A_pct": 60.0,
+  "top9_2A_pct": 70.0,
+  "rmsd_top1_median": 2.011,
+  "time_mean_ms": 9632.9
+}

@@ -1,0 +1,6451 @@
+{
+  "features": {
+    "v7_pre_count": 64,
+    "v7_online_count": 82,
+    "pre_cols": [
+      "box_vol",
+      "box_max_dim",
+      "box_anisotropy",
+      "pkt_atom_cnt_6A",
+      "pkt_atom_cnt_10A",
+      "pkt_heavy_density_10A",
+      "pkt_centroid_shift",
+      "pkt_pca_lambda1",
+      "pkt_pca_lambda3",
+      "pkt_pca_anisotropy",
+      "pkt_burial_ratio",
+      "pkt_openness",
+      "pkt_min_dist_to_center",
+      "pkt_dist_p10_10A",
+      "pkt_bfac_mean_8A",
+      "pkt_bfac_std_8A",
+      "pkt_bfac_max_8A",
+      "pkt_bfac_iqr_8A",
+      "pkt_bfac_norm_ratio",
+      "pkt_frac_hydrophobic",
+      "pkt_frac_aromatic",
+      "pkt_frac_polar",
+      "pkt_frac_charged_pos",
+      "pkt_frac_charged_neg",
+      "pkt_net_charge_proxy",
+      "pkt_hbd_cnt_10A",
+      "pkt_hba_cnt_10A",
+      "pkt_backbone_polar_frac",
+      "pkt_cys_met_his_frac",
+      "pkt_ca_cnt_12A",
+      "anm_lambda1",
+      "anm_lambda_ratio_3_1",
+      "anm_inv_lambda_sum5",
+      "anm_trace_inv_8A",
+      "lig_heavy_atoms",
+      "lig_mw",
+      "lig_rot_bonds",
+      "lig_pdbqt_torsions",
+      "lig_flex_density",
+      "lig_hbd",
+      "lig_hba",
+      "lig_tpsa",
+      "lig_logp",
+      "lig_qed",
+      "lig_fsp3",
+      "lig_arom_rings",
+      "lig_aliph_rings",
+      "lig_num_rings",
+      "lig_formal_charge",
+      "lig_abs_charge",
+      "lig_halogens",
+      "lig_heavy_halogens",
+      "lig_p_s_count",
+      "lig_bertz_ct",
+      "lig_hall_kier_alpha",
+      "cpl_hbd_x_rec_hba",
+      "cpl_hba_x_rec_hbd",
+      "cpl_arom_product",
+      "cpl_charge_complement",
+      "cpl_size_to_box_ratio",
+      "cpl_size_to_pkt_ratio",
+      "cpl_rot_x_bfac",
+      "cpl_rot_x_anm_soft",
+      "cpl_burial_x_rot"
+    ],
+    "online_cols": [
+      "box_vol",
+      "box_max_dim",
+      "box_anisotropy",
+      "pkt_atom_cnt_6A",
+      "pkt_atom_cnt_10A",
+      "pkt_heavy_density_10A",
+      "pkt_centroid_shift",
+      "pkt_pca_lambda1",
+      "pkt_pca_lambda3",
+      "pkt_pca_anisotropy",
+      "pkt_burial_ratio",
+      "pkt_openness",
+      "pkt_min_dist_to_center",
+      "pkt_dist_p10_10A",
+      "pkt_bfac_mean_8A",
+      "pkt_bfac_std_8A",
+      "pkt_bfac_max_8A",
+      "pkt_bfac_iqr_8A",
+      "pkt_bfac_norm_ratio",
+      "pkt_frac_hydrophobic",
+      "pkt_frac_aromatic",
+      "pkt_frac_polar",
+      "pkt_frac_charged_pos",
+      "pkt_frac_charged_neg",
+      "pkt_net_charge_proxy",
+      "pkt_hbd_cnt_10A",
+      "pkt_hba_cnt_10A",
+      "pkt_backbone_polar_frac",
+      "pkt_cys_met_his_frac",
+      "pkt_ca_cnt_12A",
+      "anm_lambda1",
+      "anm_lambda_ratio_3_1",
+      "anm_inv_lambda_sum5",
+      "anm_trace_inv_8A",
+      "lig_heavy_atoms",
+      "lig_mw",
+      "lig_rot_bonds",
+      "lig_pdbqt_torsions",
+      "lig_flex_density",
+      "lig_hbd",
+      "lig_hba",
+      "lig_tpsa",
+      "lig_logp",
+      "lig_qed",
+      "lig_fsp3",
+      "lig_arom_rings",
+      "lig_aliph_rings",
+      "lig_num_rings",
+      "lig_formal_charge",
+      "lig_abs_charge",
+      "lig_halogens",
+      "lig_heavy_halogens",
+      "lig_p_s_count",
+      "lig_bertz_ct",
+      "lig_hall_kier_alpha",
+      "cpl_hbd_x_rec_hba",
+      "cpl_hba_x_rec_hbd",
+      "cpl_arom_product",
+      "cpl_charge_complement",
+      "cpl_size_to_box_ratio",
+      "cpl_size_to_pkt_ratio",
+      "cpl_rot_x_bfac",
+      "cpl_rot_x_anm_soft",
+      "cpl_burial_x_rot",
+      "s1_top1_score",
+      "s1_score_per_heavy",
+      "s1_score_gap_1_2",
+      "s1_score_gap_1_3",
+      "s1_score_spread_top5",
+      "s1_top3_rmsd_spread",
+      "s1_top5_rmsd_spread",
+      "s1_hf_e_hf",
+      "s1_hf_e_sink",
+      "s1_hf_e_lrt",
+      "s1_hf_e_pi",
+      "s1_hf_e_hal",
+      "s1_hf_e_sb",
+      "s1_hf_e_whb",
+      "s1_hf_minus_vina",
+      "s1_pose_min_rec_dist",
+      "s1_pose_clash_ratio",
+      "s1_pose_num_modes"
+    ]
+  },
+  "models": {
+    "top1_2A": {
+      "V7-Pre": {
+        "selected_family": "HistGB_d2",
+        "cv_results": {
+          "LogReg_L2": {
+            "oof_routed_l0_pct": 48.1,
+            "oof_routed_l2_pct": 48.1,
+            "oof_mean_brier": 0.1758,
+            "oof_omisso_auroc": 0.8476,
+            "oof_omisso_auprc": 0.8274,
+            "composite_cv_score": 0.58178
+          },
+          "ShallowRF": {
+            "oof_routed_l0_pct": 47.47,
+            "oof_routed_l2_pct": 48.1,
+            "oof_mean_brier": 0.1955,
+            "oof_omisso_auroc": 0.7946,
+            "oof_omisso_auprc": 0.7751,
+            "composite_cv_score": 0.56771
+          },
+          "HistGB_d2": {
+            "oof_routed_l0_pct": 48.73,
+            "oof_routed_l2_pct": 50.0,
+            "oof_mean_brier": 0.1857,
+            "oof_omisso_auroc": 0.8144,
+            "oof_omisso_auprc": 0.7785,
+            "composite_cv_score": 0.58798
+          }
+        },
+        "bank4_crc_calibration": {
+          "alpha_0.10": {
+            "tau_solv": 0.99,
+            "cal_coverage_pct": 0.0,
+            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_selected_success_pct": 0.0
+          },
+          "alpha_0.15": {
+            "tau_solv": 0.645,
+            "cal_coverage_pct": 32.0,
+            "cal_omisso_rate_accepted_pct": 6.2,
+            "cal_selected_success_pct": 87.5
+          },
+          "alpha_0.20": {
+            "tau_solv": 0.58,
+            "cal_coverage_pct": 42.0,
+            "cal_omisso_rate_accepted_pct": 14.3,
+            "cal_selected_success_pct": 81.0
+          },
+          "alpha_0.25": {
+            "tau_solv": 0.54,
+            "cal_coverage_pct": 46.0,
+            "cal_omisso_rate_accepted_pct": 21.7,
+            "cal_selected_success_pct": 73.9
+          }
+        },
+        "top_features": {
+          "solv_direct": [
+            [
+              "pkt_atom_cnt_10A",
+              0.0914
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0442
+            ],
+            [
+              "lig_aliph_rings",
+              0.025
+            ],
+            [
+              "lig_flex_density",
+              0.015
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.012
+            ],
+            [
+              "lig_heavy_atoms",
+              0.0104
+            ],
+            [
+              "pkt_frac_hydrophobic",
+              0.0094
+            ],
+            [
+              "lig_bertz_ct",
+              0.0072
+            ]
+          ],
+          "v0": [
+            [
+              "lig_flex_density",
+              0.0862
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0362
+            ],
+            [
+              "anm_lambda_ratio_3_1",
+              0.0144
+            ],
+            [
+              "lig_aliph_rings",
+              0.0127
+            ],
+            [
+              "pkt_bfac_iqr_8A",
+              0.0083
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.007
+            ],
+            [
+              "pkt_pca_lambda3",
+              0.0063
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0056
+            ]
+          ],
+          "v4_s1": [
+            [
+              "pkt_atom_cnt_10A",
+              0.0635
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.06
+            ],
+            [
+              "cpl_rot_x_anm_soft",
+              0.0227
+            ],
+            [
+              "lig_flex_density",
+              0.0102
+            ],
+            [
+              "lig_aliph_rings",
+              0.0075
+            ],
+            [
+              "box_vol",
+              0.0073
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0066
+            ],
+            [
+              "cpl_size_to_box_ratio",
+              0.006
+            ]
+          ],
+          "v4b": [
+            [
+              "pkt_atom_cnt_6A",
+              0.0606
+            ],
+            [
+              "lig_aliph_rings",
+              0.0309
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0255
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0184
+            ],
+            [
+              "lig_flex_density",
+              0.016
+            ],
+            [
+              "lig_num_rings",
+              0.0099
+            ],
+            [
+              "anm_lambda_ratio_3_1",
+              0.0072
+            ],
+            [
+              "pkt_frac_hydrophobic",
+              0.0055
+            ]
+          ],
+          "v6a": [
+            [
+              "lig_flex_density",
+              0.0378
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0327
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0298
+            ],
+            [
+              "lig_aliph_rings",
+              0.0296
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0169
+            ],
+            [
+              "anm_lambda_ratio_3_1",
+              0.0147
+            ],
+            [
+              "pkt_frac_polar",
+              0.0105
+            ],
+            [
+              "lig_heavy_atoms",
+              0.0071
+            ]
+          ],
+          "v6b": [
+            [
+              "pkt_atom_cnt_10A",
+              0.0905
+            ],
+            [
+              "lig_flex_density",
+              0.0544
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0364
+            ],
+            [
+              "lig_aliph_rings",
+              0.0199
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0157
+            ],
+            [
+              "lig_heavy_atoms",
+              0.0099
+            ],
+            [
+              "pkt_net_charge_proxy",
+              0.0068
+            ],
+            [
+              "pkt_frac_hydrophobic",
+              0.0055
+            ]
+          ]
+        }
+      },
+      "V7-Online": {
+        "selected_family": "ShallowRF",
+        "cv_results": {
+          "LogReg_L2": {
+            "oof_routed_l0_pct": 46.84,
+            "oof_routed_l2_pct": 46.84,
+            "oof_mean_brier": 0.1542,
+            "oof_omisso_auroc": 0.8597,
+            "oof_omisso_auprc": 0.8384,
+            "composite_cv_score": 0.57419
+          },
+          "ShallowRF": {
+            "oof_routed_l0_pct": 49.37,
+            "oof_routed_l2_pct": 49.37,
+            "oof_mean_brier": 0.1604,
+            "oof_omisso_auroc": 0.8575,
+            "oof_omisso_auprc": 0.8316,
+            "composite_cv_score": 0.59823
+          },
+          "HistGB_d2": {
+            "oof_routed_l0_pct": 48.73,
+            "oof_routed_l2_pct": 49.37,
+            "oof_mean_brier": 0.1509,
+            "oof_omisso_auroc": 0.867,
+            "oof_omisso_auprc": 0.8421,
+            "composite_cv_score": 0.59793
+          }
+        },
+        "bank4_crc_calibration": {
+          "alpha_0.10": {
+            "tau_solv": 0.99,
+            "cal_coverage_pct": 0.0,
+            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_selected_success_pct": 0.0
+          },
+          "alpha_0.15": {
+            "tau_solv": 0.65,
+            "cal_coverage_pct": 26.0,
+            "cal_omisso_rate_accepted_pct": 7.7,
+            "cal_selected_success_pct": 92.3
+          },
+          "alpha_0.20": {
+            "tau_solv": 0.635,
+            "cal_coverage_pct": 30.0,
+            "cal_omisso_rate_accepted_pct": 13.3,
+            "cal_selected_success_pct": 86.7
+          },
+          "alpha_0.25": {
+            "tau_solv": 0.43,
+            "cal_coverage_pct": 56.0,
+            "cal_omisso_rate_accepted_pct": 21.4,
+            "cal_selected_success_pct": 67.9
+          }
+        },
+        "top_features": {
+          "solv_direct": [
+            [
+              "s1_score_spread_top5",
+              0.1014
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0897
+            ],
+            [
+              "pkt_heavy_density_10A",
+              0.0588
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.042
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0419
+            ],
+            [
+              "s1_score_per_heavy",
+              0.0415
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0394
+            ],
+            [
+              "pkt_ca_cnt_12A",
+              0.0378
+            ]
+          ],
+          "v0": [
+            [
+              "s1_score_spread_top5",
+              0.1071
+            ],
+            [
+              "s1_score_per_heavy",
+              0.0885
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0855
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0623
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.0621
+            ],
+            [
+              "s1_top1_score",
+              0.0585
+            ],
+            [
+              "pkt_heavy_density_10A",
+              0.0368
+            ],
+            [
+              "s1_pose_num_modes",
+              0.035
+            ]
+          ],
+          "v4_s1": [
+            [
+              "s1_score_per_heavy",
+              0.0937
+            ],
+            [
+              "s1_score_spread_top5",
+              0.0865
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0787
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0663
+            ],
+            [
+              "s1_top1_score",
+              0.0496
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.048
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0445
+            ],
+            [
+              "pkt_heavy_density_10A",
+              0.0432
+            ]
+          ],
+          "v4b": [
+            [
+              "s1_score_spread_top5",
+              0.0836
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0766
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.0697
+            ],
+            [
+              "s1_score_per_heavy",
+              0.0646
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0521
+            ],
+            [
+              "pkt_heavy_density_10A",
+              0.048
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0408
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0363
+            ]
+          ],
+          "v6a": [
+            [
+              "s1_score_spread_top5",
+              0.1063
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0811
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.0591
+            ],
+            [
+              "s1_top1_score",
+              0.057
+            ],
+            [
+              "s1_score_per_heavy",
+              0.0569
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0557
+            ],
+            [
+              "pkt_heavy_density_10A",
+              0.0385
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.033
+            ]
+          ],
+          "v6b": [
+            [
+              "s1_score_spread_top5",
+              0.1127
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0882
+            ],
+            [
+              "s1_score_per_heavy",
+              0.0515
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.0506
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0447
+            ],
+            [
+              "pkt_heavy_density_10A",
+              0.0446
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0405
+            ],
+            [
+              "s1_pose_num_modes",
+              0.0299
+            ]
+          ]
+        }
+      }
+    },
+    "pb_valid_2A": {
+      "V7-Pre": {
+        "selected_family": "HistGB_d2",
+        "cv_results": {
+          "LogReg_L2": {
+            "oof_routed_l0_pct": 45.57,
+            "oof_routed_l2_pct": 46.2,
+            "oof_mean_brier": 0.1891,
+            "oof_omisso_auroc": 0.7973,
+            "oof_omisso_auprc": 0.7939,
+            "composite_cv_score": 0.5501
+          },
+          "ShallowRF": {
+            "oof_routed_l0_pct": 46.84,
+            "oof_routed_l2_pct": 46.2,
+            "oof_mean_brier": 0.1981,
+            "oof_omisso_auroc": 0.7975,
+            "oof_omisso_auprc": 0.7764,
+            "composite_cv_score": 0.55509
+          },
+          "HistGB_d2": {
+            "oof_routed_l0_pct": 48.73,
+            "oof_routed_l2_pct": 48.1,
+            "oof_mean_brier": 0.1939,
+            "oof_omisso_auroc": 0.8186,
+            "oof_omisso_auprc": 0.7921,
+            "composite_cv_score": 0.57789
+          }
+        },
+        "bank4_crc_calibration": {
+          "alpha_0.10": {
+            "tau_solv": 0.99,
+            "cal_coverage_pct": 0.0,
+            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_selected_success_pct": 0.0
+          },
+          "alpha_0.15": {
+            "tau_solv": 0.705,
+            "cal_coverage_pct": 26.0,
+            "cal_omisso_rate_accepted_pct": 7.7,
+            "cal_selected_success_pct": 92.3
+          },
+          "alpha_0.20": {
+            "tau_solv": 0.675,
+            "cal_coverage_pct": 28.0,
+            "cal_omisso_rate_accepted_pct": 14.3,
+            "cal_selected_success_pct": 85.7
+          },
+          "alpha_0.25": {
+            "tau_solv": 0.665,
+            "cal_coverage_pct": 30.0,
+            "cal_omisso_rate_accepted_pct": 20.0,
+            "cal_selected_success_pct": 80.0
+          }
+        },
+        "top_features": {
+          "solv_direct": [
+            [
+              "pkt_atom_cnt_10A",
+              0.0589
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0333
+            ],
+            [
+              "pkt_frac_hydrophobic",
+              0.0249
+            ],
+            [
+              "lig_aliph_rings",
+              0.0178
+            ],
+            [
+              "lig_flex_density",
+              0.0165
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0136
+            ],
+            [
+              "pkt_cys_met_his_frac",
+              0.0135
+            ],
+            [
+              "lig_bertz_ct",
+              0.0071
+            ]
+          ],
+          "v0": [
+            [
+              "lig_flex_density",
+              0.0936
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0201
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.016
+            ],
+            [
+              "lig_aliph_rings",
+              0.0149
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0131
+            ],
+            [
+              "lig_hbd",
+              0.007
+            ],
+            [
+              "anm_lambda_ratio_3_1",
+              0.0066
+            ],
+            [
+              "pkt_frac_hydrophobic",
+              0.0063
+            ]
+          ],
+          "v4_s1": [
+            [
+              "pkt_atom_cnt_6A",
+              0.0546
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.038
+            ],
+            [
+              "lig_flex_density",
+              0.0212
+            ],
+            [
+              "cpl_rot_x_anm_soft",
+              0.0179
+            ],
+            [
+              "pkt_net_charge_proxy",
+              0.01
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0099
+            ],
+            [
+              "pkt_cys_met_his_frac",
+              0.0073
+            ],
+            [
+              "cpl_size_to_box_ratio",
+              0.0066
+            ]
+          ],
+          "v4b": [
+            [
+              "pkt_atom_cnt_6A",
+              0.049
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0302
+            ],
+            [
+              "lig_aliph_rings",
+              0.0195
+            ],
+            [
+              "pkt_frac_hydrophobic",
+              0.0158
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0153
+            ],
+            [
+              "lig_flex_density",
+              0.0111
+            ],
+            [
+              "pkt_hba_cnt_10A",
+              0.0076
+            ],
+            [
+              "lig_bertz_ct",
+              0.0073
+            ]
+          ],
+          "v6a": [
+            [
+              "pkt_atom_cnt_6A",
+              0.0455
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0404
+            ],
+            [
+              "lig_aliph_rings",
+              0.0325
+            ],
+            [
+              "lig_flex_density",
+              0.0243
+            ],
+            [
+              "cpl_rot_x_anm_soft",
+              0.0099
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0093
+            ],
+            [
+              "pkt_net_charge_proxy",
+              0.0084
+            ],
+            [
+              "pkt_hba_cnt_10A",
+              0.0075
+            ]
+          ],
+          "v6b": [
+            [
+              "lig_flex_density",
+              0.0601
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0556
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0287
+            ],
+            [
+              "pkt_bfac_norm_ratio",
+              0.0227
+            ],
+            [
+              "lig_aliph_rings",
+              0.0191
+            ],
+            [
+              "pkt_frac_hydrophobic",
+              0.0135
+            ],
+            [
+              "lig_heavy_atoms",
+              0.0115
+            ],
+            [
+              "anm_lambda_ratio_3_1",
+              0.01
+            ]
+          ]
+        }
+      },
+      "V7-Online": {
+        "selected_family": "ShallowRF",
+        "cv_results": {
+          "LogReg_L2": {
+            "oof_routed_l0_pct": 46.2,
+            "oof_routed_l2_pct": 45.57,
+            "oof_mean_brier": 0.1714,
+            "oof_omisso_auroc": 0.8254,
+            "oof_omisso_auprc": 0.8164,
+            "composite_cv_score": 0.55697
+          },
+          "ShallowRF": {
+            "oof_routed_l0_pct": 47.47,
+            "oof_routed_l2_pct": 47.47,
+            "oof_mean_brier": 0.1685,
+            "oof_omisso_auroc": 0.8451,
+            "oof_omisso_auprc": 0.8323,
+            "composite_cv_score": 0.57618
+          },
+          "HistGB_d2": {
+            "oof_routed_l0_pct": 46.84,
+            "oof_routed_l2_pct": 46.84,
+            "oof_mean_brier": 0.1661,
+            "oof_omisso_auroc": 0.8445,
+            "oof_omisso_auprc": 0.8311,
+            "composite_cv_score": 0.57011
+          }
+        },
+        "bank4_crc_calibration": {
+          "alpha_0.10": {
+            "tau_solv": 0.99,
+            "cal_coverage_pct": 0.0,
+            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_selected_success_pct": 0.0
+          },
+          "alpha_0.15": {
+            "tau_solv": 0.63,
+            "cal_coverage_pct": 26.0,
+            "cal_omisso_rate_accepted_pct": 7.7,
+            "cal_selected_success_pct": 92.3
+          },
+          "alpha_0.20": {
+            "tau_solv": 0.63,
+            "cal_coverage_pct": 26.0,
+            "cal_omisso_rate_accepted_pct": 7.7,
+            "cal_selected_success_pct": 92.3
+          },
+          "alpha_0.25": {
+            "tau_solv": 0.62,
+            "cal_coverage_pct": 30.0,
+            "cal_omisso_rate_accepted_pct": 20.0,
+            "cal_selected_success_pct": 80.0
+          }
+        },
+        "top_features": {
+          "solv_direct": [
+            [
+              "s1_score_spread_top5",
+              0.1207
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0802
+            ],
+            [
+              "pkt_heavy_density_10A",
+              0.0529
+            ],
+            [
+              "pkt_hba_cnt_10A",
+              0.0468
+            ],
+            [
+              "pkt_hbd_cnt_10A",
+              0.0395
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0395
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0392
+            ],
+            [
+              "pkt_ca_cnt_12A",
+              0.034
+            ]
+          ],
+          "v0": [
+            [
+              "s1_score_spread_top5",
+              0.1337
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0831
+            ],
+            [
+              "s1_score_per_heavy",
+              0.0803
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.0624
+            ],
+            [
+              "s1_top1_score",
+              0.0521
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0507
+            ],
+            [
+              "pkt_hbd_cnt_10A",
+              0.034
+            ],
+            [
+              "s1_pose_num_modes",
+              0.0289
+            ]
+          ],
+          "v4_s1": [
+            [
+              "s1_score_spread_top5",
+              0.1147
+            ],
+            [
+              "s1_score_per_heavy",
+              0.0837
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0762
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0535
+            ],
+            [
+              "s1_top1_score",
+              0.047
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0435
+            ],
+            [
+              "pkt_hbd_cnt_10A",
+              0.0414
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.038
+            ]
+          ],
+          "v4b": [
+            [
+              "s1_score_spread_top5",
+              0.1033
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0672
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.0584
+            ],
+            [
+              "s1_score_per_heavy",
+              0.0562
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0423
+            ],
+            [
+              "s1_hf_e_hf",
+              0.042
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0395
+            ],
+            [
+              "pkt_hbd_cnt_10A",
+              0.0393
+            ]
+          ],
+          "v6a": [
+            [
+              "s1_score_spread_top5",
+              0.1223
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0688
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.0594
+            ],
+            [
+              "s1_score_per_heavy",
+              0.0568
+            ],
+            [
+              "s1_top1_score",
+              0.0493
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0435
+            ],
+            [
+              "pkt_atom_cnt_6A",
+              0.0363
+            ],
+            [
+              "pkt_heavy_density_10A",
+              0.0321
+            ]
+          ],
+          "v6b": [
+            [
+              "s1_score_spread_top5",
+              0.124
+            ],
+            [
+              "s1_score_gap_1_3",
+              0.0841
+            ],
+            [
+              "s1_score_gap_1_2",
+              0.0421
+            ],
+            [
+              "s1_hf_e_hf",
+              0.0382
+            ],
+            [
+              "pkt_heavy_density_10A",
+              0.0376
+            ],
+            [
+              "pkt_atom_cnt_10A",
+              0.0357
+            ],
+            [
+              "s1_score_per_heavy",
+              0.035
+            ],
+            [
+              "s1_top1_score",
+              0.0338
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "cohorts": {
+    "train_pre2020": {
+      "n": 158
+    },
+    "bank4": {
+      "n": 50
+    },
+    "bank1": {
+      "n": 30,
+      "top1_2A": {
+        "V7-Pre": {
+          "n": 30,
+          "solvers": {
+            "v0": {
+              "success_pct": 46.7,
+              "success_ci95": [
+                30.0,
+                63.3
+              ],
+              "pb_valid_2A_pct": 46.7,
+              "pb_valid_2A_ci95": [
+                30.0,
+                63.3
+              ],
+              "rmsd_median": 3.135,
+              "time_median_ms": 5660.8
+            },
+            "v4_s1": {
+              "success_pct": 46.7,
+              "success_ci95": [
+                30.0,
+                63.3
+              ],
+              "pb_valid_2A_pct": 46.7,
+              "pb_valid_2A_ci95": [
+                30.0,
+                63.3
+              ],
+              "rmsd_median": 2.415,
+              "time_median_ms": 3023.6
+            },
+            "v4b": {
+              "success_pct": 53.3,
+              "success_ci95": [
+                36.6,
+                70.0
+              ],
+              "pb_valid_2A_pct": 53.3,
+              "pb_valid_2A_ci95": [
+                36.6,
+                70.0
+              ],
+              "rmsd_median": 1.533,
+              "time_median_ms": 9304.7
+            },
+            "v6a": {
+              "success_pct": 50.0,
+              "success_ci95": [
+                33.3,
+                66.7
+              ],
+              "pb_valid_2A_pct": 50.0,
+              "pb_valid_2A_ci95": [
+                33.3,
+                66.7
+              ],
+              "rmsd_median": 2.681,
+              "time_median_ms": 0.0
+            },
+            "v6b": {
+              "success_pct": 50.0,
+              "success_ci95": [
+                33.3,
+                66.7
+              ],
+              "pb_valid_2A_pct": 50.0,
+              "pb_valid_2A_ci95": [
+                33.3,
+                66.7
+              ],
+              "rmsd_median": 2.687,
+              "time_median_ms": 9496.1
+            }
+          },
+          "vbs_oracle_pct": 56.7,
+          "all_pass_pct": 40.0,
+          "all_fail_omisso_pct": 43.3,
+          "all_fail_omisso_n": 13,
+          "sbs_name": "v4b",
+          "routed_acc": {
+            "success_pct": 50.0,
+            "success_ci95": [
+              33.3,
+              66.7
+            ],
+            "pb_valid_2A_pct": 50.0,
+            "pb_valid_2A_ci95": [
+              33.3,
+              66.7
+            ],
+            "rmsd_median": 2.753,
+            "time_median_ms": 5294.9,
+            "vs_v0": {
+              "improved": 2,
+              "regressed": 1,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 1,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.77679,
+            "wilcoxon_rmsd_vs_sbs": 0.22899,
+            "solver_counts": {
+              "v0": 5,
+              "v4_s1": 5,
+              "v4b": 7,
+              "v6a": 3,
+              "v6b": 10
+            },
+            "oracle_gap_closed_pct": -100.0
+          },
+          "routed_tradeoff": {
+            "success_pct": 50.0,
+            "success_ci95": [
+              33.3,
+              66.7
+            ],
+            "pb_valid_2A_pct": 50.0,
+            "pb_valid_2A_ci95": [
+              33.3,
+              66.7
+            ],
+            "rmsd_median": 2.753,
+            "time_median_ms": 5294.9,
+            "vs_v0": {
+              "improved": 2,
+              "regressed": 1,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 1,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.52351,
+            "wilcoxon_rmsd_vs_sbs": 0.03907,
+            "solver_counts": {
+              "v0": 6,
+              "v4_s1": 6,
+              "v4b": 6,
+              "v6a": 3,
+              "v6b": 9
+            },
+            "oracle_gap_closed_pct": -100.0
+          },
+          "omisso_detection": {
+            "auroc": 0.8326,
+            "auprc": 0.8254,
+            "baseline_omisso_rate_pct": 43.3,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 43.3
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.645,
+                "coverage_pct": 40.0,
+                "abstained_pct": 60.0,
+                "accepted_n": 12,
+                "accepted_omisso_leak_pct": 16.7,
+                "accepted_routed_success_pct": 66.7,
+                "abstained_true_omisso_precision_pct": 61.1
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.58,
+                "coverage_pct": 40.0,
+                "abstained_pct": 60.0,
+                "accepted_n": 12,
+                "accepted_omisso_leak_pct": 16.7,
+                "accepted_routed_success_pct": 66.7,
+                "abstained_true_omisso_precision_pct": 61.1
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.54,
+                "coverage_pct": 40.0,
+                "abstained_pct": 60.0,
+                "accepted_n": 12,
+                "accepted_omisso_leak_pct": 16.7,
+                "accepted_routed_success_pct": 66.7,
+                "abstained_true_omisso_precision_pct": 61.1
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              20.0,
+              23.3,
+              26.7,
+              30.0,
+              33.3,
+              36.7,
+              40.0,
+              43.3,
+              46.7,
+              50.0,
+              53.3,
+              56.7,
+              60.0,
+              63.3,
+              66.7,
+              70.0,
+              73.3,
+              76.7,
+              80.0,
+              83.3,
+              86.7,
+              90.0,
+              93.3,
+              96.7,
+              100.0
+            ],
+            "accepted_success_pct": [
+              83.33,
+              71.43,
+              62.5,
+              66.67,
+              70.0,
+              72.73,
+              66.67,
+              69.23,
+              71.43,
+              73.33,
+              75.0,
+              70.59,
+              66.67,
+              63.16,
+              60.0,
+              61.9,
+              59.09,
+              60.87,
+              58.33,
+              60.0,
+              57.69,
+              55.56,
+              53.57,
+              51.72,
+              50.0
+            ],
+            "accepted_omisso_leak_pct": [
+              0.0,
+              14.29,
+              25.0,
+              22.22,
+              20.0,
+              18.18,
+              16.67,
+              15.38,
+              14.29,
+              13.33,
+              12.5,
+              17.65,
+              22.22,
+              26.32,
+              30.0,
+              28.57,
+              31.82,
+              30.43,
+              33.33,
+              32.0,
+              34.62,
+              37.04,
+              39.29,
+              41.38,
+              43.33
+            ]
+          }
+        },
+        "V7-Online": {
+          "n": 30,
+          "solvers": {
+            "v0": {
+              "success_pct": 46.7,
+              "success_ci95": [
+                30.0,
+                63.3
+              ],
+              "pb_valid_2A_pct": 46.7,
+              "pb_valid_2A_ci95": [
+                30.0,
+                63.3
+              ],
+              "rmsd_median": 3.135,
+              "time_median_ms": 5660.8
+            },
+            "v4_s1": {
+              "success_pct": 46.7,
+              "success_ci95": [
+                30.0,
+                63.3
+              ],
+              "pb_valid_2A_pct": 46.7,
+              "pb_valid_2A_ci95": [
+                30.0,
+                63.3
+              ],
+              "rmsd_median": 2.415,
+              "time_median_ms": 3023.6
+            },
+            "v4b": {
+              "success_pct": 53.3,
+              "success_ci95": [
+                36.6,
+                70.0
+              ],
+              "pb_valid_2A_pct": 53.3,
+              "pb_valid_2A_ci95": [
+                36.6,
+                70.0
+              ],
+              "rmsd_median": 1.533,
+              "time_median_ms": 9304.7
+            },
+            "v6a": {
+              "success_pct": 50.0,
+              "success_ci95": [
+                33.3,
+                66.7
+              ],
+              "pb_valid_2A_pct": 50.0,
+              "pb_valid_2A_ci95": [
+                33.3,
+                66.7
+              ],
+              "rmsd_median": 2.681,
+              "time_median_ms": 0.0
+            },
+            "v6b": {
+              "success_pct": 50.0,
+              "success_ci95": [
+                33.3,
+                66.7
+              ],
+              "pb_valid_2A_pct": 50.0,
+              "pb_valid_2A_ci95": [
+                33.3,
+                66.7
+              ],
+              "rmsd_median": 2.687,
+              "time_median_ms": 9496.1
+            }
+          },
+          "vbs_oracle_pct": 56.7,
+          "all_pass_pct": 40.0,
+          "all_fail_omisso_pct": 43.3,
+          "all_fail_omisso_n": 13,
+          "sbs_name": "v4b",
+          "routed_acc": {
+            "success_pct": 46.7,
+            "success_ci95": [
+              30.0,
+              63.3
+            ],
+            "pb_valid_2A_pct": 46.7,
+            "pb_valid_2A_ci95": [
+              30.0,
+              63.3
+            ],
+            "rmsd_median": 3.064,
+            "time_median_ms": 11070.4,
+            "vs_v0": {
+              "improved": 2,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 2,
+              "p_value": 0.5
+            },
+            "wilcoxon_rmsd_vs_v0": 0.72654,
+            "wilcoxon_rmsd_vs_sbs": 0.46278,
+            "solver_counts": {
+              "v0": 2,
+              "v4_s1": 4,
+              "v4b": 8,
+              "v6a": 1,
+              "v6b": 15
+            },
+            "oracle_gap_closed_pct": -200.0
+          },
+          "routed_tradeoff": {
+            "success_pct": 46.7,
+            "success_ci95": [
+              30.0,
+              63.3
+            ],
+            "pb_valid_2A_pct": 46.7,
+            "pb_valid_2A_ci95": [
+              30.0,
+              63.3
+            ],
+            "rmsd_median": 3.064,
+            "time_median_ms": 11070.4,
+            "vs_v0": {
+              "improved": 2,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 2,
+              "p_value": 0.5
+            },
+            "wilcoxon_rmsd_vs_v0": 0.72654,
+            "wilcoxon_rmsd_vs_sbs": 0.46278,
+            "solver_counts": {
+              "v0": 2,
+              "v4_s1": 5,
+              "v4b": 7,
+              "v6a": 1,
+              "v6b": 15
+            },
+            "oracle_gap_closed_pct": -200.0
+          },
+          "omisso_detection": {
+            "auroc": 0.8597,
+            "auprc": 0.8311,
+            "baseline_omisso_rate_pct": 43.3,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 43.3
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.65,
+                "coverage_pct": 30.0,
+                "abstained_pct": 70.0,
+                "accepted_n": 9,
+                "accepted_omisso_leak_pct": 11.1,
+                "accepted_routed_success_pct": 77.8,
+                "abstained_true_omisso_precision_pct": 57.1
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.635,
+                "coverage_pct": 30.0,
+                "abstained_pct": 70.0,
+                "accepted_n": 9,
+                "accepted_omisso_leak_pct": 11.1,
+                "accepted_routed_success_pct": 77.8,
+                "abstained_true_omisso_precision_pct": 57.1
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.43,
+                "coverage_pct": 53.3,
+                "abstained_pct": 46.7,
+                "accepted_n": 16,
+                "accepted_omisso_leak_pct": 18.8,
+                "accepted_routed_success_pct": 75.0,
+                "abstained_true_omisso_precision_pct": 71.4
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              20.0,
+              23.3,
+              26.7,
+              30.0,
+              33.3,
+              36.7,
+              40.0,
+              43.3,
+              46.7,
+              50.0,
+              53.3,
+              56.7,
+              60.0,
+              63.3,
+              66.7,
+              70.0,
+              73.3,
+              76.7,
+              80.0,
+              83.3,
+              86.7,
+              90.0,
+              93.3,
+              96.7,
+              100.0
+            ],
+            "accepted_success_pct": [
+              100.0,
+              85.71,
+              87.5,
+              77.78,
+              80.0,
+              81.82,
+              83.33,
+              84.62,
+              78.57,
+              80.0,
+              75.0,
+              76.47,
+              72.22,
+              68.42,
+              65.0,
+              61.9,
+              59.09,
+              56.52,
+              54.17,
+              56.0,
+              53.85,
+              51.85,
+              50.0,
+              48.28,
+              46.67
+            ],
+            "accepted_omisso_leak_pct": [
+              0.0,
+              0.0,
+              0.0,
+              11.11,
+              10.0,
+              9.09,
+              8.33,
+              7.69,
+              14.29,
+              13.33,
+              18.75,
+              17.65,
+              22.22,
+              26.32,
+              30.0,
+              28.57,
+              31.82,
+              34.78,
+              33.33,
+              32.0,
+              34.62,
+              37.04,
+              39.29,
+              41.38,
+              43.33
+            ]
+          }
+        }
+      },
+      "pb_valid_2A": {
+        "V7-Pre": {
+          "n": 30,
+          "solvers": {
+            "v0": {
+              "success_pct": 46.7,
+              "success_ci95": [
+                30.0,
+                63.3
+              ],
+              "pb_valid_2A_pct": 46.7,
+              "pb_valid_2A_ci95": [
+                30.0,
+                63.3
+              ],
+              "rmsd_median": 3.135,
+              "time_median_ms": 5660.8
+            },
+            "v4_s1": {
+              "success_pct": 46.7,
+              "success_ci95": [
+                30.0,
+                63.3
+              ],
+              "pb_valid_2A_pct": 46.7,
+              "pb_valid_2A_ci95": [
+                30.0,
+                63.3
+              ],
+              "rmsd_median": 2.415,
+              "time_median_ms": 3023.6
+            },
+            "v4b": {
+              "success_pct": 53.3,
+              "success_ci95": [
+                36.6,
+                70.0
+              ],
+              "pb_valid_2A_pct": 53.3,
+              "pb_valid_2A_ci95": [
+                36.6,
+                70.0
+              ],
+              "rmsd_median": 1.533,
+              "time_median_ms": 9304.7
+            },
+            "v6a": {
+              "success_pct": 50.0,
+              "success_ci95": [
+                33.3,
+                66.7
+              ],
+              "pb_valid_2A_pct": 50.0,
+              "pb_valid_2A_ci95": [
+                33.3,
+                66.7
+              ],
+              "rmsd_median": 2.681,
+              "time_median_ms": 0.0
+            },
+            "v6b": {
+              "success_pct": 50.0,
+              "success_ci95": [
+                33.3,
+                66.7
+              ],
+              "pb_valid_2A_pct": 50.0,
+              "pb_valid_2A_ci95": [
+                33.3,
+                66.7
+              ],
+              "rmsd_median": 2.687,
+              "time_median_ms": 9496.1
+            }
+          },
+          "vbs_oracle_pct": 56.7,
+          "all_pass_pct": 40.0,
+          "all_fail_omisso_pct": 43.3,
+          "all_fail_omisso_n": 13,
+          "sbs_name": "v4b",
+          "routed_acc": {
+            "success_pct": 46.7,
+            "success_ci95": [
+              30.0,
+              63.3
+            ],
+            "pb_valid_2A_pct": 46.7,
+            "pb_valid_2A_ci95": [
+              30.0,
+              63.3
+            ],
+            "rmsd_median": 3.062,
+            "time_median_ms": 7764.4,
+            "vs_v0": {
+              "improved": 2,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 2,
+              "p_value": 0.5
+            },
+            "wilcoxon_rmsd_vs_v0": 0.67895,
+            "wilcoxon_rmsd_vs_sbs": 0.17471,
+            "solver_counts": {
+              "v0": 3,
+              "v4_s1": 4,
+              "v4b": 5,
+              "v6a": 6,
+              "v6b": 12
+            },
+            "oracle_gap_closed_pct": -200.0
+          },
+          "routed_tradeoff": {
+            "success_pct": 46.7,
+            "success_ci95": [
+              30.0,
+              63.3
+            ],
+            "pb_valid_2A_pct": 46.7,
+            "pb_valid_2A_ci95": [
+              30.0,
+              63.3
+            ],
+            "rmsd_median": 3.062,
+            "time_median_ms": 7764.4,
+            "vs_v0": {
+              "improved": 2,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 2,
+              "p_value": 0.5
+            },
+            "wilcoxon_rmsd_vs_v0": 0.67097,
+            "wilcoxon_rmsd_vs_sbs": 0.14291,
+            "solver_counts": {
+              "v0": 3,
+              "v4_s1": 5,
+              "v4b": 8,
+              "v6a": 4,
+              "v6b": 10
+            },
+            "oracle_gap_closed_pct": -200.0
+          },
+          "omisso_detection": {
+            "auroc": 0.8145,
+            "auprc": 0.8081,
+            "baseline_omisso_rate_pct": 43.3,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 43.3
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.705,
+                "coverage_pct": 36.7,
+                "abstained_pct": 63.3,
+                "accepted_n": 11,
+                "accepted_omisso_leak_pct": 18.2,
+                "accepted_routed_success_pct": 72.7,
+                "abstained_true_omisso_precision_pct": 57.9
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.675,
+                "coverage_pct": 36.7,
+                "abstained_pct": 63.3,
+                "accepted_n": 11,
+                "accepted_omisso_leak_pct": 18.2,
+                "accepted_routed_success_pct": 72.7,
+                "abstained_true_omisso_precision_pct": 57.9
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.665,
+                "coverage_pct": 36.7,
+                "abstained_pct": 63.3,
+                "accepted_n": 11,
+                "accepted_omisso_leak_pct": 18.2,
+                "accepted_routed_success_pct": 72.7,
+                "abstained_true_omisso_precision_pct": 57.9
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              20.0,
+              23.3,
+              26.7,
+              30.0,
+              33.3,
+              36.7,
+              40.0,
+              43.3,
+              46.7,
+              50.0,
+              53.3,
+              56.7,
+              60.0,
+              63.3,
+              66.7,
+              70.0,
+              73.3,
+              76.7,
+              80.0,
+              83.3,
+              86.7,
+              90.0,
+              93.3,
+              96.7,
+              100.0
+            ],
+            "accepted_success_pct": [
+              83.33,
+              71.43,
+              75.0,
+              77.78,
+              80.0,
+              72.73,
+              66.67,
+              61.54,
+              57.14,
+              53.33,
+              56.25,
+              58.82,
+              55.56,
+              57.89,
+              60.0,
+              57.14,
+              54.55,
+              56.52,
+              54.17,
+              56.0,
+              53.85,
+              51.85,
+              50.0,
+              48.28,
+              46.67
+            ],
+            "accepted_omisso_leak_pct": [
+              0.0,
+              14.29,
+              12.5,
+              11.11,
+              10.0,
+              18.18,
+              16.67,
+              23.08,
+              21.43,
+              26.67,
+              25.0,
+              23.53,
+              27.78,
+              26.32,
+              25.0,
+              28.57,
+              31.82,
+              30.43,
+              33.33,
+              32.0,
+              34.62,
+              37.04,
+              39.29,
+              41.38,
+              43.33
+            ]
+          }
+        },
+        "V7-Online": {
+          "n": 30,
+          "solvers": {
+            "v0": {
+              "success_pct": 46.7,
+              "success_ci95": [
+                30.0,
+                63.3
+              ],
+              "pb_valid_2A_pct": 46.7,
+              "pb_valid_2A_ci95": [
+                30.0,
+                63.3
+              ],
+              "rmsd_median": 3.135,
+              "time_median_ms": 5660.8
+            },
+            "v4_s1": {
+              "success_pct": 46.7,
+              "success_ci95": [
+                30.0,
+                63.3
+              ],
+              "pb_valid_2A_pct": 46.7,
+              "pb_valid_2A_ci95": [
+                30.0,
+                63.3
+              ],
+              "rmsd_median": 2.415,
+              "time_median_ms": 3023.6
+            },
+            "v4b": {
+              "success_pct": 53.3,
+              "success_ci95": [
+                36.6,
+                70.0
+              ],
+              "pb_valid_2A_pct": 53.3,
+              "pb_valid_2A_ci95": [
+                36.6,
+                70.0
+              ],
+              "rmsd_median": 1.533,
+              "time_median_ms": 9304.7
+            },
+            "v6a": {
+              "success_pct": 50.0,
+              "success_ci95": [
+                33.3,
+                66.7
+              ],
+              "pb_valid_2A_pct": 50.0,
+              "pb_valid_2A_ci95": [
+                33.3,
+                66.7
+              ],
+              "rmsd_median": 2.681,
+              "time_median_ms": 0.0
+            },
+            "v6b": {
+              "success_pct": 50.0,
+              "success_ci95": [
+                33.3,
+                66.7
+              ],
+              "pb_valid_2A_pct": 50.0,
+              "pb_valid_2A_ci95": [
+                33.3,
+                66.7
+              ],
+              "rmsd_median": 2.687,
+              "time_median_ms": 9496.1
+            }
+          },
+          "vbs_oracle_pct": 56.7,
+          "all_pass_pct": 40.0,
+          "all_fail_omisso_pct": 43.3,
+          "all_fail_omisso_n": 13,
+          "sbs_name": "v4b",
+          "routed_acc": {
+            "success_pct": 46.7,
+            "success_ci95": [
+              30.0,
+              63.3
+            ],
+            "pb_valid_2A_pct": 46.7,
+            "pb_valid_2A_ci95": [
+              30.0,
+              63.3
+            ],
+            "rmsd_median": 3.064,
+            "time_median_ms": 12519.6,
+            "vs_v0": {
+              "improved": 2,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 2,
+              "p_value": 0.5
+            },
+            "wilcoxon_rmsd_vs_v0": 0.78353,
+            "wilcoxon_rmsd_vs_sbs": 0.26453,
+            "solver_counts": {
+              "v0": 2,
+              "v4_s1": 3,
+              "v4b": 11,
+              "v6a": 1,
+              "v6b": 13
+            },
+            "oracle_gap_closed_pct": -200.0
+          },
+          "routed_tradeoff": {
+            "success_pct": 50.0,
+            "success_ci95": [
+              33.3,
+              66.7
+            ],
+            "pb_valid_2A_pct": 50.0,
+            "pb_valid_2A_ci95": [
+              33.3,
+              66.7
+            ],
+            "rmsd_median": 1.852,
+            "time_median_ms": 11498.2,
+            "vs_v0": {
+              "improved": 3,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 1,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.54828,
+            "wilcoxon_rmsd_vs_sbs": 0.57984,
+            "solver_counts": {
+              "v0": 2,
+              "v4_s1": 4,
+              "v4b": 11,
+              "v6a": 1,
+              "v6b": 12
+            },
+            "oracle_gap_closed_pct": -100.0
+          },
+          "omisso_detection": {
+            "auroc": 0.8733,
+            "auprc": 0.8531,
+            "baseline_omisso_rate_pct": 43.3,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 43.3
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.63,
+                "coverage_pct": 30.0,
+                "abstained_pct": 70.0,
+                "accepted_n": 9,
+                "accepted_omisso_leak_pct": 11.1,
+                "accepted_routed_success_pct": 77.8,
+                "abstained_true_omisso_precision_pct": 57.1
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.63,
+                "coverage_pct": 30.0,
+                "abstained_pct": 70.0,
+                "accepted_n": 9,
+                "accepted_omisso_leak_pct": 11.1,
+                "accepted_routed_success_pct": 77.8,
+                "abstained_true_omisso_precision_pct": 57.1
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.62,
+                "coverage_pct": 30.0,
+                "abstained_pct": 70.0,
+                "accepted_n": 9,
+                "accepted_omisso_leak_pct": 11.1,
+                "accepted_routed_success_pct": 77.8,
+                "abstained_true_omisso_precision_pct": 57.1
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              20.0,
+              23.3,
+              26.7,
+              30.0,
+              33.3,
+              36.7,
+              40.0,
+              43.3,
+              46.7,
+              50.0,
+              53.3,
+              56.7,
+              60.0,
+              63.3,
+              66.7,
+              70.0,
+              73.3,
+              76.7,
+              80.0,
+              83.3,
+              86.7,
+              90.0,
+              93.3,
+              96.7,
+              100.0
+            ],
+            "accepted_success_pct": [
+              83.33,
+              85.71,
+              75.0,
+              77.78,
+              80.0,
+              81.82,
+              83.33,
+              84.62,
+              78.57,
+              80.0,
+              75.0,
+              76.47,
+              77.78,
+              73.68,
+              70.0,
+              66.67,
+              63.64,
+              60.87,
+              58.33,
+              60.0,
+              57.69,
+              55.56,
+              53.57,
+              51.72,
+              50.0
+            ],
+            "accepted_omisso_leak_pct": [
+              0.0,
+              0.0,
+              12.5,
+              11.11,
+              10.0,
+              9.09,
+              8.33,
+              7.69,
+              14.29,
+              13.33,
+              18.75,
+              17.65,
+              16.67,
+              21.05,
+              25.0,
+              28.57,
+              31.82,
+              30.43,
+              33.33,
+              32.0,
+              34.62,
+              37.04,
+              39.29,
+              41.38,
+              43.33
+            ]
+          }
+        }
+      }
+    },
+    "posebusters": {
+      "n": 227,
+      "top1_2A": {
+        "V7-Pre": {
+          "n": 227,
+          "solvers": {
+            "v0": {
+              "success_pct": 73.6,
+              "success_ci95": [
+                67.4,
+                79.3
+              ],
+              "pb_valid_2A_pct": 64.3,
+              "pb_valid_2A_ci95": [
+                57.7,
+                70.5
+              ],
+              "rmsd_median": 0.893,
+              "time_median_ms": 8346.2
+            },
+            "v4_s1": {
+              "success_pct": 77.5,
+              "success_ci95": [
+                71.8,
+                82.4
+              ],
+              "pb_valid_2A_pct": 68.7,
+              "pb_valid_2A_ci95": [
+                62.1,
+                74.4
+              ],
+              "rmsd_median": 0.849,
+              "time_median_ms": 6460.5
+            },
+            "v4b": {
+              "success_pct": 77.1,
+              "success_ci95": [
+                71.4,
+                82.4
+              ],
+              "pb_valid_2A_pct": 67.4,
+              "pb_valid_2A_ci95": [
+                61.2,
+                73.6
+              ],
+              "rmsd_median": 0.867,
+              "time_median_ms": 12901.5
+            },
+            "v6a": {
+              "success_pct": 77.1,
+              "success_ci95": [
+                71.4,
+                82.4
+              ],
+              "pb_valid_2A_pct": 65.2,
+              "pb_valid_2A_ci95": [
+                59.0,
+                71.4
+              ],
+              "rmsd_median": 0.843,
+              "time_median_ms": 17290.8
+            },
+            "v6b": {
+              "success_pct": 77.1,
+              "success_ci95": [
+                71.4,
+                81.9
+              ],
+              "pb_valid_2A_pct": 63.9,
+              "pb_valid_2A_ci95": [
+                57.3,
+                70.0
+              ],
+              "rmsd_median": 0.896,
+              "time_median_ms": 16548.4
+            }
+          },
+          "vbs_oracle_pct": 85.5,
+          "all_pass_pct": 66.1,
+          "all_fail_omisso_pct": 14.5,
+          "all_fail_omisso_n": 33,
+          "sbs_name": "v4_s1",
+          "routed_acc": {
+            "success_pct": 76.7,
+            "success_ci95": [
+              70.9,
+              81.9
+            ],
+            "pb_valid_2A_pct": 67.0,
+            "pb_valid_2A_ci95": [
+              60.8,
+              72.7
+            ],
+            "rmsd_median": 0.846,
+            "time_median_ms": 11716.5,
+            "vs_v0": {
+              "improved": 15,
+              "regressed": 8,
+              "p_value": 0.21003961563110352
+            },
+            "vs_sbs": {
+              "improved": 6,
+              "regressed": 8,
+              "p_value": 0.79052734375
+            },
+            "wilcoxon_rmsd_vs_v0": 0.37178,
+            "wilcoxon_rmsd_vs_sbs": 0.16677,
+            "solver_counts": {
+              "v0": 25,
+              "v4_s1": 53,
+              "v4b": 55,
+              "v6a": 32,
+              "v6b": 62
+            },
+            "oracle_gap_closed_pct": -11.1
+          },
+          "routed_tradeoff": {
+            "success_pct": 76.7,
+            "success_ci95": [
+              70.9,
+              81.9
+            ],
+            "pb_valid_2A_pct": 67.0,
+            "pb_valid_2A_ci95": [
+              60.8,
+              73.1
+            ],
+            "rmsd_median": 0.859,
+            "time_median_ms": 10196.2,
+            "vs_v0": {
+              "improved": 15,
+              "regressed": 8,
+              "p_value": 0.21003961563110352
+            },
+            "vs_sbs": {
+              "improved": 5,
+              "regressed": 7,
+              "p_value": 0.7744140625
+            },
+            "wilcoxon_rmsd_vs_v0": 0.43883,
+            "wilcoxon_rmsd_vs_sbs": 0.09367,
+            "solver_counts": {
+              "v0": 28,
+              "v4_s1": 63,
+              "v4b": 60,
+              "v6a": 28,
+              "v6b": 48
+            },
+            "oracle_gap_closed_pct": -11.1
+          },
+          "omisso_detection": {
+            "auroc": 0.8008,
+            "auprc": 0.4804,
+            "baseline_omisso_rate_pct": 14.5,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 14.5
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.645,
+                "coverage_pct": 61.2,
+                "abstained_pct": 38.8,
+                "accepted_n": 139,
+                "accepted_omisso_leak_pct": 5.8,
+                "accepted_routed_success_pct": 85.6,
+                "abstained_true_omisso_precision_pct": 28.4
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.58,
+                "coverage_pct": 72.2,
+                "abstained_pct": 27.8,
+                "accepted_n": 164,
+                "accepted_omisso_leak_pct": 6.1,
+                "accepted_routed_success_pct": 86.6,
+                "abstained_true_omisso_precision_pct": 36.5
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.54,
+                "coverage_pct": 77.1,
+                "abstained_pct": 22.9,
+                "accepted_n": 175,
+                "accepted_omisso_leak_pct": 6.9,
+                "accepted_routed_success_pct": 85.7,
+                "abstained_true_omisso_precision_pct": 40.4
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              19.8,
+              20.3,
+              20.7,
+              21.1,
+              21.6,
+              22.0,
+              22.5,
+              22.9,
+              23.3,
+              23.8,
+              24.2,
+              24.7,
+              25.1,
+              25.6,
+              26.0,
+              26.4,
+              26.9,
+              27.3,
+              27.8,
+              28.2,
+              28.6,
+              29.1,
+              29.5,
+              30.0,
+              30.4,
+              30.8,
+              31.3,
+              31.7,
+              32.2,
+              32.6,
+              33.0,
+              33.5,
+              33.9,
+              34.4,
+              34.8,
+              35.2,
+              35.7,
+              36.1,
+              36.6,
+              37.0,
+              37.4,
+              37.9,
+              38.3,
+              38.8,
+              39.2,
+              39.6,
+              40.1,
+              40.5,
+              41.0,
+              41.4,
+              41.9,
+              42.3,
+              42.7,
+              43.2,
+              43.6,
+              44.1,
+              44.5,
+              44.9,
+              45.4,
+              45.8,
+              46.3,
+              46.7,
+              47.1,
+              47.6,
+              48.0,
+              48.5,
+              48.9,
+              49.3,
+              49.8,
+              50.2,
+              50.7,
+              51.1,
+              51.5,
+              52.0,
+              52.4,
+              52.9,
+              53.3,
+              53.7,
+              54.2,
+              54.6,
+              55.1,
+              55.5,
+              55.9,
+              56.4,
+              56.8,
+              57.3,
+              57.7,
+              58.1,
+              58.6,
+              59.0,
+              59.5,
+              59.9,
+              60.4,
+              60.8,
+              61.2,
+              61.7,
+              62.1,
+              62.6,
+              63.0,
+              63.4,
+              63.9,
+              64.3,
+              64.8,
+              65.2,
+              65.6,
+              66.1,
+              66.5,
+              67.0,
+              67.4,
+              67.8,
+              68.3,
+              68.7,
+              69.2,
+              69.6,
+              70.0,
+              70.5,
+              70.9,
+              71.4,
+              71.8,
+              72.2,
+              72.7,
+              73.1,
+              73.6,
+              74.0,
+              74.4,
+              74.9,
+              75.3,
+              75.8,
+              76.2,
+              76.7,
+              77.1,
+              77.5,
+              78.0,
+              78.4,
+              78.9,
+              79.3,
+              79.7,
+              80.2,
+              80.6,
+              81.1,
+              81.5,
+              81.9,
+              82.4,
+              82.8,
+              83.3,
+              83.7,
+              84.1,
+              84.6,
+              85.0,
+              85.5,
+              85.9,
+              86.3,
+              86.8,
+              87.2,
+              87.7,
+              88.1,
+              88.5,
+              89.0,
+              89.4,
+              89.9,
+              90.3,
+              90.7,
+              91.2,
+              91.6,
+              92.1,
+              92.5,
+              93.0,
+              93.4,
+              93.8,
+              94.3,
+              94.7,
+              95.2,
+              95.6,
+              96.0,
+              96.5,
+              96.9,
+              97.4,
+              97.8,
+              98.2,
+              98.7,
+              99.1,
+              99.6,
+              100.0
+            ],
+            "accepted_success_pct": [
+              84.44,
+              84.78,
+              85.11,
+              85.42,
+              85.71,
+              86.0,
+              86.27,
+              86.54,
+              86.79,
+              87.04,
+              87.27,
+              87.5,
+              87.72,
+              87.93,
+              88.14,
+              88.33,
+              86.89,
+              87.1,
+              87.3,
+              87.5,
+              87.69,
+              87.88,
+              86.57,
+              86.76,
+              86.96,
+              87.14,
+              87.32,
+              87.5,
+              87.67,
+              87.84,
+              88.0,
+              88.16,
+              88.31,
+              88.46,
+              88.61,
+              88.75,
+              88.89,
+              89.02,
+              89.16,
+              89.29,
+              89.41,
+              89.53,
+              89.66,
+              89.77,
+              89.89,
+              90.0,
+              90.11,
+              90.22,
+              90.32,
+              90.43,
+              90.53,
+              90.62,
+              90.72,
+              90.82,
+              90.91,
+              91.0,
+              91.09,
+              91.18,
+              91.26,
+              91.35,
+              91.43,
+              91.51,
+              91.59,
+              91.67,
+              91.74,
+              90.91,
+              90.99,
+              91.07,
+              91.15,
+              91.23,
+              91.3,
+              90.52,
+              90.6,
+              89.83,
+              89.08,
+              89.17,
+              88.43,
+              87.7,
+              87.8,
+              87.9,
+              87.2,
+              87.3,
+              87.4,
+              87.5,
+              87.6,
+              87.69,
+              87.79,
+              87.88,
+              87.22,
+              86.57,
+              85.93,
+              86.03,
+              86.13,
+              86.23,
+              85.61,
+              85.71,
+              85.82,
+              85.92,
+              86.01,
+              86.11,
+              86.21,
+              86.3,
+              86.39,
+              86.49,
+              86.58,
+              86.67,
+              86.75,
+              86.18,
+              86.27,
+              86.36,
+              86.45,
+              86.54,
+              86.62,
+              86.71,
+              86.16,
+              86.25,
+              86.34,
+              86.42,
+              86.5,
+              86.59,
+              86.67,
+              86.14,
+              86.23,
+              86.31,
+              86.39,
+              86.47,
+              86.55,
+              86.05,
+              86.13,
+              85.63,
+              85.71,
+              85.8,
+              85.88,
+              85.39,
+              84.92,
+              84.44,
+              84.53,
+              84.62,
+              84.7,
+              84.24,
+              83.78,
+              83.33,
+              83.42,
+              82.98,
+              83.07,
+              83.16,
+              83.25,
+              82.81,
+              82.38,
+              82.47,
+              82.56,
+              82.65,
+              82.23,
+              81.82,
+              81.41,
+              81.0,
+              81.09,
+              81.19,
+              80.79,
+              80.39,
+              80.0,
+              80.1,
+              80.19,
+              80.29,
+              79.9,
+              80.0,
+              79.62,
+              79.25,
+              78.87,
+              78.5,
+              78.14,
+              77.78,
+              77.42,
+              77.52,
+              77.63,
+              77.73,
+              77.83,
+              77.93,
+              78.03,
+              77.68,
+              77.33,
+              76.99,
+              76.65
+            ],
+            "accepted_omisso_leak_pct": [
+              4.44,
+              4.35,
+              4.26,
+              4.17,
+              4.08,
+              4.0,
+              3.92,
+              3.85,
+              3.77,
+              3.7,
+              3.64,
+              3.57,
+              3.51,
+              3.45,
+              3.39,
+              3.33,
+              4.92,
+              4.84,
+              4.76,
+              4.69,
+              4.62,
+              4.55,
+              4.48,
+              4.41,
+              4.35,
+              4.29,
+              4.23,
+              4.17,
+              4.11,
+              4.05,
+              4.0,
+              3.95,
+              3.9,
+              3.85,
+              3.8,
+              3.75,
+              3.7,
+              3.66,
+              3.61,
+              3.57,
+              3.53,
+              3.49,
+              3.45,
+              3.41,
+              3.37,
+              3.33,
+              3.3,
+              3.26,
+              3.23,
+              3.19,
+              3.16,
+              3.12,
+              3.09,
+              3.06,
+              3.03,
+              3.0,
+              2.97,
+              2.94,
+              2.91,
+              2.88,
+              2.86,
+              2.83,
+              2.8,
+              2.78,
+              2.75,
+              3.64,
+              3.6,
+              3.57,
+              3.54,
+              3.51,
+              3.48,
+              3.45,
+              3.42,
+              3.39,
+              4.2,
+              4.17,
+              4.13,
+              4.1,
+              4.07,
+              4.03,
+              4.8,
+              4.76,
+              4.72,
+              4.69,
+              4.65,
+              4.62,
+              4.58,
+              4.55,
+              5.26,
+              5.22,
+              5.19,
+              5.15,
+              5.11,
+              5.07,
+              5.76,
+              5.71,
+              5.67,
+              5.63,
+              5.59,
+              5.56,
+              5.52,
+              5.48,
+              5.44,
+              5.41,
+              5.37,
+              5.33,
+              5.3,
+              5.92,
+              5.88,
+              5.84,
+              5.81,
+              5.77,
+              5.73,
+              5.7,
+              6.29,
+              6.25,
+              6.21,
+              6.17,
+              6.13,
+              6.1,
+              6.06,
+              6.02,
+              5.99,
+              5.95,
+              5.92,
+              5.88,
+              5.85,
+              6.4,
+              6.36,
+              6.9,
+              6.86,
+              6.82,
+              6.78,
+              7.3,
+              7.82,
+              7.78,
+              7.73,
+              7.69,
+              7.65,
+              8.15,
+              8.65,
+              8.6,
+              8.56,
+              8.51,
+              8.47,
+              8.42,
+              8.38,
+              8.85,
+              8.81,
+              8.76,
+              8.72,
+              8.67,
+              8.63,
+              8.59,
+              9.05,
+              9.5,
+              9.45,
+              9.41,
+              9.85,
+              10.29,
+              10.73,
+              10.68,
+              10.63,
+              10.58,
+              11.0,
+              10.95,
+              11.37,
+              11.79,
+              12.21,
+              12.62,
+              13.02,
+              13.43,
+              13.36,
+              13.3,
+              13.24,
+              13.18,
+              13.12,
+              13.06,
+              13.0,
+              13.39,
+              13.78,
+              14.16,
+              14.54
+            ]
+          }
+        },
+        "V7-Online": {
+          "n": 227,
+          "solvers": {
+            "v0": {
+              "success_pct": 73.6,
+              "success_ci95": [
+                67.4,
+                79.3
+              ],
+              "pb_valid_2A_pct": 64.3,
+              "pb_valid_2A_ci95": [
+                57.7,
+                70.5
+              ],
+              "rmsd_median": 0.893,
+              "time_median_ms": 8346.2
+            },
+            "v4_s1": {
+              "success_pct": 77.5,
+              "success_ci95": [
+                71.8,
+                82.4
+              ],
+              "pb_valid_2A_pct": 68.7,
+              "pb_valid_2A_ci95": [
+                62.1,
+                74.4
+              ],
+              "rmsd_median": 0.849,
+              "time_median_ms": 6460.5
+            },
+            "v4b": {
+              "success_pct": 77.1,
+              "success_ci95": [
+                71.4,
+                82.4
+              ],
+              "pb_valid_2A_pct": 67.4,
+              "pb_valid_2A_ci95": [
+                61.2,
+                73.6
+              ],
+              "rmsd_median": 0.867,
+              "time_median_ms": 12901.5
+            },
+            "v6a": {
+              "success_pct": 77.1,
+              "success_ci95": [
+                71.4,
+                82.4
+              ],
+              "pb_valid_2A_pct": 65.2,
+              "pb_valid_2A_ci95": [
+                59.0,
+                71.4
+              ],
+              "rmsd_median": 0.843,
+              "time_median_ms": 17290.8
+            },
+            "v6b": {
+              "success_pct": 77.1,
+              "success_ci95": [
+                71.4,
+                81.9
+              ],
+              "pb_valid_2A_pct": 63.9,
+              "pb_valid_2A_ci95": [
+                57.3,
+                70.0
+              ],
+              "rmsd_median": 0.896,
+              "time_median_ms": 16548.4
+            }
+          },
+          "vbs_oracle_pct": 85.5,
+          "all_pass_pct": 66.1,
+          "all_fail_omisso_pct": 14.5,
+          "all_fail_omisso_n": 33,
+          "sbs_name": "v4_s1",
+          "routed_acc": {
+            "success_pct": 76.7,
+            "success_ci95": [
+              70.9,
+              81.9
+            ],
+            "pb_valid_2A_pct": 65.2,
+            "pb_valid_2A_ci95": [
+              58.6,
+              71.4
+            ],
+            "rmsd_median": 0.861,
+            "time_median_ms": 16604.4,
+            "vs_v0": {
+              "improved": 18,
+              "regressed": 11,
+              "p_value": 0.26493089646101
+            },
+            "vs_sbs": {
+              "improved": 4,
+              "regressed": 6,
+              "p_value": 0.75390625
+            },
+            "wilcoxon_rmsd_vs_v0": 0.19321,
+            "wilcoxon_rmsd_vs_sbs": 0.13747,
+            "solver_counts": {
+              "v0": 0,
+              "v4_s1": 72,
+              "v4b": 51,
+              "v6a": 30,
+              "v6b": 74
+            },
+            "oracle_gap_closed_pct": -11.1
+          },
+          "routed_tradeoff": {
+            "success_pct": 77.5,
+            "success_ci95": [
+              72.2,
+              82.8
+            ],
+            "pb_valid_2A_pct": 66.1,
+            "pb_valid_2A_ci95": [
+              59.5,
+              72.2
+            ],
+            "rmsd_median": 0.868,
+            "time_median_ms": 14251.2,
+            "vs_v0": {
+              "improved": 18,
+              "regressed": 9,
+              "p_value": 0.12207812070846558
+            },
+            "vs_sbs": {
+              "improved": 4,
+              "regressed": 4,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.22352,
+            "wilcoxon_rmsd_vs_sbs": 0.21291,
+            "solver_counts": {
+              "v0": 3,
+              "v4_s1": 94,
+              "v4b": 52,
+              "v6a": 20,
+              "v6b": 58
+            },
+            "oracle_gap_closed_pct": 0.0
+          },
+          "omisso_detection": {
+            "auroc": 0.8708,
+            "auprc": 0.5204,
+            "baseline_omisso_rate_pct": 14.5,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 14.5
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.65,
+                "coverage_pct": 51.1,
+                "abstained_pct": 48.9,
+                "accepted_n": 116,
+                "accepted_omisso_leak_pct": 0.9,
+                "accepted_routed_success_pct": 95.7,
+                "abstained_true_omisso_precision_pct": 28.8
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.635,
+                "coverage_pct": 53.3,
+                "abstained_pct": 46.7,
+                "accepted_n": 121,
+                "accepted_omisso_leak_pct": 0.8,
+                "accepted_routed_success_pct": 95.0,
+                "abstained_true_omisso_precision_pct": 30.2
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.43,
+                "coverage_pct": 82.4,
+                "abstained_pct": 17.6,
+                "accepted_n": 187,
+                "accepted_omisso_leak_pct": 8.0,
+                "accepted_routed_success_pct": 85.6,
+                "abstained_true_omisso_precision_pct": 45.0
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              19.8,
+              20.3,
+              20.7,
+              21.1,
+              21.6,
+              22.0,
+              22.5,
+              22.9,
+              23.3,
+              23.8,
+              24.2,
+              24.7,
+              25.1,
+              25.6,
+              26.0,
+              26.4,
+              26.9,
+              27.3,
+              27.8,
+              28.2,
+              28.6,
+              29.1,
+              29.5,
+              30.0,
+              30.4,
+              30.8,
+              31.3,
+              31.7,
+              32.2,
+              32.6,
+              33.0,
+              33.5,
+              33.9,
+              34.4,
+              34.8,
+              35.2,
+              35.7,
+              36.1,
+              36.6,
+              37.0,
+              37.4,
+              37.9,
+              38.3,
+              38.8,
+              39.2,
+              39.6,
+              40.1,
+              40.5,
+              41.0,
+              41.4,
+              41.9,
+              42.3,
+              42.7,
+              43.2,
+              43.6,
+              44.1,
+              44.5,
+              44.9,
+              45.4,
+              45.8,
+              46.3,
+              46.7,
+              47.1,
+              47.6,
+              48.0,
+              48.5,
+              48.9,
+              49.3,
+              49.8,
+              50.2,
+              50.7,
+              51.1,
+              51.5,
+              52.0,
+              52.4,
+              52.9,
+              53.3,
+              53.7,
+              54.2,
+              54.6,
+              55.1,
+              55.5,
+              55.9,
+              56.4,
+              56.8,
+              57.3,
+              57.7,
+              58.1,
+              58.6,
+              59.0,
+              59.5,
+              59.9,
+              60.4,
+              60.8,
+              61.2,
+              61.7,
+              62.1,
+              62.6,
+              63.0,
+              63.4,
+              63.9,
+              64.3,
+              64.8,
+              65.2,
+              65.6,
+              66.1,
+              66.5,
+              67.0,
+              67.4,
+              67.8,
+              68.3,
+              68.7,
+              69.2,
+              69.6,
+              70.0,
+              70.5,
+              70.9,
+              71.4,
+              71.8,
+              72.2,
+              72.7,
+              73.1,
+              73.6,
+              74.0,
+              74.4,
+              74.9,
+              75.3,
+              75.8,
+              76.2,
+              76.7,
+              77.1,
+              77.5,
+              78.0,
+              78.4,
+              78.9,
+              79.3,
+              79.7,
+              80.2,
+              80.6,
+              81.1,
+              81.5,
+              81.9,
+              82.4,
+              82.8,
+              83.3,
+              83.7,
+              84.1,
+              84.6,
+              85.0,
+              85.5,
+              85.9,
+              86.3,
+              86.8,
+              87.2,
+              87.7,
+              88.1,
+              88.5,
+              89.0,
+              89.4,
+              89.9,
+              90.3,
+              90.7,
+              91.2,
+              91.6,
+              92.1,
+              92.5,
+              93.0,
+              93.4,
+              93.8,
+              94.3,
+              94.7,
+              95.2,
+              95.6,
+              96.0,
+              96.5,
+              96.9,
+              97.4,
+              97.8,
+              98.2,
+              98.7,
+              99.1,
+              99.6,
+              100.0
+            ],
+            "accepted_success_pct": [
+              97.78,
+              97.83,
+              97.87,
+              97.92,
+              97.96,
+              98.0,
+              98.04,
+              98.08,
+              98.11,
+              98.15,
+              98.18,
+              98.21,
+              98.25,
+              98.28,
+              98.31,
+              98.33,
+              98.36,
+              98.39,
+              98.41,
+              98.44,
+              98.46,
+              98.48,
+              98.51,
+              98.53,
+              98.55,
+              98.57,
+              98.59,
+              98.61,
+              98.63,
+              98.65,
+              98.67,
+              97.37,
+              96.1,
+              96.15,
+              96.2,
+              96.25,
+              96.3,
+              96.34,
+              96.39,
+              96.43,
+              96.47,
+              96.51,
+              96.55,
+              96.59,
+              96.63,
+              96.67,
+              96.7,
+              96.74,
+              96.77,
+              95.74,
+              95.79,
+              95.83,
+              95.88,
+              95.92,
+              95.96,
+              96.0,
+              96.04,
+              96.08,
+              96.12,
+              96.15,
+              96.19,
+              96.23,
+              96.26,
+              96.3,
+              96.33,
+              96.36,
+              96.4,
+              96.43,
+              96.46,
+              95.61,
+              95.65,
+              95.69,
+              95.73,
+              95.76,
+              95.8,
+              95.0,
+              95.04,
+              95.08,
+              95.12,
+              94.35,
+              94.4,
+              94.44,
+              94.49,
+              93.75,
+              93.8,
+              93.08,
+              93.13,
+              93.18,
+              93.23,
+              92.54,
+              92.59,
+              92.65,
+              92.7,
+              92.75,
+              92.09,
+              92.14,
+              92.2,
+              91.55,
+              91.61,
+              91.67,
+              91.72,
+              91.1,
+              91.16,
+              90.54,
+              90.6,
+              90.67,
+              90.73,
+              90.13,
+              89.54,
+              88.96,
+              88.39,
+              87.82,
+              87.9,
+              87.97,
+              88.05,
+              88.12,
+              88.2,
+              88.27,
+              88.34,
+              88.41,
+              88.48,
+              88.55,
+              88.62,
+              88.1,
+              87.57,
+              87.65,
+              87.72,
+              87.21,
+              87.28,
+              87.36,
+              87.43,
+              86.93,
+              87.01,
+              86.52,
+              86.59,
+              86.67,
+              86.74,
+              86.26,
+              86.34,
+              85.87,
+              85.95,
+              85.48,
+              85.56,
+              85.64,
+              85.19,
+              85.26,
+              84.82,
+              84.9,
+              84.97,
+              84.54,
+              84.1,
+              83.67,
+              83.76,
+              83.84,
+              83.42,
+              83.5,
+              83.08,
+              82.67,
+              82.76,
+              82.84,
+              82.44,
+              82.04,
+              81.64,
+              81.25,
+              80.86,
+              80.48,
+              80.09,
+              80.19,
+              80.28,
+              79.91,
+              79.53,
+              79.63,
+              79.72,
+              79.36,
+              79.45,
+              79.09,
+              78.73,
+              78.83,
+              78.48,
+              78.12,
+              78.22,
+              77.88,
+              77.53
+            ],
+            "accepted_omisso_leak_pct": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.88,
+              0.87,
+              0.86,
+              0.85,
+              0.85,
+              0.84,
+              0.83,
+              0.83,
+              0.82,
+              0.81,
+              1.61,
+              1.6,
+              1.59,
+              1.57,
+              2.34,
+              2.33,
+              2.31,
+              2.29,
+              2.27,
+              2.26,
+              2.24,
+              2.22,
+              2.21,
+              2.19,
+              2.17,
+              2.16,
+              2.14,
+              2.13,
+              2.11,
+              2.1,
+              2.08,
+              2.07,
+              2.74,
+              2.72,
+              3.38,
+              3.36,
+              3.33,
+              3.31,
+              3.95,
+              4.58,
+              5.19,
+              5.16,
+              5.77,
+              5.73,
+              5.7,
+              5.66,
+              5.62,
+              5.59,
+              5.56,
+              5.52,
+              5.49,
+              5.45,
+              5.42,
+              5.39,
+              5.36,
+              5.92,
+              5.88,
+              5.85,
+              6.4,
+              6.36,
+              6.32,
+              6.29,
+              6.82,
+              6.78,
+              7.3,
+              7.26,
+              7.22,
+              7.18,
+              7.69,
+              7.65,
+              7.61,
+              7.57,
+              8.06,
+              8.02,
+              7.98,
+              7.94,
+              7.89,
+              8.38,
+              8.33,
+              8.29,
+              8.25,
+              8.21,
+              8.67,
+              8.63,
+              8.59,
+              9.05,
+              9.0,
+              9.45,
+              9.9,
+              9.85,
+              9.8,
+              10.24,
+              10.19,
+              10.63,
+              11.06,
+              11.48,
+              11.9,
+              12.32,
+              12.26,
+              12.21,
+              12.15,
+              12.09,
+              12.04,
+              11.98,
+              12.39,
+              12.33,
+              12.73,
+              13.12,
+              13.06,
+              13.45,
+              13.84,
+              13.78,
+              14.16,
+              14.54
+            ]
+          }
+        }
+      },
+      "pb_valid_2A": {
+        "V7-Pre": {
+          "n": 227,
+          "solvers": {
+            "v0": {
+              "success_pct": 64.3,
+              "success_ci95": [
+                57.7,
+                70.5
+              ],
+              "pb_valid_2A_pct": 64.3,
+              "pb_valid_2A_ci95": [
+                57.7,
+                70.5
+              ],
+              "rmsd_median": 0.893,
+              "time_median_ms": 8346.2
+            },
+            "v4_s1": {
+              "success_pct": 68.7,
+              "success_ci95": [
+                62.1,
+                74.4
+              ],
+              "pb_valid_2A_pct": 68.7,
+              "pb_valid_2A_ci95": [
+                62.1,
+                74.4
+              ],
+              "rmsd_median": 0.849,
+              "time_median_ms": 6460.5
+            },
+            "v4b": {
+              "success_pct": 67.4,
+              "success_ci95": [
+                61.2,
+                73.6
+              ],
+              "pb_valid_2A_pct": 67.4,
+              "pb_valid_2A_ci95": [
+                61.2,
+                73.6
+              ],
+              "rmsd_median": 0.867,
+              "time_median_ms": 12901.5
+            },
+            "v6a": {
+              "success_pct": 65.2,
+              "success_ci95": [
+                59.0,
+                71.4
+              ],
+              "pb_valid_2A_pct": 65.2,
+              "pb_valid_2A_ci95": [
+                59.0,
+                71.4
+              ],
+              "rmsd_median": 0.843,
+              "time_median_ms": 17290.8
+            },
+            "v6b": {
+              "success_pct": 63.9,
+              "success_ci95": [
+                57.3,
+                70.0
+              ],
+              "pb_valid_2A_pct": 63.9,
+              "pb_valid_2A_ci95": [
+                57.3,
+                70.0
+              ],
+              "rmsd_median": 0.896,
+              "time_median_ms": 16548.4
+            }
+          },
+          "vbs_oracle_pct": 74.9,
+          "all_pass_pct": 53.3,
+          "all_fail_omisso_pct": 25.1,
+          "all_fail_omisso_n": 57,
+          "sbs_name": "v4_s1",
+          "routed_acc": {
+            "success_pct": 66.5,
+            "success_ci95": [
+              60.4,
+              72.2
+            ],
+            "pb_valid_2A_pct": 66.5,
+            "pb_valid_2A_ci95": [
+              60.4,
+              72.2
+            ],
+            "rmsd_median": 0.825,
+            "time_median_ms": 12831.9,
+            "vs_v0": {
+              "improved": 16,
+              "regressed": 11,
+              "p_value": 0.44206833839416504
+            },
+            "vs_sbs": {
+              "improved": 7,
+              "regressed": 12,
+              "p_value": 0.359283447265625
+            },
+            "wilcoxon_rmsd_vs_v0": 0.09797,
+            "wilcoxon_rmsd_vs_sbs": 0.44476,
+            "solver_counts": {
+              "v0": 19,
+              "v4_s1": 56,
+              "v4b": 32,
+              "v6a": 42,
+              "v6b": 78
+            },
+            "oracle_gap_closed_pct": -35.7
+          },
+          "routed_tradeoff": {
+            "success_pct": 66.5,
+            "success_ci95": [
+              60.4,
+              72.2
+            ],
+            "pb_valid_2A_pct": 66.5,
+            "pb_valid_2A_ci95": [
+              60.4,
+              72.2
+            ],
+            "rmsd_median": 0.825,
+            "time_median_ms": 12180.3,
+            "vs_v0": {
+              "improved": 16,
+              "regressed": 11,
+              "p_value": 0.44206833839416504
+            },
+            "vs_sbs": {
+              "improved": 7,
+              "regressed": 12,
+              "p_value": 0.359283447265625
+            },
+            "wilcoxon_rmsd_vs_v0": 0.11079,
+            "wilcoxon_rmsd_vs_sbs": 0.64919,
+            "solver_counts": {
+              "v0": 19,
+              "v4_s1": 62,
+              "v4b": 39,
+              "v6a": 41,
+              "v6b": 66
+            },
+            "oracle_gap_closed_pct": -35.7
+          },
+          "omisso_detection": {
+            "auroc": 0.7071,
+            "auprc": 0.4764,
+            "baseline_omisso_rate_pct": 25.1,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 25.1
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.705,
+                "coverage_pct": 52.9,
+                "abstained_pct": 47.1,
+                "accepted_n": 120,
+                "accepted_omisso_leak_pct": 15.0,
+                "accepted_routed_success_pct": 75.8,
+                "abstained_true_omisso_precision_pct": 36.4
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.675,
+                "coverage_pct": 56.4,
+                "abstained_pct": 43.6,
+                "accepted_n": 128,
+                "accepted_omisso_leak_pct": 15.6,
+                "accepted_routed_success_pct": 75.8,
+                "abstained_true_omisso_precision_pct": 37.4
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.665,
+                "coverage_pct": 56.8,
+                "abstained_pct": 43.2,
+                "accepted_n": 129,
+                "accepted_omisso_leak_pct": 15.5,
+                "accepted_routed_success_pct": 76.0,
+                "abstained_true_omisso_precision_pct": 37.8
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              19.8,
+              20.3,
+              20.7,
+              21.1,
+              21.6,
+              22.0,
+              22.5,
+              22.9,
+              23.3,
+              23.8,
+              24.2,
+              24.7,
+              25.1,
+              25.6,
+              26.0,
+              26.4,
+              26.9,
+              27.3,
+              27.8,
+              28.2,
+              28.6,
+              29.1,
+              29.5,
+              30.0,
+              30.4,
+              30.8,
+              31.3,
+              31.7,
+              32.2,
+              32.6,
+              33.0,
+              33.5,
+              33.9,
+              34.4,
+              34.8,
+              35.2,
+              35.7,
+              36.1,
+              36.6,
+              37.0,
+              37.4,
+              37.9,
+              38.3,
+              38.8,
+              39.2,
+              39.6,
+              40.1,
+              40.5,
+              41.0,
+              41.4,
+              41.9,
+              42.3,
+              42.7,
+              43.2,
+              43.6,
+              44.1,
+              44.5,
+              44.9,
+              45.4,
+              45.8,
+              46.3,
+              46.7,
+              47.1,
+              47.6,
+              48.0,
+              48.5,
+              48.9,
+              49.3,
+              49.8,
+              50.2,
+              50.7,
+              51.1,
+              51.5,
+              52.0,
+              52.4,
+              52.9,
+              53.3,
+              53.7,
+              54.2,
+              54.6,
+              55.1,
+              55.5,
+              55.9,
+              56.4,
+              56.8,
+              57.3,
+              57.7,
+              58.1,
+              58.6,
+              59.0,
+              59.5,
+              59.9,
+              60.4,
+              60.8,
+              61.2,
+              61.7,
+              62.1,
+              62.6,
+              63.0,
+              63.4,
+              63.9,
+              64.3,
+              64.8,
+              65.2,
+              65.6,
+              66.1,
+              66.5,
+              67.0,
+              67.4,
+              67.8,
+              68.3,
+              68.7,
+              69.2,
+              69.6,
+              70.0,
+              70.5,
+              70.9,
+              71.4,
+              71.8,
+              72.2,
+              72.7,
+              73.1,
+              73.6,
+              74.0,
+              74.4,
+              74.9,
+              75.3,
+              75.8,
+              76.2,
+              76.7,
+              77.1,
+              77.5,
+              78.0,
+              78.4,
+              78.9,
+              79.3,
+              79.7,
+              80.2,
+              80.6,
+              81.1,
+              81.5,
+              81.9,
+              82.4,
+              82.8,
+              83.3,
+              83.7,
+              84.1,
+              84.6,
+              85.0,
+              85.5,
+              85.9,
+              86.3,
+              86.8,
+              87.2,
+              87.7,
+              88.1,
+              88.5,
+              89.0,
+              89.4,
+              89.9,
+              90.3,
+              90.7,
+              91.2,
+              91.6,
+              92.1,
+              92.5,
+              93.0,
+              93.4,
+              93.8,
+              94.3,
+              94.7,
+              95.2,
+              95.6,
+              96.0,
+              96.5,
+              96.9,
+              97.4,
+              97.8,
+              98.2,
+              98.7,
+              99.1,
+              99.6,
+              100.0
+            ],
+            "accepted_success_pct": [
+              77.78,
+              78.26,
+              78.72,
+              79.17,
+              79.59,
+              80.0,
+              78.43,
+              78.85,
+              79.25,
+              77.78,
+              78.18,
+              78.57,
+              78.95,
+              79.31,
+              79.66,
+              80.0,
+              80.33,
+              79.03,
+              79.37,
+              79.69,
+              80.0,
+              80.3,
+              79.1,
+              77.94,
+              78.26,
+              77.14,
+              77.46,
+              77.78,
+              78.08,
+              77.03,
+              77.33,
+              77.63,
+              76.62,
+              76.92,
+              77.22,
+              77.5,
+              76.54,
+              75.61,
+              75.9,
+              76.19,
+              76.47,
+              76.74,
+              77.01,
+              77.27,
+              76.4,
+              76.67,
+              76.92,
+              77.17,
+              77.42,
+              77.66,
+              77.89,
+              77.08,
+              77.32,
+              77.55,
+              76.77,
+              76.0,
+              76.24,
+              76.47,
+              76.7,
+              75.96,
+              76.19,
+              76.42,
+              76.64,
+              76.85,
+              76.15,
+              76.36,
+              75.68,
+              75.89,
+              75.22,
+              75.44,
+              75.65,
+              75.0,
+              75.21,
+              75.42,
+              75.63,
+              75.83,
+              76.03,
+              76.23,
+              76.42,
+              75.81,
+              75.2,
+              75.4,
+              75.59,
+              75.78,
+              75.97,
+              75.38,
+              75.57,
+              75.76,
+              75.94,
+              76.12,
+              76.3,
+              75.74,
+              75.91,
+              76.09,
+              76.26,
+              75.71,
+              75.89,
+              76.06,
+              76.22,
+              76.39,
+              76.55,
+              76.71,
+              76.87,
+              77.03,
+              77.18,
+              77.33,
+              77.48,
+              76.97,
+              77.12,
+              77.27,
+              77.42,
+              76.92,
+              77.07,
+              77.22,
+              77.36,
+              76.88,
+              76.4,
+              76.54,
+              76.69,
+              76.83,
+              76.97,
+              77.11,
+              76.65,
+              76.19,
+              76.33,
+              75.88,
+              75.44,
+              75.58,
+              75.14,
+              75.29,
+              75.43,
+              75.0,
+              74.58,
+              74.72,
+              74.3,
+              74.44,
+              74.59,
+              74.73,
+              74.32,
+              74.46,
+              74.05,
+              73.66,
+              73.26,
+              72.87,
+              73.02,
+              72.63,
+              72.25,
+              71.88,
+              71.5,
+              71.13,
+              70.77,
+              70.41,
+              70.05,
+              70.2,
+              69.85,
+              69.5,
+              69.15,
+              68.81,
+              68.47,
+              68.14,
+              68.29,
+              68.45,
+              68.6,
+              68.27,
+              68.42,
+              68.57,
+              68.72,
+              68.4,
+              68.54,
+              68.69,
+              68.37,
+              68.06,
+              67.74,
+              67.43,
+              67.12,
+              67.27,
+              67.42,
+              67.12,
+              67.26,
+              66.96,
+              67.11,
+              66.81,
+              66.52
+            ],
+            "accepted_omisso_leak_pct": [
+              11.11,
+              10.87,
+              10.64,
+              10.42,
+              10.2,
+              10.0,
+              11.76,
+              11.54,
+              11.32,
+              12.96,
+              12.73,
+              12.5,
+              12.28,
+              12.07,
+              11.86,
+              11.67,
+              11.48,
+              12.9,
+              12.7,
+              12.5,
+              12.31,
+              12.12,
+              13.43,
+              13.24,
+              13.04,
+              14.29,
+              14.08,
+              13.89,
+              13.7,
+              14.86,
+              14.67,
+              14.47,
+              14.29,
+              14.1,
+              13.92,
+              13.75,
+              13.58,
+              14.63,
+              14.46,
+              14.29,
+              14.12,
+              13.95,
+              13.79,
+              13.64,
+              14.61,
+              14.44,
+              14.29,
+              14.13,
+              13.98,
+              13.83,
+              13.68,
+              13.54,
+              13.4,
+              13.27,
+              14.14,
+              14.0,
+              13.86,
+              13.73,
+              13.59,
+              14.42,
+              14.29,
+              14.15,
+              14.02,
+              13.89,
+              13.76,
+              13.64,
+              14.41,
+              14.29,
+              15.04,
+              14.91,
+              14.78,
+              15.52,
+              15.38,
+              15.25,
+              15.13,
+              15.0,
+              14.88,
+              14.75,
+              14.63,
+              15.32,
+              16.0,
+              15.87,
+              15.75,
+              15.62,
+              15.5,
+              16.15,
+              16.03,
+              15.91,
+              15.79,
+              15.67,
+              15.56,
+              16.18,
+              16.06,
+              15.94,
+              15.83,
+              16.43,
+              16.31,
+              16.2,
+              16.08,
+              15.97,
+              15.86,
+              15.75,
+              15.65,
+              15.54,
+              15.44,
+              15.33,
+              15.23,
+              15.79,
+              15.69,
+              15.58,
+              15.48,
+              15.38,
+              15.29,
+              15.19,
+              15.09,
+              15.0,
+              15.53,
+              15.43,
+              15.34,
+              15.24,
+              15.15,
+              15.06,
+              15.57,
+              16.07,
+              15.98,
+              15.88,
+              15.79,
+              15.7,
+              16.18,
+              16.09,
+              16.0,
+              16.48,
+              16.95,
+              16.85,
+              17.32,
+              17.22,
+              17.13,
+              17.03,
+              17.49,
+              17.39,
+              17.84,
+              17.74,
+              18.18,
+              18.62,
+              18.52,
+              18.42,
+              18.85,
+              19.27,
+              19.69,
+              20.1,
+              20.51,
+              20.92,
+              21.32,
+              21.21,
+              21.61,
+              21.5,
+              21.89,
+              22.28,
+              22.66,
+              23.04,
+              22.93,
+              22.82,
+              22.71,
+              23.08,
+              22.97,
+              22.86,
+              22.75,
+              23.11,
+              23.0,
+              22.9,
+              23.26,
+              23.61,
+              23.5,
+              23.85,
+              24.2,
+              24.09,
+              23.98,
+              24.32,
+              24.22,
+              24.55,
+              24.44,
+              24.78,
+              25.11
+            ]
+          }
+        },
+        "V7-Online": {
+          "n": 227,
+          "solvers": {
+            "v0": {
+              "success_pct": 64.3,
+              "success_ci95": [
+                57.7,
+                70.5
+              ],
+              "pb_valid_2A_pct": 64.3,
+              "pb_valid_2A_ci95": [
+                57.7,
+                70.5
+              ],
+              "rmsd_median": 0.893,
+              "time_median_ms": 8346.2
+            },
+            "v4_s1": {
+              "success_pct": 68.7,
+              "success_ci95": [
+                62.1,
+                74.4
+              ],
+              "pb_valid_2A_pct": 68.7,
+              "pb_valid_2A_ci95": [
+                62.1,
+                74.4
+              ],
+              "rmsd_median": 0.849,
+              "time_median_ms": 6460.5
+            },
+            "v4b": {
+              "success_pct": 67.4,
+              "success_ci95": [
+                61.2,
+                73.6
+              ],
+              "pb_valid_2A_pct": 67.4,
+              "pb_valid_2A_ci95": [
+                61.2,
+                73.6
+              ],
+              "rmsd_median": 0.867,
+              "time_median_ms": 12901.5
+            },
+            "v6a": {
+              "success_pct": 65.2,
+              "success_ci95": [
+                59.0,
+                71.4
+              ],
+              "pb_valid_2A_pct": 65.2,
+              "pb_valid_2A_ci95": [
+                59.0,
+                71.4
+              ],
+              "rmsd_median": 0.843,
+              "time_median_ms": 17290.8
+            },
+            "v6b": {
+              "success_pct": 63.9,
+              "success_ci95": [
+                57.3,
+                70.0
+              ],
+              "pb_valid_2A_pct": 63.9,
+              "pb_valid_2A_ci95": [
+                57.3,
+                70.0
+              ],
+              "rmsd_median": 0.896,
+              "time_median_ms": 16548.4
+            }
+          },
+          "vbs_oracle_pct": 74.9,
+          "all_pass_pct": 53.3,
+          "all_fail_omisso_pct": 25.1,
+          "all_fail_omisso_n": 57,
+          "sbs_name": "v4_s1",
+          "routed_acc": {
+            "success_pct": 67.0,
+            "success_ci95": [
+              60.8,
+              73.1
+            ],
+            "pb_valid_2A_pct": 67.0,
+            "pb_valid_2A_ci95": [
+              60.8,
+              73.1
+            ],
+            "rmsd_median": 0.885,
+            "time_median_ms": 16715.2,
+            "vs_v0": {
+              "improved": 19,
+              "regressed": 13,
+              "p_value": 0.37708558747544885
+            },
+            "vs_sbs": {
+              "improved": 3,
+              "regressed": 7,
+              "p_value": 0.34375
+            },
+            "wilcoxon_rmsd_vs_v0": 0.40512,
+            "wilcoxon_rmsd_vs_sbs": 0.07482,
+            "solver_counts": {
+              "v0": 2,
+              "v4_s1": 69,
+              "v4b": 67,
+              "v6a": 10,
+              "v6b": 79
+            },
+            "oracle_gap_closed_pct": -28.6
+          },
+          "routed_tradeoff": {
+            "success_pct": 67.0,
+            "success_ci95": [
+              60.4,
+              72.7
+            ],
+            "pb_valid_2A_pct": 67.0,
+            "pb_valid_2A_ci95": [
+              60.4,
+              72.7
+            ],
+            "rmsd_median": 0.87,
+            "time_median_ms": 14251.2,
+            "vs_v0": {
+              "improved": 19,
+              "regressed": 13,
+              "p_value": 0.37708558747544885
+            },
+            "vs_sbs": {
+              "improved": 2,
+              "regressed": 6,
+              "p_value": 0.2890625
+            },
+            "wilcoxon_rmsd_vs_v0": 0.27496,
+            "wilcoxon_rmsd_vs_sbs": 0.16458,
+            "solver_counts": {
+              "v0": 2,
+              "v4_s1": 88,
+              "v4b": 67,
+              "v6a": 4,
+              "v6b": 66
+            },
+            "oracle_gap_closed_pct": -28.6
+          },
+          "omisso_detection": {
+            "auroc": 0.7555,
+            "auprc": 0.509,
+            "baseline_omisso_rate_pct": 25.1,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 25.1
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.63,
+                "coverage_pct": 47.1,
+                "abstained_pct": 52.9,
+                "accepted_n": 107,
+                "accepted_omisso_leak_pct": 13.1,
+                "accepted_routed_success_pct": 80.4,
+                "abstained_true_omisso_precision_pct": 35.8
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.63,
+                "coverage_pct": 47.1,
+                "abstained_pct": 52.9,
+                "accepted_n": 107,
+                "accepted_omisso_leak_pct": 13.1,
+                "accepted_routed_success_pct": 80.4,
+                "abstained_true_omisso_precision_pct": 35.8
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.62,
+                "coverage_pct": 48.9,
+                "abstained_pct": 51.1,
+                "accepted_n": 111,
+                "accepted_omisso_leak_pct": 12.6,
+                "accepted_routed_success_pct": 81.1,
+                "abstained_true_omisso_precision_pct": 37.1
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              19.8,
+              20.3,
+              20.7,
+              21.1,
+              21.6,
+              22.0,
+              22.5,
+              22.9,
+              23.3,
+              23.8,
+              24.2,
+              24.7,
+              25.1,
+              25.6,
+              26.0,
+              26.4,
+              26.9,
+              27.3,
+              27.8,
+              28.2,
+              28.6,
+              29.1,
+              29.5,
+              30.0,
+              30.4,
+              30.8,
+              31.3,
+              31.7,
+              32.2,
+              32.6,
+              33.0,
+              33.5,
+              33.9,
+              34.4,
+              34.8,
+              35.2,
+              35.7,
+              36.1,
+              36.6,
+              37.0,
+              37.4,
+              37.9,
+              38.3,
+              38.8,
+              39.2,
+              39.6,
+              40.1,
+              40.5,
+              41.0,
+              41.4,
+              41.9,
+              42.3,
+              42.7,
+              43.2,
+              43.6,
+              44.1,
+              44.5,
+              44.9,
+              45.4,
+              45.8,
+              46.3,
+              46.7,
+              47.1,
+              47.6,
+              48.0,
+              48.5,
+              48.9,
+              49.3,
+              49.8,
+              50.2,
+              50.7,
+              51.1,
+              51.5,
+              52.0,
+              52.4,
+              52.9,
+              53.3,
+              53.7,
+              54.2,
+              54.6,
+              55.1,
+              55.5,
+              55.9,
+              56.4,
+              56.8,
+              57.3,
+              57.7,
+              58.1,
+              58.6,
+              59.0,
+              59.5,
+              59.9,
+              60.4,
+              60.8,
+              61.2,
+              61.7,
+              62.1,
+              62.6,
+              63.0,
+              63.4,
+              63.9,
+              64.3,
+              64.8,
+              65.2,
+              65.6,
+              66.1,
+              66.5,
+              67.0,
+              67.4,
+              67.8,
+              68.3,
+              68.7,
+              69.2,
+              69.6,
+              70.0,
+              70.5,
+              70.9,
+              71.4,
+              71.8,
+              72.2,
+              72.7,
+              73.1,
+              73.6,
+              74.0,
+              74.4,
+              74.9,
+              75.3,
+              75.8,
+              76.2,
+              76.7,
+              77.1,
+              77.5,
+              78.0,
+              78.4,
+              78.9,
+              79.3,
+              79.7,
+              80.2,
+              80.6,
+              81.1,
+              81.5,
+              81.9,
+              82.4,
+              82.8,
+              83.3,
+              83.7,
+              84.1,
+              84.6,
+              85.0,
+              85.5,
+              85.9,
+              86.3,
+              86.8,
+              87.2,
+              87.7,
+              88.1,
+              88.5,
+              89.0,
+              89.4,
+              89.9,
+              90.3,
+              90.7,
+              91.2,
+              91.6,
+              92.1,
+              92.5,
+              93.0,
+              93.4,
+              93.8,
+              94.3,
+              94.7,
+              95.2,
+              95.6,
+              96.0,
+              96.5,
+              96.9,
+              97.4,
+              97.8,
+              98.2,
+              98.7,
+              99.1,
+              99.6,
+              100.0
+            ],
+            "accepted_success_pct": [
+              88.89,
+              89.13,
+              87.23,
+              87.5,
+              87.76,
+              88.0,
+              86.27,
+              86.54,
+              86.79,
+              87.04,
+              87.27,
+              87.5,
+              87.72,
+              87.93,
+              88.14,
+              86.67,
+              86.89,
+              87.1,
+              87.3,
+              85.94,
+              86.15,
+              86.36,
+              86.57,
+              86.76,
+              85.51,
+              85.71,
+              84.51,
+              84.72,
+              84.93,
+              85.14,
+              85.33,
+              85.53,
+              84.42,
+              83.33,
+              83.54,
+              83.75,
+              83.95,
+              84.15,
+              84.34,
+              84.52,
+              84.71,
+              83.72,
+              83.91,
+              82.95,
+              83.15,
+              83.33,
+              83.52,
+              82.61,
+              81.72,
+              81.91,
+              82.11,
+              82.29,
+              81.44,
+              81.63,
+              81.82,
+              82.0,
+              81.19,
+              81.37,
+              81.55,
+              80.77,
+              80.95,
+              80.19,
+              80.37,
+              80.56,
+              80.73,
+              80.91,
+              81.08,
+              81.25,
+              81.42,
+              81.58,
+              81.74,
+              81.9,
+              82.05,
+              82.2,
+              81.51,
+              81.67,
+              81.82,
+              81.97,
+              82.11,
+              82.26,
+              82.4,
+              82.54,
+              81.89,
+              81.25,
+              81.4,
+              80.77,
+              80.15,
+              79.55,
+              79.7,
+              79.1,
+              79.26,
+              79.41,
+              79.56,
+              79.71,
+              79.14,
+              79.29,
+              79.43,
+              79.58,
+              79.72,
+              79.86,
+              79.31,
+              79.45,
+              79.59,
+              79.05,
+              78.52,
+              78.0,
+              78.15,
+              77.63,
+              77.78,
+              77.92,
+              77.42,
+              77.56,
+              77.71,
+              77.22,
+              77.36,
+              77.5,
+              77.02,
+              76.54,
+              76.69,
+              76.22,
+              75.76,
+              75.9,
+              75.45,
+              75.0,
+              74.56,
+              74.12,
+              74.27,
+              74.42,
+              74.57,
+              74.71,
+              74.29,
+              73.86,
+              74.01,
+              74.16,
+              73.74,
+              73.89,
+              74.03,
+              73.63,
+              73.77,
+              73.37,
+              72.97,
+              73.12,
+              73.26,
+              73.4,
+              73.02,
+              72.63,
+              72.25,
+              71.88,
+              72.02,
+              71.65,
+              71.79,
+              71.94,
+              72.08,
+              72.22,
+              71.86,
+              71.5,
+              71.64,
+              71.78,
+              71.43,
+              71.08,
+              70.73,
+              70.39,
+              70.05,
+              70.19,
+              70.33,
+              70.0,
+              69.67,
+              69.34,
+              69.48,
+              69.16,
+              69.3,
+              68.98,
+              68.66,
+              68.35,
+              68.04,
+              67.73,
+              67.87,
+              67.57,
+              67.71,
+              67.86,
+              67.56,
+              67.26,
+              66.96
+            ],
+            "accepted_omisso_leak_pct": [
+              2.22,
+              2.17,
+              4.26,
+              4.17,
+              4.08,
+              4.0,
+              5.88,
+              5.77,
+              5.66,
+              5.56,
+              5.45,
+              5.36,
+              5.26,
+              5.17,
+              5.08,
+              6.67,
+              6.56,
+              6.45,
+              6.35,
+              6.25,
+              6.15,
+              6.06,
+              5.97,
+              5.88,
+              5.8,
+              5.71,
+              7.04,
+              6.94,
+              6.85,
+              6.76,
+              6.67,
+              6.58,
+              7.79,
+              8.97,
+              8.86,
+              8.75,
+              8.64,
+              8.54,
+              8.43,
+              8.33,
+              8.24,
+              9.3,
+              9.2,
+              10.23,
+              10.11,
+              10.0,
+              9.89,
+              10.87,
+              11.83,
+              11.7,
+              11.58,
+              11.46,
+              12.37,
+              12.24,
+              12.12,
+              12.0,
+              12.87,
+              12.75,
+              12.62,
+              12.5,
+              12.38,
+              13.21,
+              13.08,
+              12.96,
+              12.84,
+              12.73,
+              12.61,
+              12.5,
+              12.39,
+              12.28,
+              12.17,
+              12.07,
+              11.97,
+              11.86,
+              12.61,
+              12.5,
+              12.4,
+              12.3,
+              12.2,
+              12.1,
+              12.0,
+              11.9,
+              11.81,
+              12.5,
+              12.4,
+              13.08,
+              12.98,
+              13.64,
+              13.53,
+              13.43,
+              13.33,
+              13.24,
+              13.14,
+              13.04,
+              12.95,
+              12.86,
+              12.77,
+              12.68,
+              12.59,
+              12.5,
+              12.41,
+              12.33,
+              12.24,
+              12.84,
+              13.42,
+              14.0,
+              13.91,
+              14.47,
+              14.38,
+              14.29,
+              14.84,
+              14.74,
+              14.65,
+              14.56,
+              14.47,
+              14.37,
+              14.91,
+              15.43,
+              15.34,
+              15.85,
+              16.36,
+              16.27,
+              16.77,
+              17.26,
+              17.16,
+              17.65,
+              17.54,
+              17.44,
+              17.34,
+              17.24,
+              17.71,
+              18.18,
+              18.08,
+              17.98,
+              18.44,
+              18.33,
+              18.23,
+              18.68,
+              18.58,
+              19.02,
+              19.46,
+              19.35,
+              19.25,
+              19.15,
+              19.58,
+              20.0,
+              20.42,
+              20.83,
+              20.73,
+              20.62,
+              20.51,
+              20.41,
+              20.3,
+              20.2,
+              20.6,
+              21.0,
+              20.9,
+              20.79,
+              21.18,
+              21.57,
+              21.95,
+              22.33,
+              22.22,
+              22.12,
+              22.01,
+              22.38,
+              22.75,
+              22.64,
+              22.54,
+              22.9,
+              22.79,
+              23.15,
+              23.04,
+              23.39,
+              23.74,
+              24.09,
+              23.98,
+              24.32,
+              24.22,
+              24.11,
+              24.44,
+              24.78,
+              25.11
+            ]
+          }
+        }
+      }
+    },
+    "bank2_40": {
+      "n": 40,
+      "top1_2A": {
+        "V7-Pre": {
+          "n": 40,
+          "solvers": {
+            "v0": {
+              "success_pct": 17.5,
+              "success_ci95": [
+                7.5,
+                30.0
+              ],
+              "pb_valid_2A_pct": 15.0,
+              "pb_valid_2A_ci95": [
+                5.0,
+                25.0
+              ],
+              "rmsd_median": 3.995,
+              "time_median_ms": 5669.4
+            },
+            "v4_s1": {
+              "success_pct": 17.5,
+              "success_ci95": [
+                7.5,
+                30.0
+              ],
+              "pb_valid_2A_pct": 15.0,
+              "pb_valid_2A_ci95": [
+                5.0,
+                27.5
+              ],
+              "rmsd_median": 3.848,
+              "time_median_ms": 4933.6
+            },
+            "v4b": {
+              "success_pct": 20.0,
+              "success_ci95": [
+                10.0,
+                32.5
+              ],
+              "pb_valid_2A_pct": 17.5,
+              "pb_valid_2A_ci95": [
+                7.5,
+                30.0
+              ],
+              "rmsd_median": 4.365,
+              "time_median_ms": 9499.8
+            },
+            "v6_cross": {
+              "success_pct": 20.0,
+              "success_ci95": [
+                7.5,
+                32.5
+              ],
+              "pb_valid_2A_pct": 17.5,
+              "pb_valid_2A_ci95": [
+                7.5,
+                30.0
+              ],
+              "rmsd_median": 5.133,
+              "time_median_ms": 11855.3
+            }
+          },
+          "vbs_oracle_pct": 27.5,
+          "all_pass_pct": 12.5,
+          "all_fail_omisso_pct": 72.5,
+          "all_fail_omisso_n": 29,
+          "sbs_name": "v4b",
+          "routed_acc": {
+            "success_pct": 17.5,
+            "success_ci95": [
+              7.5,
+              30.0
+            ],
+            "pb_valid_2A_pct": 15.0,
+            "pb_valid_2A_ci95": [
+              5.0,
+              27.5
+            ],
+            "rmsd_median": 3.968,
+            "time_median_ms": 9616.2,
+            "vs_v0": {
+              "improved": 2,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 1,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.93967,
+            "wilcoxon_rmsd_vs_sbs": 0.59781,
+            "solver_counts": {
+              "v0": 11,
+              "v4_s1": 8,
+              "v4b": 10,
+              "v6_cross": 11
+            },
+            "oracle_gap_closed_pct": -33.3
+          },
+          "routed_tradeoff": {
+            "success_pct": 17.5,
+            "success_ci95": [
+              7.5,
+              30.0
+            ],
+            "pb_valid_2A_pct": 15.0,
+            "pb_valid_2A_ci95": [
+              5.0,
+              27.5
+            ],
+            "rmsd_median": 3.968,
+            "time_median_ms": 9160.4,
+            "vs_v0": {
+              "improved": 2,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 1,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.8022,
+            "wilcoxon_rmsd_vs_sbs": 0.52392,
+            "solver_counts": {
+              "v0": 12,
+              "v4_s1": 9,
+              "v4b": 8,
+              "v6_cross": 11
+            },
+            "oracle_gap_closed_pct": -33.3
+          },
+          "omisso_detection": {
+            "auroc": 0.5361,
+            "auprc": 0.7586,
+            "baseline_omisso_rate_pct": 72.5,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 72.5
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.645,
+                "coverage_pct": 30.0,
+                "abstained_pct": 70.0,
+                "accepted_n": 12,
+                "accepted_omisso_leak_pct": 66.7,
+                "accepted_routed_success_pct": 16.7,
+                "abstained_true_omisso_precision_pct": 75.0
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.58,
+                "coverage_pct": 40.0,
+                "abstained_pct": 60.0,
+                "accepted_n": 16,
+                "accepted_omisso_leak_pct": 68.8,
+                "accepted_routed_success_pct": 12.5,
+                "abstained_true_omisso_precision_pct": 75.0
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.54,
+                "coverage_pct": 47.5,
+                "abstained_pct": 52.5,
+                "accepted_n": 19,
+                "accepted_omisso_leak_pct": 73.7,
+                "accepted_routed_success_pct": 10.5,
+                "abstained_true_omisso_precision_pct": 71.4
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              20.0,
+              22.5,
+              25.0,
+              27.5,
+              30.0,
+              32.5,
+              35.0,
+              37.5,
+              40.0,
+              42.5,
+              45.0,
+              47.5,
+              50.0,
+              52.5,
+              55.0,
+              57.5,
+              60.0,
+              62.5,
+              65.0,
+              67.5,
+              70.0,
+              72.5,
+              75.0,
+              77.5,
+              80.0,
+              82.5,
+              85.0,
+              87.5,
+              90.0,
+              92.5,
+              95.0,
+              97.5,
+              100.0
+            ],
+            "accepted_success_pct": [
+              12.5,
+              11.11,
+              10.0,
+              18.18,
+              16.67,
+              15.38,
+              14.29,
+              13.33,
+              12.5,
+              11.76,
+              11.11,
+              10.53,
+              10.0,
+              14.29,
+              13.64,
+              17.39,
+              16.67,
+              16.0,
+              15.38,
+              14.81,
+              14.29,
+              13.79,
+              13.33,
+              16.13,
+              15.62,
+              15.15,
+              17.65,
+              17.14,
+              16.67,
+              16.22,
+              15.79,
+              17.95,
+              17.5
+            ],
+            "accepted_omisso_leak_pct": [
+              75.0,
+              66.67,
+              70.0,
+              63.64,
+              66.67,
+              61.54,
+              64.29,
+              66.67,
+              68.75,
+              70.59,
+              72.22,
+              73.68,
+              75.0,
+              71.43,
+              72.73,
+              69.57,
+              70.83,
+              72.0,
+              69.23,
+              70.37,
+              71.43,
+              72.41,
+              73.33,
+              70.97,
+              71.88,
+              72.73,
+              70.59,
+              71.43,
+              72.22,
+              72.97,
+              73.68,
+              71.79,
+              72.5
+            ]
+          }
+        },
+        "V7-Online": {
+          "n": 40,
+          "solvers": {
+            "v0": {
+              "success_pct": 17.5,
+              "success_ci95": [
+                7.5,
+                30.0
+              ],
+              "pb_valid_2A_pct": 15.0,
+              "pb_valid_2A_ci95": [
+                5.0,
+                25.0
+              ],
+              "rmsd_median": 3.995,
+              "time_median_ms": 5669.4
+            },
+            "v4_s1": {
+              "success_pct": 17.5,
+              "success_ci95": [
+                7.5,
+                30.0
+              ],
+              "pb_valid_2A_pct": 15.0,
+              "pb_valid_2A_ci95": [
+                5.0,
+                27.5
+              ],
+              "rmsd_median": 3.848,
+              "time_median_ms": 4933.6
+            },
+            "v4b": {
+              "success_pct": 20.0,
+              "success_ci95": [
+                10.0,
+                32.5
+              ],
+              "pb_valid_2A_pct": 17.5,
+              "pb_valid_2A_ci95": [
+                7.5,
+                30.0
+              ],
+              "rmsd_median": 4.365,
+              "time_median_ms": 9499.8
+            },
+            "v6_cross": {
+              "success_pct": 20.0,
+              "success_ci95": [
+                7.5,
+                32.5
+              ],
+              "pb_valid_2A_pct": 17.5,
+              "pb_valid_2A_ci95": [
+                7.5,
+                30.0
+              ],
+              "rmsd_median": 5.133,
+              "time_median_ms": 11855.3
+            }
+          },
+          "vbs_oracle_pct": 27.5,
+          "all_pass_pct": 12.5,
+          "all_fail_omisso_pct": 72.5,
+          "all_fail_omisso_n": 29,
+          "sbs_name": "v4b",
+          "routed_acc": {
+            "success_pct": 20.0,
+            "success_ci95": [
+              10.0,
+              32.5
+            ],
+            "pb_valid_2A_pct": 17.5,
+            "pb_valid_2A_ci95": [
+              7.5,
+              30.0
+            ],
+            "rmsd_median": 4.726,
+            "time_median_ms": 14060.6,
+            "vs_v0": {
+              "improved": 3,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 0,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.45567,
+            "wilcoxon_rmsd_vs_sbs": 0.12043,
+            "solver_counts": {
+              "v0": 0,
+              "v4_s1": 7,
+              "v4b": 9,
+              "v6_cross": 24
+            },
+            "oracle_gap_closed_pct": 0.0
+          },
+          "routed_tradeoff": {
+            "success_pct": 20.0,
+            "success_ci95": [
+              10.0,
+              32.5
+            ],
+            "pb_valid_2A_pct": 17.5,
+            "pb_valid_2A_ci95": [
+              7.5,
+              30.0
+            ],
+            "rmsd_median": 4.365,
+            "time_median_ms": 12609.5,
+            "vs_v0": {
+              "improved": 3,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 0,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.90005,
+            "wilcoxon_rmsd_vs_sbs": 0.67895,
+            "solver_counts": {
+              "v0": 1,
+              "v4_s1": 12,
+              "v4b": 12,
+              "v6_cross": 15
+            },
+            "oracle_gap_closed_pct": 0.0
+          },
+          "omisso_detection": {
+            "auroc": 0.6959,
+            "auprc": 0.8784,
+            "baseline_omisso_rate_pct": 72.5,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 72.5
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.65,
+                "coverage_pct": 2.5,
+                "abstained_pct": 97.5,
+                "accepted_n": 1,
+                "accepted_omisso_leak_pct": 100.0,
+                "accepted_routed_success_pct": 0.0,
+                "abstained_true_omisso_precision_pct": 71.8
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.635,
+                "coverage_pct": 2.5,
+                "abstained_pct": 97.5,
+                "accepted_n": 1,
+                "accepted_omisso_leak_pct": 100.0,
+                "accepted_routed_success_pct": 0.0,
+                "abstained_true_omisso_precision_pct": 71.8
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.43,
+                "coverage_pct": 45.0,
+                "abstained_pct": 55.0,
+                "accepted_n": 18,
+                "accepted_omisso_leak_pct": 66.7,
+                "accepted_routed_success_pct": 16.7,
+                "abstained_true_omisso_precision_pct": 77.3
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              20.0,
+              22.5,
+              25.0,
+              27.5,
+              30.0,
+              32.5,
+              35.0,
+              37.5,
+              40.0,
+              42.5,
+              45.0,
+              47.5,
+              50.0,
+              52.5,
+              55.0,
+              57.5,
+              60.0,
+              62.5,
+              65.0,
+              67.5,
+              70.0,
+              72.5,
+              75.0,
+              77.5,
+              80.0,
+              82.5,
+              85.0,
+              87.5,
+              90.0,
+              92.5,
+              95.0,
+              97.5,
+              100.0
+            ],
+            "accepted_success_pct": [
+              25.0,
+              33.33,
+              30.0,
+              27.27,
+              25.0,
+              23.08,
+              21.43,
+              20.0,
+              18.75,
+              17.65,
+              16.67,
+              15.79,
+              20.0,
+              19.05,
+              18.18,
+              21.74,
+              20.83,
+              24.0,
+              26.92,
+              25.93,
+              28.57,
+              27.59,
+              26.67,
+              25.81,
+              25.0,
+              24.24,
+              23.53,
+              22.86,
+              22.22,
+              21.62,
+              21.05,
+              20.51,
+              20.0
+            ],
+            "accepted_omisso_leak_pct": [
+              50.0,
+              44.44,
+              50.0,
+              54.55,
+              58.33,
+              61.54,
+              64.29,
+              66.67,
+              68.75,
+              64.71,
+              66.67,
+              68.42,
+              65.0,
+              66.67,
+              68.18,
+              65.22,
+              66.67,
+              64.0,
+              61.54,
+              62.96,
+              60.71,
+              62.07,
+              63.33,
+              64.52,
+              65.62,
+              66.67,
+              67.65,
+              68.57,
+              69.44,
+              70.27,
+              71.05,
+              71.79,
+              72.5
+            ]
+          }
+        }
+      },
+      "pb_valid_2A": {
+        "V7-Pre": {
+          "n": 40,
+          "solvers": {
+            "v0": {
+              "success_pct": 15.0,
+              "success_ci95": [
+                5.0,
+                25.0
+              ],
+              "pb_valid_2A_pct": 15.0,
+              "pb_valid_2A_ci95": [
+                5.0,
+                25.0
+              ],
+              "rmsd_median": 3.995,
+              "time_median_ms": 5669.4
+            },
+            "v4_s1": {
+              "success_pct": 15.0,
+              "success_ci95": [
+                5.0,
+                27.5
+              ],
+              "pb_valid_2A_pct": 15.0,
+              "pb_valid_2A_ci95": [
+                5.0,
+                27.5
+              ],
+              "rmsd_median": 3.848,
+              "time_median_ms": 4933.6
+            },
+            "v4b": {
+              "success_pct": 17.5,
+              "success_ci95": [
+                7.5,
+                30.0
+              ],
+              "pb_valid_2A_pct": 17.5,
+              "pb_valid_2A_ci95": [
+                7.5,
+                30.0
+              ],
+              "rmsd_median": 4.365,
+              "time_median_ms": 9499.8
+            },
+            "v6_cross": {
+              "success_pct": 17.5,
+              "success_ci95": [
+                7.5,
+                30.0
+              ],
+              "pb_valid_2A_pct": 17.5,
+              "pb_valid_2A_ci95": [
+                7.5,
+                30.0
+              ],
+              "rmsd_median": 5.133,
+              "time_median_ms": 11855.3
+            }
+          },
+          "vbs_oracle_pct": 25.0,
+          "all_pass_pct": 10.0,
+          "all_fail_omisso_pct": 75.0,
+          "all_fail_omisso_n": 30,
+          "sbs_name": "v4b",
+          "routed_acc": {
+            "success_pct": 17.5,
+            "success_ci95": [
+              7.5,
+              30.0
+            ],
+            "pb_valid_2A_pct": 17.5,
+            "pb_valid_2A_ci95": [
+              7.5,
+              30.0
+            ],
+            "rmsd_median": 3.968,
+            "time_median_ms": 9025.7,
+            "vs_v0": {
+              "improved": 3,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 0,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.81408,
+            "wilcoxon_rmsd_vs_sbs": 0.99092,
+            "solver_counts": {
+              "v0": 8,
+              "v4_s1": 9,
+              "v4b": 12,
+              "v6_cross": 11
+            },
+            "oracle_gap_closed_pct": 0.0
+          },
+          "routed_tradeoff": {
+            "success_pct": 17.5,
+            "success_ci95": [
+              7.5,
+              30.0
+            ],
+            "pb_valid_2A_pct": 17.5,
+            "pb_valid_2A_ci95": [
+              7.5,
+              30.0
+            ],
+            "rmsd_median": 3.93,
+            "time_median_ms": 8167.0,
+            "vs_v0": {
+              "improved": 3,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 0,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.80361,
+            "wilcoxon_rmsd_vs_sbs": 0.99092,
+            "solver_counts": {
+              "v0": 10,
+              "v4_s1": 10,
+              "v4b": 11,
+              "v6_cross": 9
+            },
+            "oracle_gap_closed_pct": 0.0
+          },
+          "omisso_detection": {
+            "auroc": 0.62,
+            "auprc": 0.8281,
+            "baseline_omisso_rate_pct": 75.0,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 75.0
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.705,
+                "coverage_pct": 27.5,
+                "abstained_pct": 72.5,
+                "accepted_n": 11,
+                "accepted_omisso_leak_pct": 63.6,
+                "accepted_routed_success_pct": 18.2,
+                "abstained_true_omisso_precision_pct": 79.3
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.675,
+                "coverage_pct": 27.5,
+                "abstained_pct": 72.5,
+                "accepted_n": 11,
+                "accepted_omisso_leak_pct": 63.6,
+                "accepted_routed_success_pct": 18.2,
+                "abstained_true_omisso_precision_pct": 79.3
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.665,
+                "coverage_pct": 27.5,
+                "abstained_pct": 72.5,
+                "accepted_n": 11,
+                "accepted_omisso_leak_pct": 63.6,
+                "accepted_routed_success_pct": 18.2,
+                "abstained_true_omisso_precision_pct": 79.3
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              20.0,
+              22.5,
+              25.0,
+              27.5,
+              30.0,
+              32.5,
+              35.0,
+              37.5,
+              40.0,
+              42.5,
+              45.0,
+              47.5,
+              50.0,
+              52.5,
+              55.0,
+              57.5,
+              60.0,
+              62.5,
+              65.0,
+              67.5,
+              70.0,
+              72.5,
+              75.0,
+              77.5,
+              80.0,
+              82.5,
+              85.0,
+              87.5,
+              90.0,
+              92.5,
+              95.0,
+              97.5,
+              100.0
+            ],
+            "accepted_success_pct": [
+              12.5,
+              22.22,
+              20.0,
+              18.18,
+              16.67,
+              15.38,
+              21.43,
+              20.0,
+              18.75,
+              17.65,
+              16.67,
+              15.79,
+              15.0,
+              14.29,
+              13.64,
+              13.04,
+              12.5,
+              12.0,
+              15.38,
+              14.81,
+              17.86,
+              17.24,
+              16.67,
+              19.35,
+              18.75,
+              18.18,
+              17.65,
+              17.14,
+              16.67,
+              18.92,
+              18.42,
+              17.95,
+              17.5
+            ],
+            "accepted_omisso_leak_pct": [
+              62.5,
+              55.56,
+              60.0,
+              63.64,
+              66.67,
+              61.54,
+              57.14,
+              60.0,
+              62.5,
+              64.71,
+              66.67,
+              68.42,
+              70.0,
+              71.43,
+              72.73,
+              73.91,
+              75.0,
+              76.0,
+              73.08,
+              74.07,
+              71.43,
+              72.41,
+              73.33,
+              70.97,
+              71.88,
+              72.73,
+              73.53,
+              74.29,
+              75.0,
+              72.97,
+              73.68,
+              74.36,
+              75.0
+            ]
+          }
+        },
+        "V7-Online": {
+          "n": 40,
+          "solvers": {
+            "v0": {
+              "success_pct": 15.0,
+              "success_ci95": [
+                5.0,
+                25.0
+              ],
+              "pb_valid_2A_pct": 15.0,
+              "pb_valid_2A_ci95": [
+                5.0,
+                25.0
+              ],
+              "rmsd_median": 3.995,
+              "time_median_ms": 5669.4
+            },
+            "v4_s1": {
+              "success_pct": 15.0,
+              "success_ci95": [
+                5.0,
+                27.5
+              ],
+              "pb_valid_2A_pct": 15.0,
+              "pb_valid_2A_ci95": [
+                5.0,
+                27.5
+              ],
+              "rmsd_median": 3.848,
+              "time_median_ms": 4933.6
+            },
+            "v4b": {
+              "success_pct": 17.5,
+              "success_ci95": [
+                7.5,
+                30.0
+              ],
+              "pb_valid_2A_pct": 17.5,
+              "pb_valid_2A_ci95": [
+                7.5,
+                30.0
+              ],
+              "rmsd_median": 4.365,
+              "time_median_ms": 9499.8
+            },
+            "v6_cross": {
+              "success_pct": 17.5,
+              "success_ci95": [
+                7.5,
+                30.0
+              ],
+              "pb_valid_2A_pct": 17.5,
+              "pb_valid_2A_ci95": [
+                7.5,
+                30.0
+              ],
+              "rmsd_median": 5.133,
+              "time_median_ms": 11855.3
+            }
+          },
+          "vbs_oracle_pct": 25.0,
+          "all_pass_pct": 10.0,
+          "all_fail_omisso_pct": 75.0,
+          "all_fail_omisso_n": 30,
+          "sbs_name": "v4b",
+          "routed_acc": {
+            "success_pct": 17.5,
+            "success_ci95": [
+              7.5,
+              30.0
+            ],
+            "pb_valid_2A_pct": 17.5,
+            "pb_valid_2A_ci95": [
+              7.5,
+              30.0
+            ],
+            "rmsd_median": 4.726,
+            "time_median_ms": 13476.5,
+            "vs_v0": {
+              "improved": 3,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 0,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.71165,
+            "wilcoxon_rmsd_vs_sbs": 0.48488,
+            "solver_counts": {
+              "v0": 0,
+              "v4_s1": 9,
+              "v4b": 14,
+              "v6_cross": 17
+            },
+            "oracle_gap_closed_pct": 0.0
+          },
+          "routed_tradeoff": {
+            "success_pct": 17.5,
+            "success_ci95": [
+              7.5,
+              30.0
+            ],
+            "pb_valid_2A_pct": 17.5,
+            "pb_valid_2A_ci95": [
+              7.5,
+              30.0
+            ],
+            "rmsd_median": 4.668,
+            "time_median_ms": 11947.8,
+            "vs_v0": {
+              "improved": 3,
+              "regressed": 2,
+              "p_value": 1.0
+            },
+            "vs_sbs": {
+              "improved": 0,
+              "regressed": 0,
+              "p_value": 1.0
+            },
+            "wilcoxon_rmsd_vs_v0": 0.90393,
+            "wilcoxon_rmsd_vs_sbs": 0.88092,
+            "solver_counts": {
+              "v0": 2,
+              "v4_s1": 11,
+              "v4b": 14,
+              "v6_cross": 13
+            },
+            "oracle_gap_closed_pct": 0.0
+          },
+          "omisso_detection": {
+            "auroc": 0.6767,
+            "auprc": 0.8814,
+            "baseline_omisso_rate_pct": 75.0,
+            "crc_operating_points": {
+              "alpha_0.10": {
+                "tau_solv": 0.99,
+                "coverage_pct": 0.0,
+                "abstained_pct": 100.0,
+                "accepted_n": 0,
+                "accepted_omisso_leak_pct": null,
+                "accepted_routed_success_pct": null,
+                "abstained_true_omisso_precision_pct": 75.0
+              },
+              "alpha_0.15": {
+                "tau_solv": 0.63,
+                "coverage_pct": 2.5,
+                "abstained_pct": 97.5,
+                "accepted_n": 1,
+                "accepted_omisso_leak_pct": 100.0,
+                "accepted_routed_success_pct": 0.0,
+                "abstained_true_omisso_precision_pct": 74.4
+              },
+              "alpha_0.20": {
+                "tau_solv": 0.63,
+                "coverage_pct": 2.5,
+                "abstained_pct": 97.5,
+                "accepted_n": 1,
+                "accepted_omisso_leak_pct": 100.0,
+                "accepted_routed_success_pct": 0.0,
+                "abstained_true_omisso_precision_pct": 74.4
+              },
+              "alpha_0.25": {
+                "tau_solv": 0.62,
+                "coverage_pct": 2.5,
+                "abstained_pct": 97.5,
+                "accepted_n": 1,
+                "accepted_omisso_leak_pct": 100.0,
+                "accepted_routed_success_pct": 0.0,
+                "abstained_true_omisso_precision_pct": 74.4
+              }
+            }
+          },
+          "risk_coverage_curve": {
+            "coverage_pct": [
+              20.0,
+              22.5,
+              25.0,
+              27.5,
+              30.0,
+              32.5,
+              35.0,
+              37.5,
+              40.0,
+              42.5,
+              45.0,
+              47.5,
+              50.0,
+              52.5,
+              55.0,
+              57.5,
+              60.0,
+              62.5,
+              65.0,
+              67.5,
+              70.0,
+              72.5,
+              75.0,
+              77.5,
+              80.0,
+              82.5,
+              85.0,
+              87.5,
+              90.0,
+              92.5,
+              95.0,
+              97.5,
+              100.0
+            ],
+            "accepted_success_pct": [
+              25.0,
+              22.22,
+              20.0,
+              18.18,
+              16.67,
+              15.38,
+              14.29,
+              13.33,
+              12.5,
+              11.76,
+              11.11,
+              10.53,
+              15.0,
+              14.29,
+              13.64,
+              17.39,
+              20.83,
+              20.0,
+              19.23,
+              22.22,
+              25.0,
+              24.14,
+              23.33,
+              22.58,
+              21.88,
+              21.21,
+              20.59,
+              20.0,
+              19.44,
+              18.92,
+              18.42,
+              17.95,
+              17.5
+            ],
+            "accepted_omisso_leak_pct": [
+              50.0,
+              55.56,
+              60.0,
+              63.64,
+              66.67,
+              69.23,
+              71.43,
+              73.33,
+              68.75,
+              70.59,
+              72.22,
+              73.68,
+              70.0,
+              71.43,
+              72.73,
+              69.57,
+              66.67,
+              68.0,
+              69.23,
+              66.67,
+              64.29,
+              65.52,
+              66.67,
+              67.74,
+              68.75,
+              69.7,
+              70.59,
+              71.43,
+              72.22,
+              72.97,
+              73.68,
+              74.36,
+              75.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

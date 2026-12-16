@@ -1,0 +1,137 @@
+{
+  "16m1082469.pdf": {
+    "slug": "multifidelity_survey_2018",
+    "pillar": "Multifidelity",
+    "label": "Peherstorfer, Willcox & Gunzburger (SIAM Review 2018)"
+  },
+  "1709.06680v1.pdf": {
+    "slug": "deep_lattice_networks_2017",
+    "pillar": "Shape & Monotonicity",
+    "label": "You et al. (Deep Lattice Networks, 2017)"
+  },
+  "2026.06.29.735353.full.pdf": {
+    "slug": "confdock_2026",
+    "pillar": "Conformal & Risk Control",
+    "label": "Hao et al. (ConfDock, 2026)"
+  },
+  "2110.01052v5.pdf": {
+    "slug": "learn_then_test_2022",
+    "pillar": "Conformal & Risk Control",
+    "label": "Angelopoulos et al. (Learn then Test, 2022)"
+  },
+  "Compute-Adaptive_Risk_Control_A_Finite-Sample_Calibration_Layer_for_Early-Exit_and_Cascade_Inference.pdf": {
+    "slug": "compute_adaptive_risk_2026",
+    "pillar": "Conformal & Risk Control",
+    "label": "Jang et al. (Compute-Adaptive Risk Control, 2026)"
+  },
+  "ICLR-2024-conformal-risk-control-Paper-Conference.pdf": {
+    "slug": "conformal_risk_control_2024",
+    "pillar": "Conformal & Risk Control",
+    "label": "Angelopoulos et al. (Conformal Risk Control, ICLR 2024)"
+  },
+  "NIPS-2017-sobolev-training-for-neural-networks-Paper.pdf": {
+    "slug": "sobolev_training_2017",
+    "pillar": "Gradients & Score Matching",
+    "label": "Czarnecki et al. (Sobolev Training, NeurIPS 2017)"
+  },
+  "hyvarinen05a.pdf": {
+    "slug": "score_matching_hyvarinen_2005",
+    "pillar": "Gradients & Score Matching",
+    "label": "Hyvärinen (Score Matching, JMLR 2005)"
+  },
+  "smdae_techreport.pdf": {
+    "slug": "denoising_score_matching_vincent_2011",
+    "pillar": "Gradients & Score Matching",
+    "label": "Vincent (Denoising Score Matching, 2011)"
+  },
+  "c7md00381a.pdf": {
+    "slug": "pdb_interactions_schapira_2017",
+    "pillar": "KB Core & PDB Geometry",
+    "label": "Ferreira de Freitas & Schapira (MedChemComm 2017)"
+  },
+  "c7md00381a1_suppl.pdf": {
+    "slug": "pdb_interactions_schapira_2017_si",
+    "pillar": "KB Core & PDB Geometry",
+    "label": "Ferreira de Freitas & Schapira SI (2017)"
+  },
+  "d4dd00357h.pdf": {
+    "slug": "dataset_workflow_headgordon_2024",
+    "pillar": "Data Hygiene & Benchmarks",
+    "label": "Wang & Head-Gordon et al. (Dataset Workflow)"
+  },
+  "d4dd00357h1_suppl.pdf": {
+    "slug": "dataset_workflow_headgordon_2024_si",
+    "pillar": "Data Hygiene & Benchmarks",
+    "label": "Wang & Head-Gordon et al. SI"
+  },
+  "jm7b00101_si_001.pdf": {
+    "slug": "hbond_patterns_nittinger_2017_si",
+    "pillar": "KB Core & PDB Geometry",
+    "label": "Nittinger & Rarey et al. H-Bond Patterns SI (2017)"
+  },
+  "march2012.pdf": {
+    "slug": "multifidelity_rbf_march_2012",
+    "pillar": "Multifidelity",
+    "label": "March & Willcox (AIAA J. 2012)"
+  },
+  "nihms-1808748.pdf": {
+    "slug": "delta_ml_yang_2022",
+    "pillar": "KB Core & PDB Geometry",
+    "label": "Yang & Zhang (Delta Machine Learning)"
+  },
+  "nihpp-2308.09639v2.pdf": {
+    "slug": "leak_proof_pdbbind_2023",
+    "pillar": "Data Hygiene & Benchmarks",
+    "label": "Li & Head-Gordon et al. (Leak-Proof PDBBind)"
+  },
+  "paper_w_2464d34c-187f-44e1-a643-587c72a85541.pdf": {
+    "slug": "sinkhorn_distances_2013",
+    "pillar": "Optimal Transport",
+    "label": "Cuturi (Sinkhorn Distances, NeurIPS 2013)"
+  },
+  "1310.4375v3.pdf": {
+    "slug": "wasserstein_barycenters_cuturi_2014",
+    "pillar": "Optimal Transport",
+    "label": "Cuturi & Doucet (Wasserstein Barycenters, ICML 2014)"
+  },
+  "s11222-013-9448-7.pdf": {
+    "slug": "scam_pya_wood_2015",
+    "pillar": "Shape & Monotonicity",
+    "label": "Pya & Wood (SCAM, Stat. Comput. 2015)"
+  },
+  "s13321-019-0373-4.pdf": {
+    "slug": "dligand2_chen_2019",
+    "pillar": "KB Core & PDB Geometry",
+    "label": "Chen et al. (DLIGAND2, J. Cheminform. 2019)"
+  },
+  "s42256-025-01124-5.pdf": {
+    "slug": "debias_affinity_graber_2025",
+    "pillar": "Data Hygiene & Benchmarks",
+    "label": "Graber & Buller et al. (Nature MI 2025)"
+  },
+  "1608.04471v3.pdf": {
+    "slug": "svgd_liu_wang_2016",
+    "pillar": "Search & Exploration",
+    "label": "Liu & Wang (SVGD, NeurIPS 2016)"
+  },
+  "1504.04909v1.pdf": {
+    "slug": "map_elites_mouret_clune_2015",
+    "pillar": "Search & Exploration",
+    "label": "Mouret & Clune (MAP-Elites, 2015)"
+  },
+  "1604.00772v2.pdf": {
+    "slug": "cma_es_tutorial_hansen_2016",
+    "pillar": "Search & Exploration",
+    "label": "Hansen (CMA-ES Tutorial, 2016)"
+  },
+  "ikeguchi2005.pdf": {
+    "slug": "linear_response_ikeguchi_2005",
+    "pillar": "Binding-Site Flexibility",
+    "label": "Ikeguchi et al. (Linear Response Theory, PRL 2005)"
+  },
+  "1505.05116v3.pdf": {
+    "slug": "wasserstein_dro_esfahani_kuhn_2018",
+    "pillar": "Binding-Site Flexibility",
+    "label": "Mohajerin Esfahani & Kuhn (Wasserstein DRO, 2018)"
+  }
+}

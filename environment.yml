@@ -1,0 +1,16 @@
+name: vina-kb
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - pandas>=2.1
+  - scipy>=1.11
+  - scikit-learn>=1.4
+  - joblib>=1.3
+  - rdkit>=2023.09
+  - openbabel>=3.1
+  - matplotlib>=3.8
+  - boost-cpp
+  - gxx_linux-64
+  - make

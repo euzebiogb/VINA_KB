@@ -1,0 +1,45 @@
+# Third-party copyrighted papers, PDFs, supplementary archives & extracted markdown
+*.pdf
+*.PDF
+*.xlsx
+*.xls
+*.tgz
+*.tar.gz
+*.zip
+*_ESM.txt
+*_si_*.txt
+docs_md/
+
+# Large raw structural benchmarks & intermediate docking outputs (reproducible from PDB/ChEMBL)
+training/
+benchmark/bank1_redocking/
+benchmark/bank2_crossdocking/
+benchmark/bank2_crossdocking_40/
+benchmark/bank3a_scoring/
+benchmark/bank3b_screening/
+benchmark/bank4_calibration/
+benchmark/posebusters_v6/
+**/poses/
+**/poses_*/
+benchmark/results/showcase_structures/*.pdb
+
+# C++ / HIP build artifacts & compiled binaries
+vina_src/build/linux/release/*.o
+vina_src/build/linux/release/vina
+vina_src/build/linux/release/vina_split
+vina_src/build/linux/release/test_*
+vina_src/build/linux/release/*.so
+vina_src/build/linux/release/dependencies
+*.o
+*.so
+
+# Python / IDE / Scratch / Demo runtime outputs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+examples/*/out_demo/

@@ -1,0 +1,5 @@
+ChEMBL Database Terms of Use Acknowledged
+Source: https://chembl.gitbook.io/chembl-interface-documentation/about
+Date: 2026-12-15
+Tool: chembl_api.py (EMBL-EBI ChEMBL REST API)
+Note: User must be notified of ChEMBL database terms in outputs using ChEMBL data.

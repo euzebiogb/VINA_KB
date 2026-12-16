@@ -1,0 +1,191 @@
+{
+  "stage": "V8c (Backbone-Anchored 3D KORP-PL-inspired Rescorer + OpenMM 2-Stage Soft-Core Flex-Pocket)",
+  "selected_pool_mode": "s1_only",
+  "selected_w_bb": 0.0,
+  "bank4_calibration": {
+    "n": 50,
+    "pool_mode": "s1_only",
+    "w_bb": 0.0,
+    "omisso_triggered_n": 22,
+    "openmm_success_n": 22,
+    "openmm_fallback_n": 0,
+    "v8c_backbone_pool": {
+      "top1_2A_pct": 46.0,
+      "top1_ci95": [
+        32.0,
+        60.0
+      ],
+      "pb_valid_pct": 100.0,
+      "pb_valid_2A_pct": 46.0,
+      "pb_valid_2A_ci95": [
+        32.0,
+        60.0
+      ],
+      "rmsd_median": 2.165,
+      "time_median_ms": 2493.8,
+      "time_mean_ms": 3609.7,
+      "vs_v8a_t1": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "vs_v8a_pb2": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "wilcoxon_vs_v8a": 1.0
+    },
+    "v8c_openmm_flex": {
+      "top1_2A_pct": 46.0,
+      "top1_ci95": [
+        32.0,
+        60.0
+      ],
+      "pb_valid_pct": 100.0,
+      "pb_valid_2A_pct": 46.0,
+      "pb_valid_2A_ci95": [
+        32.0,
+        60.0
+      ],
+      "rmsd_median": 2.2,
+      "time_median_ms": 3230.4,
+      "time_mean_ms": 4527.9,
+      "vs_v8a_t1": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "vs_v8a_pb2": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "wilcoxon_vs_v8a": 0.614788
+    }
+  },
+  "posebusters_blind": {
+    "n": 227,
+    "pool_mode": "s1_only",
+    "w_bb": 0.0,
+    "omisso_triggered_n": 40,
+    "openmm_success_n": 40,
+    "openmm_fallback_n": 0,
+    "v8c_backbone_pool": {
+      "top1_2A_pct": 77.5,
+      "top1_ci95": [
+        71.8,
+        82.8
+      ],
+      "pb_valid_pct": 98.7,
+      "pb_valid_2A_pct": 76.7,
+      "pb_valid_2A_ci95": [
+        70.9,
+        81.9
+      ],
+      "rmsd_median": 0.849,
+      "time_median_ms": 6548.6,
+      "time_mean_ms": 7907.9,
+      "vs_v8a_t1": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "vs_v8a_pb2": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "wilcoxon_vs_v8a": 1.0
+    },
+    "v8c_openmm_flex": {
+      "top1_2A_pct": 77.1,
+      "top1_ci95": [
+        71.4,
+        82.4
+      ],
+      "pb_valid_pct": 98.7,
+      "pb_valid_2A_pct": 76.2,
+      "pb_valid_2A_ci95": [
+        70.5,
+        81.5
+      ],
+      "rmsd_median": 0.853,
+      "time_median_ms": 7426.9,
+      "time_mean_ms": 8418.7,
+      "vs_v8a_t1": {
+        "improved": 1,
+        "regressed": 2,
+        "p_value": 1.0
+      },
+      "vs_v8a_pb2": {
+        "improved": 1,
+        "regressed": 2,
+        "p_value": 1.0
+      },
+      "wilcoxon_vs_v8a": 0.059863
+    }
+  },
+  "bank2_40_blind": {
+    "n": 40,
+    "pool_mode": "s1_only",
+    "w_bb": 0.0,
+    "omisso_triggered_n": 22,
+    "openmm_success_n": 22,
+    "openmm_fallback_n": 0,
+    "v8c_backbone_pool": {
+      "top1_2A_pct": 17.5,
+      "top1_ci95": [
+        7.5,
+        30.0
+      ],
+      "pb_valid_pct": 97.5,
+      "pb_valid_2A_pct": 15.0,
+      "pb_valid_2A_ci95": [
+        5.0,
+        27.5
+      ],
+      "rmsd_median": 3.848,
+      "time_median_ms": 4937.9,
+      "time_mean_ms": 6153.8,
+      "vs_v8a_t1": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "vs_v8a_pb2": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "wilcoxon_vs_v8a": 1.0
+    },
+    "v8c_openmm_flex": {
+      "top1_2A_pct": 17.5,
+      "top1_ci95": [
+        7.5,
+        30.0
+      ],
+      "pb_valid_pct": 97.5,
+      "pb_valid_2A_pct": 15.0,
+      "pb_valid_2A_ci95": [
+        5.0,
+        27.5
+      ],
+      "rmsd_median": 3.883,
+      "time_median_ms": 6215.6,
+      "time_mean_ms": 7306.4,
+      "vs_v8a_t1": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "vs_v8a_pb2": {
+        "improved": 0,
+        "regressed": 0,
+        "p_value": 1.0
+      },
+      "wilcoxon_vs_v8a": 0.614811
+    }
+  }
+}

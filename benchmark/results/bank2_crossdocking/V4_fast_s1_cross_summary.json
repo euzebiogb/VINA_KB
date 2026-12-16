@@ -1,0 +1,64 @@
+{
+  "tag": "V4_fast_s1_cross",
+  "extra_args": "--hf_rescore --hf_weights /home/euzebiogb/vina_kb_work/v21_weights.txt",
+  "holo_control": false,
+  "overall": {
+    "n": 20,
+    "top1_2A_pct": 10.0,
+    "top3_2A_pct": 30.0,
+    "top9_2A_pct": 35.0,
+    "top1_2_5A_pct": 30.0,
+    "rmsd_top1_median": 3.748,
+    "rmsd_top1_mean": 3.98,
+    "time_mean_ms": 2868.5,
+    "time_median_ms": 2211.8
+  },
+  "by_clash": {
+    "clashing_alt_lt_2_0A": {
+      "n": 4,
+      "top1_2A_pct": 0.0,
+      "top3_2A_pct": 0.0,
+      "top9_2A_pct": 0.0,
+      "top1_2_5A_pct": 25.0,
+      "rmsd_top1_median": 3.473,
+      "rmsd_top1_mean": 4.105,
+      "time_mean_ms": 3820.2,
+      "time_median_ms": 3717.8
+    },
+    "non_clashing_ge_2_0A": {
+      "n": 16,
+      "top1_2A_pct": 12.5,
+      "top3_2A_pct": 37.5,
+      "top9_2A_pct": 43.8,
+      "top1_2_5A_pct": 31.2,
+      "rmsd_top1_median": 3.83,
+      "rmsd_top1_mean": 3.949,
+      "time_mean_ms": 2630.6,
+      "time_median_ms": 2068.7
+    }
+  },
+  "by_deform": {
+    "large_deform_ge_1_0A": {
+      "n": 9,
+      "top1_2A_pct": 11.1,
+      "top3_2A_pct": 22.2,
+      "top9_2A_pct": 22.2,
+      "top1_2_5A_pct": 33.3,
+      "rmsd_top1_median": 2.994,
+      "rmsd_top1_mean": 4.009,
+      "time_mean_ms": 3351.8,
+      "time_median_ms": 3045.5
+    },
+    "moderate_deform_lt_1_0A": {
+      "n": 11,
+      "top1_2A_pct": 9.1,
+      "top3_2A_pct": 36.4,
+      "top9_2A_pct": 45.5,
+      "top1_2_5A_pct": 27.3,
+      "rmsd_top1_median": 4.104,
+      "rmsd_top1_mean": 3.957,
+      "time_mean_ms": 2473.1,
+      "time_median_ms": 1947.8
+    }
+  }
+}

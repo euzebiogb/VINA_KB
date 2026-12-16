@@ -1,0 +1,46 @@
+{
+  "zero_leakage_verified": true,
+  "counts": {
+    "train_pre2020": 158,
+    "bank1": 30,
+    "bank2": 20,
+    "bank4": 50
+  },
+  "dates": {
+    "train_max_date": "2019-12-04",
+    "bank1_min_date": "2021-08-25",
+    "bank4_min_date": "2020-01-01"
+  },
+  "overlaps": {
+    "train_pre2020_vs_bank1": {
+      "pdb": [],
+      "uniprot": [],
+      "comp_id": []
+    },
+    "train_pre2020_vs_bank2": {
+      "pdb": [],
+      "uniprot": [],
+      "comp_id": []
+    },
+    "train_pre2020_vs_bank4": {
+      "pdb": [],
+      "uniprot": [],
+      "comp_id": []
+    },
+    "bank1_vs_bank2": {
+      "pdb": [],
+      "uniprot": [],
+      "comp_id": []
+    },
+    "bank1_vs_bank4": {
+      "pdb": [],
+      "uniprot": [],
+      "comp_id": []
+    },
+    "bank2_vs_bank4": {
+      "pdb": [],
+      "uniprot": [],
+      "comp_id": []
+    }
+  }
+}

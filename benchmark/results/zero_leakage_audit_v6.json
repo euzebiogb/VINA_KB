@@ -1,0 +1,70 @@
+{
+  "zero_leakage_verified": true,
+  "counts": {
+    "train_pre2020": 158,
+    "bank1": 30,
+    "bank2_40": 40,
+    "bank4": 50,
+    "posebusters": 227,
+    "bank3a_cal": 90,
+    "bank3a_test": 110,
+    "bank3b_targets": 6
+  },
+  "checks": {
+    "train_pre2020_vs_bank1": {
+      "pdb_overlap": [],
+      "uniprot_overlap_count": 0,
+      "uniprot_overlap_forbidden": true,
+      "uniprot_inchikey_overlap_count": 0,
+      "passed": true
+    },
+    "train_pre2020_vs_bank2_40": {
+      "pdb_overlap": [],
+      "uniprot_overlap_count": 0,
+      "uniprot_overlap_forbidden": true,
+      "uniprot_inchikey_overlap_count": 0,
+      "passed": true
+    },
+    "train_pre2020_vs_bank4": {
+      "pdb_overlap": [],
+      "uniprot_overlap_count": 0,
+      "uniprot_overlap_forbidden": true,
+      "uniprot_inchikey_overlap_count": 0,
+      "passed": true
+    },
+    "train_pre2020_vs_posebusters": {
+      "pdb_overlap": [],
+      "uniprot_overlap_count": 12,
+      "uniprot_overlap_forbidden": false,
+      "uniprot_inchikey_overlap_count": 0,
+      "passed": true
+    },
+    "train_pre2020_vs_bank3a_cal": {
+      "pdb_overlap": [],
+      "uniprot_overlap_count": 13,
+      "uniprot_overlap_forbidden": false,
+      "uniprot_inchikey_overlap_count": 0,
+      "passed": true
+    },
+    "train_pre2020_vs_bank3a_test": {
+      "pdb_overlap": [],
+      "uniprot_overlap_count": 5,
+      "uniprot_overlap_forbidden": false,
+      "uniprot_inchikey_overlap_count": 0,
+      "passed": true
+    },
+    "train_pre2020_vs_bank3b_targets": {
+      "pdb_overlap": [],
+      "uniprot_overlap_count": 0,
+      "uniprot_overlap_forbidden": true,
+      "uniprot_inchikey_overlap_count": 0,
+      "passed": true
+    },
+    "bank3a_temporal_split": {
+      "cal_max_date": "2019-12-18",
+      "test_min_date": "2020-01-15",
+      "pdb_overlap": [],
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,5 @@
+PyMOL Open-Source License Notice Acknowledged
+Source: https://www.pymol.org/
+Date: 2026-12-16
+Package: pymol-open-source-whl (via uv)
+Note: User notified of PyMOL licensing terms in final output.
