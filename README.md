@@ -145,12 +145,65 @@ You can also invoke the compiled `vina` binary directly:
 
 ---
 
-## Citations & License
-- **License:** [Apache License 2.0](LICENSE) (extending AutoDock Vina 1.1.2, The Scripps Research Institute).
-- **Third-Party Methods & Benchmarks Used/Implemented:**
-  - Trott O, Olson AJ. *AutoDock Vina: improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading.* J. Comput. Chem. 31, 455–461 (2010).
-  - Quiroga R, Villarreal MA. *Vinardo: A Scoring Function Based on Autodock Vina Improves Scoring, Docking, and Virtual Screening.* PLoS ONE 11(5): e0155183 (2016).
-  - Buttenschoen M, Morris GM, Deane CM. *PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences.* Chem. Sci. 15, 3130–3139 (2024).
-  - Angelopoulos AN et al. *Conformal Risk Control.* ICLR (2024).
-  - Kadukova M, Machado KS, Chacón P, Grudinin S. *KORP-PL: a coarse-grained knowledge-based potential for protein–ligand interactions.* Bioinformatics 37(7), 943–950 (2021).
-  - Eastman P et al. *OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials.* J. Phys. Chem. B (2024).
+## References & Scientific Acknowledgments
+
+Vina-KB integrates concepts, potentials, search operators, optimization routines, and benchmarks from the following works and open-source packages:
+
+### 1. Docking Engines & Empirical Scoring
+- Trott O, Olson AJ. *AutoDock Vina: improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading.* J. Comput. Chem. **31**, 455–461 (2010). DOI: `10.1002/jcc.21334`.
+- Quiroga R, Villarreal MA. *Vinardo: A Scoring Function Based on Autodock Vina Improves Scoring, Docking, and Virtual Screening.* PLoS ONE **11**(5): e0155183 (2016). DOI: `10.1371/journal.pone.0155183`.
+
+### 2. Global Search & Diversity Exploration (`V3–V6`)
+- Mouret J-B, Clune J. *Illuminating search spaces by mapping elites (MAP-Elites).* arXiv:1504.04909 (2015).
+- Liu Q, Wang D. *Stein Variational Gradient Descent: A General Purpose Bayesian Inference Algorithm.* NeurIPS (2016), arXiv:1608.04471.
+- Hansen N. *The CMA Evolution Strategy: A Tutorial.* arXiv:1604.00772 (2016).
+
+### 3. Binding-Site Flexibility & Distributional Robustness (`V3–V6`)
+- Ikeguchi M, Ueno J, Sato M, Kidera A. *Protein Structural Change Upon Ligand Binding: Linear Response Theory.* Phys. Rev. Lett. **94**, 078102 (2005).
+- Mohajerin Esfahani P, Kuhn D. *Data-driven distributionally robust optimization using the Wasserstein metric: performance guarantees and tractable reformulations.* Math. Program. **171**, 115–166 (2018), arXiv:1505.05116.
+
+### 4. Knowledge-Based Potentials, Optimal Transport & Directional Interactions (`V1–V2.1`, `V8c`)
+- Cuturi M. *Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances.* NeurIPS (2013).
+- Cuturi M, Doucet A. *Fast Computation of Wasserstein Barycenters.* ICML (2014), arXiv:1310.4375.
+- Chen P, Ke Y, Lu Y, Du Y, Li J, Yan H, Zhao H, Zhou Y. *DLIGAND2: an improved knowledge-based energy function for protein–ligand interactions using the distance-scaled, finite, ideal-gas reference state.* J. Cheminform. **11**:52 (2019). DOI: `10.1186/s13321-019-0373-4`.
+- Ferreira de Freitas R, Schapira M. *A systematic analysis of atomic protein–ligand interactions in the PDB.* Med. Chem. Commun. **8**, 1970–1981 (2017). DOI: `10.1039/c7md00381a`.
+- Nittinger E, Inhester T, Bietz S, Meyder A, Schomburg KT, Lange G, Klein R, Rarey M. *A Large-Scale Analysis of Hydrogen Bond Interaction Patterns in Protein-Ligand Interfaces.* J. Med. Chem. **60**(10), 4245–4257 (2017). DOI: `10.1021/acs.jmedchem.7b00101`.
+- Yang C, Zhang Y. *Delta Machine Learning to Improve Scoring-Ranking-Screening Performances of Protein-Ligand Scoring Functions.* J. Chem. Inf. Model. **62**(11), 2696–2712 (2022). DOI: `10.1021/acs.jcim.2c00485`.
+- Kadukova M, Machado KS, Chacón P, Grudinin S. *KORP-PL: a coarse-grained knowledge-based potential for protein–ligand interactions.* Bioinformatics **37**(7), 943–950 (2021). DOI: `10.1093/bioinformatics/btaa748`.
+
+### 5. Multifidelity Optimization, Monotonicity & Score Matching (`V2–V6`)
+- March A, Willcox K. *Provably Convergent Multifidelity Optimization Algorithm Not Requiring High-Fidelity Derivatives.* AIAA J. **50**(5), 1079–1089 (2012).
+- Peherstorfer B, Willcox K, Gunzburger M. *Survey of Multifidelity Methods in Uncertainty Propagation, Inference, and Optimization.* SIAM Rev. **60**(3), 550–591 (2018).
+- Pya N, Wood SN. *Shape constrained additive models.* Stat. Comput. **25**, 543–559 (2015). DOI: `10.1007/s11222-013-9448-7`.
+- You S, Ding D, Canini K, Pfeifer J, Gupta M. *Deep Lattice Networks and Partial Monotonic Functions.* NeurIPS (2017), arXiv:1709.06680.
+- Hyvärinen A. *Estimation of Non-Normalized Statistical Models by Score Matching.* J. Mach. Learn. Res. **6**, 695–709 (2005).
+- Vincent P. *A Connection Between Score Matching and Denoising Autoencoders.* Neural Comput. **23**(7), 1661–1674 (2011).
+- Czarnecki WM, Osindero S, Jaderberg M, Swirszcz G, Pascanu R. *Sobolev Training for Neural Networks.* NeurIPS (2017).
+
+### 6. Conformal Risk Control, Uncertainty & Abstention (`V5`, `V7`, `V8b`)
+- Angelopoulos AN, Bates S, Fisch A, Lei L, Schuster T. *Conformal Risk Control.* ICLR (2024).
+- Angelopoulos AN, Bates S, Candès EJ, Jordan MI, Lei L. *Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control.* arXiv:2110.01052 (2022).
+- Jang S, Park S, Woo S, Lee A. *Compute-Adaptive Risk Control: A Finite-Sample Calibration Layer for Early-Exit and Cascade Inference.* IEEE Access (2026). DOI: `10.1109/ACCESS.2026.3735066`.
+- Hao H, Elhendawy N, Wang Y, Cheng L. *ConfDock: Atom-specific Uncertainty Quantification for Molecular Docking via Conformal Prediction.* bioRxiv (2026). DOI: `10.64898/2026.06.29.735353`.
+
+### 7. Post-Docking Physics, Force Fields & Software Toolkits (`V8a–V8c`, CLI & Showcase)
+- Halgren TA. *Merck molecular force field (MMFF94 / MMFF94s).* J. Comput. Chem. **17**(5–6), 490–519 (1996); **20**(7), 720–729 (1999).
+- Eastman P, Galvelis R, Peláez RP, Abreu CRA, Farr SE, Gallicchio E, Gorenko A, Henry MM, Hu F, Huang J, Kaplinsky S, Chodera JD, Markland TE, Pande VS. *OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials.* J. Phys. Chem. B **128**(1), 109–116 (2024).
+- Boothroyd S et al. *Development and Benchmarking of Open Force Field 2.0.0: The Sage Small Molecule Force Field.* J. Chem. Theory Comput. **19**(11), 3251–3275 (2023).
+- Landrum G et al. *RDKit: Open-Source Cheminformatics.* [https://www.rdkit.org](https://www.rdkit.org).
+- O'Boyle NM, Banck M, James CA, Morley C, Vandermeersch T, Hutchison GR. *Open Babel: An open chemical toolbox.* J. Cheminform. **3**:33 (2011).
+- Schrödinger, LLC. *The PyMOL Molecular Graphics System* (Open-Source Build; see [`.licenses/pymol_LICENSE.txt`](.licenses/pymol_LICENSE.txt)).
+
+### 8. Zero-Leakage Benchmarks, Data Hygiene & Databases
+- Buttenschoen M, Morris GM, Deane CM. *PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences.* Chem. Sci. **15**, 3130–3139 (2024).
+- Li J, Guan X, Zhang O, Sun K, Wang Y, Bagni D, Head-Gordon T. *Leak Proof PDBBind: A Reorganized Dataset of Protein-Ligand Complexes for More Generalizable Binding Affinity Prediction.* (2023).
+- Wang Y, Sun K, Li J, Guan X, Zhang O, Bagni D, Zhang Y, Carlson HA, Head-Gordon T. *A workflow to create a high-quality protein–ligand binding dataset for training, validation, and prediction tasks.* Digital Discovery **4**, 1209–1220 (2025). DOI: `10.1039/d4dd00357h`.
+- Graber D, Stockinger P, Meyer F, Mishra S, Buller R et al. *Resolving data bias improves generalization in binding affinity prediction.* Nat. Mach. Intell. (2025). DOI: `10.1038/s42256-025-01124-5`.
+- Berman HM et al. *The Protein Data Bank (RCSB PDB).* Nucleic Acids Res. **28**, 235–242 (2000) ([Usage Policy](.licenses/pdb_database_LICENSE.txt)).
+- Zdrazil B et al. *The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods.* Nucleic Acids Res. **52**(D1), D1180–D1192 (2024) ([Terms of Use](.licenses/chembl_database_LICENSE.txt)).
+
+---
+
+## License
+- **Code License:** [Apache License 2.0](LICENSE) (extending AutoDock Vina 1.1.2, The Scripps Research Institute).
+- **Data & Tool Notices:** Usage notices for RCSB PDB, ChEMBL, and PyMOL are archived in [`.licenses/`](.licenses/).
