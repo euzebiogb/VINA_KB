@@ -145,7 +145,7 @@ def generate_conformer_ensemble(
     e_min = min(energies) if energies else 0.0
     mh_heavy = Chem.RemoveHs(mh)
 
-    picked: list[tuple[int, float]] = []
+    out_confs = []
     if strat == "proline_amide":
         matches = mol_clean.GetSubstructMatches(PROLINE_AMIDE_SMARTS)
         best_trans: tuple[int, float] | None = None
@@ -153,14 +153,18 @@ def generate_conformer_ensemble(
         for cid in range(mh_heavy.GetNumConformers()):
             conf = mh_heavy.GetConformer(cid)
             is_trans = True
-            for a0, a1, a2, _ in matches:
-                # Find any heavy atom connected to amide N (a2) distinct from a1
-                n_atom = mol_clean.GetAtomWithIdx(a2)
-                n_nbrs = [nb.GetIdx() for nb in n_atom.GetNeighbors() if nb.GetIdx() != a1]
+            for a0, a1, _, a3 in matches:
+                n_atom = mol_clean.GetAtomWithIdx(a3)
+                # Prefer the proline ring C-alpha neighbor (higher heavy-atom degree) to match IUPAC omega
+                n_nbrs = sorted(
+                    [nb.GetIdx() for nb in n_atom.GetNeighbors() if nb.GetIdx() != a1],
+                    key=lambda idx: mol_clean.GetAtomWithIdx(idx).GetDegree(),
+                    reverse=True,
+                )
                 if not n_nbrs:
                     continue
                 try:
-                    om = abs(rdMolTransforms.GetDihedralDeg(conf, a0, a1, a2, n_nbrs[0]))
+                    om = abs(rdMolTransforms.GetDihedralDeg(conf, a0, a1, a3, n_nbrs[0]))
                     if om < 120.0:
                         is_trans = False
                 except Exception:
@@ -172,31 +176,90 @@ def generate_conformer_ensemble(
             else:
                 if best_cis is None or de < best_cis[1]:
                     best_cis = (cid, de)
-        if best_trans is not None:
-            picked.append(best_trans)
-        if best_cis is not None:
-            picked.append(best_cis)
-        if not picked:
-            picked = [(c, energies[c] - e_min) for c in _diverse_pick(mh_heavy, energies, k_keep, 0.5)]
+
+        # Build explicit complementary rotamer (cis <-> trans) if ETKDGv3 sampled only one state
+        extra_confs: list[tuple[Chem.Mol, float, int]] = []
+        base_pick = best_trans if best_trans is not None else best_cis
+        if (best_cis is None or best_trans is None) and base_pick is not None and matches:
+            a0, a1, _, a3 = matches[0]
+            n_nbrs = sorted(
+                [nb.GetIdx() for nb in mol_clean.GetAtomWithIdx(a3).GetNeighbors() if nb.GetIdx() != a1],
+                key=lambda idx: mol_clean.GetAtomWithIdx(idx).GetDegree(),
+                reverse=True,
+            )
+            if n_nbrs:
+                want_cis = (best_cis is None)
+                target_deg = 0.0 if want_cis else 180.0
+                flip_mh = Chem.Mol(mh)
+                base_conf = mh.GetConformer(base_pick[0])
+                flip_mh.RemoveAllConformers()
+                c_tmp = Chem.Conformer(flip_mh.GetNumAtoms())
+                for i in range(flip_mh.GetNumAtoms()):
+                    c_tmp.SetAtomPosition(i, base_conf.GetAtomPosition(i))
+                flip_mh.AddConformer(c_tmp, assignId=True)
+                try:
+                    rdMolTransforms.SetDihedralDeg(flip_mh.GetConformer(0), a0, a1, a3, n_nbrs[0], target_deg)
+                    res_flip = AllChem.MMFFOptimizeMoleculeConfs(flip_mh, numThreads=0, maxIters=250, mmffVariant="MMFF94s")
+                    e_flip = float(res_flip[0][1]) if (res_flip and np.isfinite(res_flip[0][1])) else (e_min + 2.5)
+                    # Verify dihedral stayed on target side after minimization
+                    flip_heavy = Chem.RemoveHs(flip_mh)
+                    om_after = abs(rdMolTransforms.GetDihedralDeg(flip_heavy.GetConformer(0), a0, a1, a3, n_nbrs[0]))
+                    if (want_cis and om_after < 90.0) or ((not want_cis) and om_after >= 90.0):
+                        e_ref_min = min(e_min, e_flip)
+                        extra_confs.append((flip_heavy, max(0.0, e_flip - e_ref_min), mh_heavy.GetNumConformers()))
+                except Exception:
+                    pass
+
+        for cid_pick in [x for x in (best_trans, best_cis) if x is not None]:
+            sub = Chem.Mol(mh_heavy)
+            conf_src = mh_heavy.GetConformer(cid_pick[0])
+            sub.RemoveAllConformers()
+            c_new = Chem.Conformer(sub.GetNumAtoms())
+            for i in range(sub.GetNumAtoms()):
+                c_new.SetAtomPosition(i, conf_src.GetAtomPosition(i))
+            sub.AddConformer(c_new, assignId=True)
+            out_confs.append({
+                "mol": sub,
+                "delta_e_strain": round(float(max(0.0, cid_pick[1])), 4),
+                "conf_id": int(cid_pick[0]),
+            })
+        for ex_mol, ex_de, ex_cid in extra_confs:
+            out_confs.append({
+                "mol": ex_mol,
+                "delta_e_strain": round(float(max(0.0, ex_de)), 4),
+                "conf_id": int(ex_cid),
+            })
+        if not out_confs:
+            c_idxs = _diverse_pick(mh_heavy, energies, k_keep, 0.5)
+            for c in c_idxs:
+                sub = Chem.Mol(mh_heavy)
+                conf_src = mh_heavy.GetConformer(c)
+                sub.RemoveAllConformers()
+                c_new = Chem.Conformer(sub.GetNumAtoms())
+                for i in range(sub.GetNumAtoms()):
+                    c_new.SetAtomPosition(i, conf_src.GetAtomPosition(i))
+                sub.AddConformer(c_new, assignId=True)
+                out_confs.append({
+                    "mol": sub,
+                    "delta_e_strain": round(float(max(0.0, energies[c] - e_min)), 4),
+                    "conf_id": int(c),
+                })
     else:
         rmsd_thr = 0.75 if use_mc else 0.60
         c_idxs = _diverse_pick(mh_heavy, energies, k_keep, rmsd_thr)
-        picked = [(c, energies[c] - e_min) for c in c_idxs]
-
-    out_confs = []
-    for cid, de in picked:
-        sub = Chem.Mol(mh_heavy)
-        conf_src = mh_heavy.GetConformer(cid)
-        sub.RemoveAllConformers()
-        c_new = Chem.Conformer(sub.GetNumAtoms())
-        for i in range(sub.GetNumAtoms()):
-            c_new.SetAtomPosition(i, conf_src.GetAtomPosition(i))
-        sub.AddConformer(c_new, assignId=True)
-        out_confs.append({
-            "mol": sub,
-            "delta_e_strain": round(float(max(0.0, de)), 4),
-            "conf_id": int(cid),
-        })
+        for cid in c_idxs:
+            sub = Chem.Mol(mh_heavy)
+            conf_src = mh_heavy.GetConformer(cid)
+            sub.RemoveAllConformers()
+            c_new = Chem.Conformer(sub.GetNumAtoms())
+            for i in range(sub.GetNumAtoms()):
+                c_new.SetAtomPosition(i, conf_src.GetAtomPosition(i))
+            sub.AddConformer(c_new, assignId=True)
+            out_confs.append({
+                "mol": sub,
+                "delta_e_strain": round(float(max(0.0, energies[cid] - e_min)), 4),
+                "conf_id": int(cid),
+            })
 
     return {
         **info,

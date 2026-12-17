@@ -727,19 +727,24 @@ def main() -> int:
     export_bundle_to_json(trained_bundle, json_out)
     print(f"Saved trained V7 bundle -> {model_out} & portable JSON -> {json_out}", flush=True)
 
-    # Verify numerical parity between sklearn joblib bundle and pure-NumPy portable JSON
-    if "top1_2A" in trained_bundle and "V7-Online" in trained_bundle["top1_2A"]:
-        p_bundle = load_v7_portable_bundle(json_out)
-        spec_sk = trained_bundle["top1_2A"]["V7-Online"]
-        f_onl = spec_sk["feature_cols"]
-        max_diff = 0.0
-        for r_i in range(min(25, len(cal_df))):
-            row_dict = {c: float(cal_df.iloc[r_i][c]) for c in f_onl}
-            _, p_sk = predict_bundle(spec_sk["models"], cal_df.iloc[r_i : r_i + 1], f_onl)
-            p_port = predict_portable_instance(p_bundle, row_dict, mode="V7-Online", target="top1_2A", alpha="alpha_0.25")
-            max_diff = max(max_diff, abs(float(p_sk[0]) - float(p_port["p_solvable"])))
-        print(f"Portable V7 JSON parity check (N<=25): max |p_sklearn - p_json| = {max_diff:.2e}", flush=True)
-        assert max_diff < 5e-4, f"Portable JSON mismatch: {max_diff}"
+    # Verify numerical parity between sklearn joblib bundle and pure-NumPy portable JSON across ALL 4 sub-models
+    p_bundle = load_v7_portable_bundle(json_out)
+    for tgt_k in ("top1_2A", "pb_valid_2A"):
+        if tgt_k not in trained_bundle:
+            continue
+        for m_k in ("V7-Pre", "V7-Online"):
+            if m_k not in trained_bundle[tgt_k]:
+                continue
+            spec_sk = trained_bundle[tgt_k][m_k]
+            f_sub = spec_sk["feature_cols"]
+            max_diff = 0.0
+            for r_i in range(min(25, len(cal_df))):
+                row_dict = {c: float(cal_df.iloc[r_i][c]) for c in f_sub}
+                _, p_sk = predict_bundle(spec_sk["models"], cal_df.iloc[r_i : r_i + 1], f_sub)
+                p_port = predict_portable_instance(p_bundle, row_dict, mode=m_k, target=tgt_k, alpha="alpha_0.25")
+                max_diff = max(max_diff, abs(float(p_sk[0]) - float(p_port["p_solvable"])))
+            print(f"Portable V7 JSON parity [{tgt_k}/{m_k}] (N<=25): max |p_sklearn - p_json| = {max_diff:.2e}", flush=True)
+            assert max_diff < 5e-4, f"Portable JSON mismatch on {tgt_k}/{m_k}: {max_diff}"
 
     out_json = out_dir / "v7_meta_router_summary.json"
     out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")

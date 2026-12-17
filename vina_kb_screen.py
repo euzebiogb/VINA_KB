@@ -389,14 +389,45 @@ def load_and_prepare_ligands(
 
 
 def detect_complex_context(pkt_feats: dict[str, float], cls_info: dict[str, Any]) -> str:
-    if float(pkt_feats.get("na_atom_frac_10A", 0.0)) >= 0.15:
+    na_frac = float(pkt_feats.get("na_atom_frac_10A", 0.0))
+    n_met = float(pkt_feats.get("n_metals_8A", 0.0))
+    has_cof = float(pkt_feats.get("has_cofactor_8A", 0.0))
+    if na_frac >= 0.15 and n_met >= 1.0:
+        return "hybrid_na_metal"
+    if na_frac >= 0.15:
         return "dna_rna"
-    if float(pkt_feats.get("n_metals_8A", 0.0)) >= 1.0:
+    if n_met >= 1.0 and has_cof >= 1.0:
+        return "heme_metalloprotein"
+    if n_met >= 2.0:
+        return "binuclear_metalloprotein"
+    if n_met >= 1.0:
         return "metalloprotein"
     strat = str(cls_info.get("conformer_strategy", "standard"))
     if strat != "standard":
         return strat
     return "standard_protein"
+
+
+def build_pre_dock_warnings(pkt_feats: dict[str, float], cls_info: dict[str, Any]) -> list[str]:
+    """Deterministic pre-docking physical risk diagnostics from pocket & ligand chemistry."""
+    warns: list[str] = []
+    if int(cls_info.get("max_ring_size", 0)) >= 19:
+        warns.append("MACROCYCLE_GE19_OOD")
+    if int(cls_info.get("n_rotatable_bonds", 0)) >= 12:
+        warns.append("HIGH_ROTATABLE_FLEX")
+    na_frac = float(pkt_feats.get("na_atom_frac_10A", 0.0))
+    n_met = float(pkt_feats.get("n_metals_8A", 0.0))
+    if na_frac >= 0.15:
+        warns.append("NA_NO_EXPLICIT_WATER")
+    if na_frac >= 0.15 and n_met >= 1.0:
+        warns.append("HYBRID_NA_METAL")
+    if n_met >= 2.0:
+        warns.append("BINUCLEAR_METAL")
+    if n_met >= 1.0 and float(pkt_feats.get("has_cofactor_8A", 0.0)) >= 1.0:
+        warns.append("HEME_COFACTOR")
+    if float(pkt_feats.get("pkt_bfac_mean_8A", 0.0)) >= 40.0:
+        warns.append("HIGH_POCKET_BFACTOR")
+    return warns
 
 
 def build_dock_flags(
@@ -410,7 +441,7 @@ def build_dock_flags(
     if mode == "auto":
         if context == "dna_rna":
             return shlex.split(f"{gpu_flag}--scoring vinardo --map_elites --svgd_search --cma_mutate --dro_bfactor 1.0"), 8
-        if context == "metalloprotein":
+        if context in ("metalloprotein", "binuclear_metalloprotein", "heme_metalloprotein", "hybrid_na_metal"):
             return shlex.split(f"{gpu_flag}{v4_base} --metal_coord_grid"), 8
         if context in ("macrocycle_10_18", "macrocycle_ge19"):
             return shlex.split(f"{gpu_flag}{v4_base}"), 8
@@ -549,6 +580,7 @@ def screen_one_ligand(
     lid = item["ligand_id"]
     cls_info = item.get("conformer_info", analyze_ligand_conformer_class(item["mol_no_h"]))
     context = detect_complex_context(pkt_feats, cls_info) if mode == "auto" else mode
+    pre_warns = build_pre_dock_warnings(pkt_feats, cls_info)
     dock_flags, exhaustiveness = build_dock_flags(mode, weights_file, use_gpu_grid, context=context)
 
     confs = item.get("conformers", [])
@@ -648,6 +680,7 @@ def screen_one_ligand(
     pose_mol.SetProp("delta_e_strain", f"{best['delta_e_strain']:.4f}")
     pose_mol.SetProp("p_solvable", f"{p_solv:.4f}")
     pose_mol.SetProp("confidence_flag", conf_flag)
+    pose_mol.SetProp("pre_dock_warnings", ";".join(pre_warns) if pre_warns else "NONE")
     pose_mol.SetProp("pb_valid", str(int(pb_dict["pb_valid"])))
 
     return {
@@ -655,6 +688,7 @@ def screen_one_ligand(
             "ligand_id": lid,
             "smiles": item["smiles"],
             "context": context,
+            "pre_dock_warnings": ";".join(pre_warns) if pre_warns else "NONE",
             "n_conformers_docked": len(confs) if (mode == "auto" and len(confs) > 1) else 1,
             "best_conf_idx": best["conf_idx"],
             "delta_e_strain": round(best["delta_e_strain"], 3),

@@ -33,10 +33,13 @@ def _export_pipeline(pipe: Any) -> dict[str, Any]:
     out: dict[str, Any] = {
         "imputer_medians": [float(v) if np.isfinite(v) else 0.0 for v in imp.statistics_.tolist()],
     }
-    if "scaler" in pipe.named_steps:
-        sc = pipe.named_steps["scaler"]
-        out["scaler_mean"] = [float(v) for v in sc.mean_.tolist()]
-        out["scaler_scale"] = [float(v) if abs(v) > 1e-12 else 1.0 for v in sc.scale_.tolist()]
+    for sc_name in ("sc", "scaler"):
+        if sc_name in pipe.named_steps:
+            sc = pipe.named_steps[sc_name]
+            center = sc.center_ if hasattr(sc, "center_") else sc.mean_
+            out["scaler_mean"] = [float(v) if np.isfinite(v) else 0.0 for v in center.tolist()]
+            out["scaler_scale"] = [float(v) if (np.isfinite(v) and abs(v) > 1e-12) else 1.0 for v in sc.scale_.tolist()]
+            break
     clf = pipe.named_steps["clf"]
     cls_name = type(clf).__name__
     if cls_name == "LogisticRegression":
