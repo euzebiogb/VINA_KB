@@ -34,7 +34,37 @@ inline vec safe_unit(const vec& v) {
 	return vec(v[0] * inv, v[1] * inv, v[2] * inv);
 }
 
+inline bool hf_is_na_res(const std::string& res) {
+	return res == "DA" || res == "DT" || res == "DG" || res == "DC" ||
+	       res == "A"  || res == "U"  || res == "G"  || res == "C"  ||
+	       res == "DU" || res == "ADE" || res == "GUA" || res == "CYT" || res == "THY" || res == "URA";
+}
+
+inline bool hf_is_metal_res(const std::string& res, const std::string& aname) {
+	if(res == "ZN" || res == "MN" || res == "MG" || res == "FE" || res == "CA" ||
+	   res == "CO" || res == "NI" || res == "CU") return true;
+	if(aname == "ZN" || aname == "MN" || aname == "MG" || aname == "FE") return true;
+	return false;
+}
+
 sz assign_rec_xs_hf(const std::string& res, const std::string& aname) {
+	if(hf_is_na_res(res)) {
+		if(aname.empty()) return 1;
+		char el = aname[0];
+		if(el == 'P') return 11;
+		if(el == 'O') {
+			if(aname == "O2'" || aname == "O2*") return 9; // ribose 2'-OH donor+acceptor
+			return 8; // phosphate/carbonyl/ring O_A
+		}
+		if(el == 'N') {
+			if(aname == "N2" || aname == "N4" || aname == "N6") return 3; // exocyclic NH2 donor
+			if((res == "G" || res == "DG") && aname == "N1") return 3;    // imino NH donor
+			if((res == "U" || res == "T" || res == "DT") && aname == "N3") return 3; // imino NH donor
+			if(aname == "N9" || (aname == "N1" && (res == "U" || res == "T" || res == "DT" || res == "C" || res == "DC"))) return 2; // glycosidic N_P
+			return 4; // ring N_A acceptor (N1 A/C? N3/N7 A/G)
+		}
+		return 1; // sugar/base C
+	}
 	if(aname == "N") return (res != "PRO") ? 3 : 2;
 	if(aname == "CA" || aname == "C") return 1;
 	if(aname == "O") return 8;
@@ -67,6 +97,7 @@ sz assign_rec_xs_hf(const std::string& res, const std::string& aname) {
 fl lookup_rec_charge_hf(const std::string& res, const std::string& aname) {
 	if(res == "ASP" && (aname == "OD1" || aname == "OD2")) return -0.5;
 	if(res == "GLU" && (aname == "OE1" || aname == "OE2")) return -0.5;
+	if(aname == "OP1" || aname == "OP2" || aname == "O1P" || aname == "O2P") return -0.5;
 	if(res == "ARG" && (aname == "NH1" || aname == "NH2")) return 0.5;
 	if(res == "ARG" && aname == "NE") return 0.3;
 	if(res == "LYS" && aname == "NZ") return 1.0;
@@ -520,13 +551,14 @@ bool hf_weights::load_from_file(const std::string& path) {
 		else if(k == "e_buried_polar") w_buried_polar = v;
 		else if(k == "e_sinkhorn") w_sinkhorn = v;
 		else if(k == "e_lrt_if") w_lrt_if = v;
+		else if(k == "e_metal_coord") w_metal_coord = v;
 	}
 	return true;
 }
 
 void hf_scorer::init(const model& m, const vec& corner1, const vec& corner2, const hf_weights& w) {
 	weights = w;
-	rec_xyz.clear(); rec_xs.clear(); rec_charges.clear();
+	rec_xyz.clear(); rec_xs.clear(); rec_charges.clear(); rec_metals.clear();
 	rec_parent_dir.clear(); rec_has_parent.clear();
 	ring_centers.clear(); ring_normals.clear(); ring_is_amide.clear();
 	hotspot_xyz.clear(); hotspot_types.clear(); hotspot_weights.clear();
@@ -560,11 +592,18 @@ void hf_scorer::init(const model& m, const vec& corner1, const vec& corner2, con
 		std::string rname(a.res_name);
 		std::string aname(a.atom_name);
 		rec_xyz.push_back(a.coords);
-		sz xs = assign_rec_xs_hf(rname, aname);
+		bool is_met = (a.xs == XS_TYPE_Met_D || a.el == EL_TYPE_Met || hf_is_metal_res(rname, aname));
+		sz xs = is_met ? XS_TYPE_Met_D : assign_rec_xs_hf(rname, aname);
 		rec_xs.push_back(xs);
 		rec_charges.push_back(lookup_rec_charge_hf(rname, aname));
-		bool is_bb = (aname == "N" || aname == "CA" || aname == "C" || aname == "O" || aname == "OXT");
+		bool is_bb = (aname == "N" || aname == "CA" || aname == "C" || aname == "O" || aname == "OXT" || is_met);
 		rec_is_sc.push_back(is_bb ? 0 : 1);
+		if(is_met) {
+			metal_info mi;
+			mi.rec_idx = rec_xyz.size() - 1;
+			mi.pos = a.coords;
+			rec_metals.push_back(mi);
+		}
 
 		std::string pname = lookup_rec_parent_hf(aname);
 		bool hp = false;
@@ -581,11 +620,37 @@ void hf_scorer::init(const model& m, const vec& corner1, const vec& corner2, con
 		rec_has_parent.push_back(hp);
 	}
 
+	// Precompute receptor donor coordination vectors around each catalytic metal
+	for(sz mi = 0; mi < rec_metals.size(); ++mi) {
+		for(sz i = 0; i < rec_xyz.size(); ++i) {
+			if(i == rec_metals[mi].rec_idx || rec_xs[i] == XS_TYPE_Met_D) continue;
+			sz xi = rec_xs[i];
+			if(xi == 2 || xi == 3 || xi == 4 || xi == 5 || xi == 7 || xi == 8 || xi == 9 || xi == 10) {
+				vec dv = rec_xyz[i] - rec_metals[mi].pos;
+				fl d2 = vec_distance_sqr(rec_xyz[i], rec_metals[mi].pos);
+				if(d2 > 1.96 && d2 <= 7.0225) { // 1.40 .. 2.65 A
+					rec_metals[mi].donor_dirs.push_back(safe_unit(dv));
+				}
+			}
+		}
+	}
+
 	static const std::map<std::string, std::vector<std::string> > arom_map = {
 		{"PHE", {"CG", "CD1", "CD2", "CE1", "CE2", "CZ"}},
 		{"TYR", {"CG", "CD1", "CD2", "CE1", "CE2", "CZ"}},
 		{"TRP", {"CG", "CD1", "NE1", "CE2", "CD2", "CE3", "CZ2", "CZ3", "CH2"}},
-		{"HIS", {"CG", "ND1", "CD2", "CE1", "NE2"}}
+		{"HIS", {"CG", "ND1", "CD2", "CE1", "NE2"}},
+		// Nucleic acid purines and pyrimidines (DNA/RNA)
+		{"DA",  {"N1", "C2", "N3", "C4", "C5", "C6", "N7", "C8", "N9"}},
+		{"A",   {"N1", "C2", "N3", "C4", "C5", "C6", "N7", "C8", "N9"}},
+		{"DG",  {"N1", "C2", "N3", "C4", "C5", "C6", "N7", "C8", "N9"}},
+		{"G",   {"N1", "C2", "N3", "C4", "C5", "C6", "N7", "C8", "N9"}},
+		{"DC",  {"N1", "C2", "N3", "C4", "C5", "C6"}},
+		{"C",   {"N1", "C2", "N3", "C4", "C5", "C6"}},
+		{"DT",  {"N1", "C2", "N3", "C4", "C5", "C6"}},
+		{"T",   {"N1", "C2", "N3", "C4", "C5", "C6"}},
+		{"U",   {"N1", "C2", "N3", "C4", "C5", "C6"}},
+		{"DU",  {"N1", "C2", "N3", "C4", "C5", "C6"}}
 	};
 
 	std::vector< std::pair<fl, vec> > ca_candidates;
@@ -593,6 +658,9 @@ void hf_scorer::init(const model& m, const vec& corner1, const vec& corner2, con
 		const std::string& rname = std::get<2>(it->first);
 		const auto& rmap = it->second;
 		auto ca_it = rmap.find("CA");
+		if(ca_it == rmap.end()) ca_it = rmap.find("C4'");
+		if(ca_it == rmap.end()) ca_it = rmap.find("C4*");
+		if(ca_it == rmap.end()) ca_it = rmap.find("P");
 		if(ca_it != rmap.end()) {
 			const vec& cax = ca_it->second;
 			if(std::abs(cax[0] - center[0]) <= half12[0] &&
@@ -1236,6 +1304,53 @@ hf_features hf_scorer::evaluate_with_rec(const vecv& use_rec_xyz, const vecv& li
 		f.e_lrt_if = -2.5 * std::tanh(relax / 10.0);
 	}
 
+	// 10. Catalytic Metal-Ligand Coordination (ZBG geometry + bidentate/binuclear bridges)
+	if(!rec_metals.empty()) {
+		std::vector<int> lig_coord_metals(n_lig_heavy, 0);
+		std::vector<int> metal_coord_ligs(rec_metals.size(), 0);
+		for(sz mi = 0; mi < rec_metals.size(); ++mi) {
+			const vec& mpos = use_rec_xyz[rec_metals[mi].rec_idx];
+			for(sz j = 0; j < n_lig_heavy; ++j) {
+				sz t2 = lig_xs[j];
+				bool is_zbg_atom = (t2 == 10 || t2 == 8 || t2 == 9 || t2 == 4 || t2 == 5 || t2 == 3 || t2 == 7 || lig_charges[j] < -0.1);
+				if(!is_zbg_atom) continue;
+				vec dvec = lig_xyz[j] - mpos;
+				fl d2 = vec_distance_sqr(lig_xyz[j], mpos);
+				if(d2 > 9.61) continue; // > 3.10 A
+				fl d = std::sqrt(d2);
+				fl d0 = (t2 == 10) ? fl(2.30) : fl(2.05);
+				fl gd = std::exp(-sqr((d - d0) / 0.35)) * std::min(fl(1.0), std::max(fl(0.0), (fl(3.10) - d) / fl(0.40)));
+				fl chg_boost = (lig_charges[j] < -0.1) ? fl(1.15) : fl(1.0);
+				fl ang_factor = fl(1.0);
+				if(!rec_metals[mi].donor_dirs.empty() && d > 1.0) {
+					vec u_ml = (fl(1.0) / d) * dvec;
+					fl ang_acc = fl(0.0);
+					for(sz k = 0; k < rec_metals[mi].donor_dirs.size(); ++k) {
+						fl cth = u_ml[0]*rec_metals[mi].donor_dirs[k][0] +
+						         u_ml[1]*rec_metals[mi].donor_dirs[k][1] +
+						         u_ml[2]*rec_metals[mi].donor_dirs[k][2];
+						// Penalize steric collision behind existing protein ligand (< ~65 deg => cos > 0.42); favor 90-150 deg (cos <= 0.15)
+						fl ok = std::min(fl(1.0), std::max(fl(0.0), (fl(0.45) - cth) / fl(0.55)));
+						ang_acc += ok;
+					}
+					ang_factor = fl(0.55) + fl(0.45) * (ang_acc / fl(rec_metals[mi].donor_dirs.size()));
+				}
+				fl score_ij = gd * chg_boost * ang_factor;
+				f.e_metal_coord -= score_ij;
+				if(d <= fl(2.75)) {
+					++lig_coord_metals[j];
+					++metal_coord_ligs[mi];
+				}
+			}
+		}
+		for(sz j = 0; j < n_lig_heavy; ++j) {
+			if(lig_coord_metals[j] >= 2) f.e_metal_coord -= fl(0.45); // binuclear bridge (2xZn / 2xMn)
+		}
+		for(sz mi = 0; mi < rec_metals.size(); ++mi) {
+			if(metal_coord_ligs[mi] >= 2) f.e_metal_coord -= fl(0.35); // bidentate chelation
+		}
+	}
+
 	f.total = f.e_vina
 		+ weights.w_hb_dir * f.e_hb_dir
 		+ weights.w_weak_hb * f.e_weak_hb
@@ -1245,7 +1360,8 @@ hf_features hf_scorer::evaluate_with_rec(const vecv& use_rec_xyz, const vecv& li
 		+ weights.w_salt_bridge * f.e_salt_bridge
 		+ weights.w_buried_polar * f.e_buried_polar
 		+ weights.w_sinkhorn * f.e_sinkhorn
-		+ weights.w_lrt_if * f.e_lrt_if;
+		+ weights.w_lrt_if * f.e_lrt_if
+		+ weights.w_metal_coord * f.e_metal_coord;
 	return f;
 }
 

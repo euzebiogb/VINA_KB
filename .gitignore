@@ -26,6 +26,7 @@ benchmark/results/showcase_structures/*.pdb
 # C++ / HIP build artifacts & compiled binaries
 vina_src/build/linux/release/*.o
 vina_src/build/linux/release/vina
+vina_src/build/linux/release/vina_cpu
 vina_src/build/linux/release/vina_split
 vina_src/build/linux/release/test_*
 vina_src/build/linux/release/*.so

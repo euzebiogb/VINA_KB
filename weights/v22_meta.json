@@ -1,0 +1,124 @@
+{
+  "w_metal_coord": 0.25,
+  "lambda_strain": 0.075,
+  "metal_cv": {
+    "w_metal_coord": 0.25,
+    "n_metals": 15,
+    "grid_cv": {
+      "0.0": {
+        "w": 0.0,
+        "top1_2A_pct": 40.0,
+        "median_rmsd": 3.269
+      },
+      "0.25": {
+        "w": 0.25,
+        "top1_2A_pct": 40.0,
+        "median_rmsd": 3.269
+      },
+      "0.5": {
+        "w": 0.5,
+        "top1_2A_pct": 33.3,
+        "median_rmsd": 3.463
+      },
+      "0.75": {
+        "w": 0.75,
+        "top1_2A_pct": 40.0,
+        "median_rmsd": 3.463
+      },
+      "1.0": {
+        "w": 1.0,
+        "top1_2A_pct": 40.0,
+        "median_rmsd": 3.463
+      },
+      "1.25": {
+        "w": 1.25,
+        "top1_2A_pct": 40.0,
+        "median_rmsd": 3.463
+      },
+      "1.5": {
+        "w": 1.5,
+        "top1_2A_pct": 33.3,
+        "median_rmsd": 4.152
+      }
+    }
+  },
+  "macrocycle_loo": {
+    "lambda_strain": 0.075,
+    "n_macrocycles": 6,
+    "grid_eval": {
+      "0.0": {
+        "lambda_strain": 0.0,
+        "top1_2A_pct": 50.0,
+        "median_rmsd": 2.046
+      },
+      "0.05": {
+        "lambda_strain": 0.05,
+        "top1_2A_pct": 50.0,
+        "median_rmsd": 2.006
+      },
+      "0.1": {
+        "lambda_strain": 0.1,
+        "top1_2A_pct": 50.0,
+        "median_rmsd": 2.095
+      },
+      "0.15": {
+        "lambda_strain": 0.15,
+        "top1_2A_pct": 33.3,
+        "median_rmsd": 2.389
+      },
+      "0.2": {
+        "lambda_strain": 0.2,
+        "top1_2A_pct": 33.3,
+        "median_rmsd": 2.389
+      },
+      "0.3": {
+        "lambda_strain": 0.3,
+        "top1_2A_pct": 33.3,
+        "median_rmsd": 2.389
+      },
+      "0.4": {
+        "lambda_strain": 0.4,
+        "top1_2A_pct": 0.0,
+        "median_rmsd": 3.04
+      },
+      "0.5": {
+        "lambda_strain": 0.5,
+        "top1_2A_pct": 0.0,
+        "median_rmsd": 3.04
+      }
+    }
+  },
+  "disjoint_pdb_ids": [
+    "1A42",
+    "3K34",
+    "1BN1",
+    "1CIM",
+    "1G52",
+    "1HFC",
+    "830C",
+    "1G4K",
+    "1B3D",
+    "2TMN",
+    "1TLP",
+    "1QF0",
+    "1T64",
+    "1T69",
+    "1C3I",
+    "1D63",
+    "1PRP",
+    "261D",
+    "1D86",
+    "102D",
+    "1EEL",
+    "1F27",
+    "1UUD",
+    "1Q8N",
+    "1AM0",
+    "3M5L",
+    "3KEE",
+    "2WED",
+    "6W50",
+    "5QTT",
+    "7MBO"
+  ]
+}

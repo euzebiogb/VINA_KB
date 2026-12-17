@@ -99,7 +99,7 @@ __global__ void populate_grid_kernel(
 			float rho = 0.0f;
 			float bf = rec_bfactor[i];
 			if(dro_bfactor > 0.0f && bf > 20.0f) {
-				rho = fminf(0.75f, dro_bfactor * sqrtf((bf - 20.0f) * inv_8pi2));
+				rho = fminf(0.30f, dro_bfactor * sqrtf((bf - 20.0f) * inv_8pi2));
 			}
 			const bool use_dro = (rho > 0.02f);
 			const bool can_soft = (soft_cap > 0.0f && rec_is_sc[i] != 0);
@@ -128,6 +128,9 @@ __global__ void populate_grid_kernel(
 						if(ep > 0.0f) ep = soft_cap * tanhf(ep / soft_cap);
 					}
 					contrib = 0.25f * em + 0.50f * e0 + 0.25f * ep;
+					if(e0 <= 0.0f && contrib > e0) {
+						contrib = 0.50f * (e0 + ep);
+					}
 				} else {
 					float e0 = eval_table_pt(table_fast, nat, n_pts, t1, t2, r2, factor);
 					if(can_soft && e0 > 0.0f) {

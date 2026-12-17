@@ -41,7 +41,7 @@ else
 all: vina vina_split
 endif
 
-include dependencies
+-include dependencies
 
 ifeq ($(USE_ROCM),1)
 libvina_gpu_grid.so: ../../../src/lib/gpu_grid.hip ../../../src/lib/gpu_grid.h

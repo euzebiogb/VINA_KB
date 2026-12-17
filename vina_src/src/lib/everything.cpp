@@ -299,7 +299,42 @@ struct num_hydrophobic_atoms : public conf_independent {
 	}
 };
 
-everything::everything(bool vinardo_mode) { // enabled according to design.out227 (or Vinardo, Quiroga & Villarreal 2016)
+struct metal_coord_grid_term : public usable {
+	metal_coord_grid_term(fl cutoff_) : usable(cutoff_) {
+		name = std::string("metal_coord(c=") + to_string(cutoff) + ")";
+	}
+	fl eval(sz t1, sz t2, fl r) const {
+		bool m1 = (t1 == XS_TYPE_Met_D);
+		bool m2 = (t2 == XS_TYPE_Met_D);
+		if(m1 == m2) return 0;
+		sz lig_t = m1 ? t2 : t1;
+		fl d0 = 0;
+		fl amp = 0;
+		if(lig_t == XS_TYPE_S_P) {
+			d0 = fl(2.30);
+			amp = fl(-2.20);
+		} else if(lig_t == XS_TYPE_O_A || lig_t == XS_TYPE_O_DA || lig_t == XS_TYPE_N_A || lig_t == XS_TYPE_N_DA) {
+			d0 = fl(2.05);
+			amp = fl(-1.60);
+		} else {
+			return 0;
+		}
+		fl e = amp * gaussian(r - d0, fl(0.38));
+		fl d_vdw = optimal_distance(t1, t2);
+		if(r < d_vdw && r >= d0 - fl(0.25)) {
+			fl d_eff = r - d_vdw;
+			fl rep_scale = (lig_t == XS_TYPE_S_P) ? fl(0.84) : fl(0.60);
+			e -= rep_scale * d_eff * d_eff;
+			if(r < d0) {
+				fl u = d0 - r;
+				e += fl(1.80) * u * u;
+			}
+		}
+		return e;
+	}
+};
+
+everything::everything(bool vinardo_mode, bool metal_coord_grid) { // enabled according to design.out227 (or Vinardo, Quiroga & Villarreal 2016)
 	const fl cutoff = 8; //6;
 
 	if(vinardo_mode) {
@@ -307,6 +342,7 @@ everything::everything(bool vinardo_mode) { // enabled according to design.out22
 		add(1, new repulsion(0.0, cutoff));             // WEIGHT:  0.800
 		add(1, new hydrophobic(0.0, 2.5, cutoff));      // WEIGHT: -0.035
 		add(1, new non_dir_h_bond(-0.6, 0.0, cutoff));  // WEIGHT: -0.600
+		if(metal_coord_grid) add(1, new metal_coord_grid_term(cutoff));
 		add(1, new num_tors_div());                     // WEIGHT:  1.923
 		return;
 	}
@@ -376,6 +412,7 @@ everything::everything(bool vinardo_mode) { // enabled according to design.out22
 	//add(d, new vdw<4,  8>(   0, 100, cutoff)); // smoothing, cap, cutoff
 
 	add(1, new non_dir_h_bond(-0.7, 0, cutoff)); // good, bad, cutoff // WEIGHT:  -0.587439
+	if(metal_coord_grid) add(1, new metal_coord_grid_term(cutoff));
 	//add(d, new non_dir_h_bond(-0.7, 0, cutoff)); // good, bad, cutoff
 	//add(d, new non_dir_h_bond(-0.7, 0.2, cutoff)); // good, bad, cutoff
 	//add(d, new non_dir_h_bond(-0.7, 0.4, cutoff)); // good, bad, cutoff

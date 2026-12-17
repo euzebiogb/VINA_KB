@@ -192,10 +192,17 @@ def check_posebusters_validity(
                 flat_ok = False
                 break
 
-    # 4. Protein-ligand steric clash check (all pairs d >= 0.70 * (r_rec + r_lig))
+    # 4. Protein-ligand steric clash check (all pairs d >= 0.70 * (r_rec + r_lig)),
+    #    exempting physical metal coordination bonds (rec_vdw <= 1.35 and lig donor N/O/S in 1.70..2.65 A)
     dmat = np.sqrt(np.sum((rec_xyz[:, None, :] - coords_heavy[None, :, :]) ** 2, axis=2))
     rsum = rec_vdw[:, None] + lig_vdw[None, :]
-    clash_protein_ok = bool(np.min(dmat / rsum) >= 0.70)
+    ratios = dmat / np.maximum(rsum, 1e-6)
+    if len(rec_xyz) > 0:
+        lig_zbg = np.array([mol.GetAtomWithIdx(i).GetAtomicNum() in (7, 8, 16) for i in range(n)], dtype=bool)
+        rec_met = rec_vdw <= 1.35
+        coord_ok = rec_met[:, None] & lig_zbg[None, :] & (dmat >= 1.70) & (dmat <= 2.65)
+        ratios = np.where(coord_ok, np.maximum(ratios, 0.75), ratios)
+    clash_protein_ok = bool(np.min(ratios) >= 0.70) if len(rec_xyz) > 0 else True
 
     pb_valid = sanitized_ok and bond_ok and clash_internal_ok and flat_ok and clash_protein_ok
     return {

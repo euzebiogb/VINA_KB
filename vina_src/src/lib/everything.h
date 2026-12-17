@@ -26,7 +26,7 @@
 #include "terms.h"
 
 struct everything : public terms {
-	everything(bool vinardo_mode = false);
+	everything(bool vinardo_mode = false, bool metal_coord_grid = false);
 };
 
 #endif

@@ -1,0 +1,10 @@
+{
+  "n": 227,
+  "top1_2A_raw_pct": 78.0,
+  "top1_2A_v8a_pct": 78.0,
+  "pb_valid_pct": 98.7,
+  "pb_valid_2A_pct": 77.1,
+  "median_rmsd_v8a": 0.834,
+  "median_time_ms": 10052.1,
+  "v8a_triggered_n": 39
+}

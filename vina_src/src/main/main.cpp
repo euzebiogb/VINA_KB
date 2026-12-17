@@ -219,7 +219,8 @@ void do_search(model& m, const boost::optional<model>& ref, const scoring_functi
 				<< " e_pi=" << corr.e_pi_stack
 				<< " e_hal=" << corr.e_halogen
 				<< " e_sb=" << corr.e_salt_bridge
-				<< " e_whb=" << corr.e_weak_hb << '\n';
+				<< " e_whb=" << corr.e_weak_hb
+				<< " e_met=" << corr.e_metal_coord << '\n';
 			hf_line = oss.str();
 		}
 
@@ -326,7 +327,8 @@ void do_search(model& m, const boost::optional<model>& ref, const scoring_functi
 					<< " e_pi=" << corr.e_pi_stack
 					<< " e_hal=" << corr.e_halogen
 					<< " e_sb=" << corr.e_salt_bridge
-					<< " e_whb=" << corr.e_weak_hb << '\n';
+					<< " e_whb=" << corr.e_weak_hb
+					<< " e_met=" << corr.e_metal_coord << '\n';
 				extra_hf = oss.str();
 			}
 			remarks.push_back(vina_remark(out_cont[i].e, lb, ub) + extra_hf);
@@ -354,13 +356,13 @@ void main_procedure(model& m, const boost::optional<model>& ref, // m is non-con
 				 bool use_map_elites = false, bool use_svgd = false, bool use_cma_mutate = false, fl dro_bfactor = 0,
 				 bool hf_rescore = false, bool hf_refine = false, const std::string& hf_weights_path = "", sz hf_refine_top = 5, int hf_refine_evals = 16,
 				 bool use_gpu_grid = false, bool use_lse_ensemble = false, fl lse_beta = 2.5, fl soft_cap = 0.0, bool use_lrt_relax = false, int hf_refine_torsions = 0,
-				 bool vinardo_mode = false) {
+				 bool vinardo_mode = false, bool metal_coord_grid = false) {
 
 	doing(verbosity, "Setting up the scoring function", log);
 
 	vinardo_radii_enabled() = vinardo_mode;
-	everything t(vinardo_mode);
-	VINA_CHECK(weights.size() == (vinardo_mode ? 5 : 6));
+	everything t(vinardo_mode, metal_coord_grid);
+	VINA_CHECK(weights.size() == (vinardo_mode ? 5 : 6) + (metal_coord_grid ? 1 : 0));
 
 	weighted_terms wt(&t, weights);
 	precalculate prec(wt);
@@ -558,6 +560,7 @@ Thank you!\n";
 		bool score_only = false, local_only = false, randomize_only = false, help = false, help_advanced = false, version = false; // FIXME
 		bool use_map_elites = false, use_svgd = false, use_cma_mutate = false;
 		bool hf_rescore = false, hf_refine = false;
+		bool metal_coord_grid = false;
 		int hf_refine_top = 5, hf_refine_evals = 16;
 		fl dro_bfactor = 0;
 		bool use_gpu_grid = false, use_lse_ensemble = false, use_lrt_relax = false;
@@ -619,6 +622,7 @@ Thank you!\n";
 			("hf_refine_torsions", value<int>(&hf_refine_torsions)->default_value(0),                 "top-K ligand torsions to co-optimize in (6+K)-DOF MF-RBF (0=6D)")
 			("scoring", value<std::string>(&scoring_name)->default_value("vina"),                     "scoring function: vina or vinardo")
 			("soft_repulsion", value<fl>(&soft_repulsion)->default_value(1.0),                        "multiplier for steric repulsion weight (<1 softens clashes)")
+			("metal_coord_grid", bool_switch(&metal_coord_grid),                                      "enable catalytic metal coordination attraction & S/O/N distance adjustment on grid")
 		;
 		options_description misc("Misc (optional)");
 		misc.add_options()
@@ -758,6 +762,7 @@ Thank you!\n";
 			weights.push_back(0.800 * soft_repulsion);
 			weights.push_back(-0.035);
 			weights.push_back(-0.600);
+			if(metal_coord_grid) weights.push_back(1.0);
 			weights.push_back(5 * weight_rot / 0.1 - 1);
 		} else {
 			weights.push_back(weight_gauss1);
@@ -765,6 +770,7 @@ Thank you!\n";
 			weights.push_back(weight_repulsion * soft_repulsion);
 			weights.push_back(weight_hydrophobic);
 			weights.push_back(weight_hydrogen);
+			if(metal_coord_grid) weights.push_back(1.0);
 			weights.push_back(5 * weight_rot / 0.1 - 1); // linearly maps onto a different range, internally. see everything.cpp
 		}
 
@@ -813,7 +819,7 @@ Thank you!\n";
 					kb_table, kb_weight, kb_mode,
 					use_map_elites, use_svgd, use_cma_mutate, dro_bfactor,
 					hf_rescore, hf_refine, hf_weights_path, static_cast<sz>((std::max)(0, hf_refine_top)), hf_refine_evals,
-					use_gpu_grid, use_lse_ensemble, lse_beta, soft_cap, use_lrt_relax, hf_refine_torsions, vinardo_mode);
+					use_gpu_grid, use_lse_ensemble, lse_beta, soft_cap, use_lrt_relax, hf_refine_torsions, vinardo_mode, metal_coord_grid);
 	}
 	catch(file_error& e) {
 		std::cerr << "\n\nError: could not open \"" << e.name.string() << "\" for " << (e.in ? "reading" : "writing") << ".\n";

@@ -49,15 +49,27 @@ else:
         wilcoxon_p,
     )
 
-VDW_MAP = {6: 1.9, 7: 1.8, 8: 1.7, 16: 2.0, 15: 2.1, 9: 1.5, 17: 1.8, 35: 2.0, 53: 2.2}
+VDW_MAP = {
+    6: 1.9, 7: 1.8, 8: 1.7, 16: 2.0, 15: 2.1, 9: 1.5, 17: 1.8, 35: 2.0, 53: 2.2,
+    12: 1.2, 20: 1.3, 25: 1.2, 26: 1.2, 27: 1.2, 28: 1.2, 29: 1.2, 30: 1.2,
+}
 
 
 def parse_rec_heavy(rec_pdb: Path) -> tuple[np.ndarray, np.ndarray]:
     xyz, vdw = [], []
-    elem_rad = {"C": 1.9, "N": 1.8, "O": 1.7, "S": 2.0, "P": 2.1, "F": 1.5, "CL": 1.8, "BR": 2.0, "I": 2.2}
+    elem_rad = {
+        "C": 1.9, "N": 1.8, "O": 1.7, "S": 2.0, "P": 2.1, "F": 1.5, "CL": 1.8, "BR": 2.0, "I": 2.2,
+        "ZN": 1.2, "MN": 1.2, "MG": 1.2, "FE": 1.2, "CA": 1.3, "CO": 1.2, "NI": 1.2, "CU": 1.2,
+    }
+    metal_res = {"ZN", "MN", "MG", "FE", "CA", "CO", "NI", "CU"}
     for ln in rec_pdb.read_text(encoding="utf-8", errors="replace").splitlines():
-        if ln.startswith("ATOM  "):
-            el = ln[76:78].strip().upper() if len(ln) >= 78 else ln[12:16].strip()[:1].upper()
+        rt = ln[:6].strip()
+        resn = ln[17:20].strip().upper() if len(ln) >= 20 else ""
+        if rt == "ATOM" or (rt == "HETATM" and resn in metal_res):
+            el = ln[76:78].strip().upper() if len(ln) >= 78 else ""
+            if not el:
+                an = ln[12:16].strip().upper()
+                el = resn if resn in metal_res else an[:1]
             if el in {"H", "D"}:
                 continue
             xyz.append([float(ln[30:38]), float(ln[38:46]), float(ln[46:54])])

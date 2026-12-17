@@ -45,8 +45,8 @@ def get_feature_columns(feat_csv: Path) -> tuple[list[str], list[str]]:
     all_num = [c for c in feat_hdr if c not in META_COLS]
     pre_cols = [c for c in all_num if not c.startswith("s1_")]
     online_cols = all_num
-    assert len(pre_cols) == 64, f"Expected 64 V7-Pre features, got {len(pre_cols)}"
-    assert len(online_cols) == 82, f"Expected 82 V7-Online features, got {len(online_cols)}"
+    assert len(pre_cols) >= 64, f"Expected >=64 V7-Pre features, got {len(pre_cols)}"
+    assert len(online_cols) >= 82, f"Expected >=82 V7-Online features, got {len(online_cols)}"
     forbidden_prefixes = ("v0_", "v4_", "v4b_", "v6a_", "v6b_", "v6_")
     for c in online_cols:
         assert not c.startswith(forbidden_prefixes), f"Target-like column leaked into features: {c}"
@@ -606,18 +606,35 @@ def write_markdown_report(summary: dict[str, Any], out_md: Path) -> None:
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _align_feature_cols(df: pd.DataFrame, fcols: list[str]) -> pd.DataFrame:
+    out = df.copy()
+    for c in fcols:
+        if c not in out.columns:
+            out[c] = 0.0
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data_dir", required=True)
     parser.add_argument("--out_dir", required=True)
     parser.add_argument("--model_out", required=True)
+    parser.add_argument("--json_out", default="")
+    parser.add_argument("--extra_train_features", default="")
+    parser.add_argument("--extra_train_matrix", default="")
+    parser.add_argument("--extra_cal_features", default="")
+    parser.add_argument("--extra_cal_matrix", default="")
+    parser.add_argument("--portable_only", action="store_true")
     args = parser.parse_args()
+
+    from portable_v7 import export_bundle_to_json, load_v7_portable_bundle, predict_portable_instance
 
     data_dir = Path(args.data_dir).resolve()
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     model_out = Path(args.model_out).resolve()
     model_out.parent.mkdir(parents=True, exist_ok=True)
+    json_out = Path(args.json_out).resolve() if args.json_out else model_out.with_suffix(".json")
 
     train_df = load_merged(data_dir / "features_train_pre2020.csv", data_dir / "train_pre2020_matrix.csv")
     cal_df = load_merged(data_dir / "features_bank4.csv", data_dir / "bank4_matrix.csv")
@@ -625,11 +642,28 @@ def main() -> int:
     pb_df = load_merged(data_dir / "features_posebusters.csv", data_dir / "posebusters_matrix.csv")
     b2_df = load_merged(data_dir / "features_bank2_40.csv", data_dir / "bank2_40_matrix.csv")
 
-    pre_cols, online_cols = get_feature_columns(data_dir / "features_train_pre2020.csv")
+    if args.extra_train_features and args.extra_train_matrix:
+        ex_tr = load_merged(Path(args.extra_train_features).resolve(), Path(args.extra_train_matrix).resolve())
+        train_df = pd.concat([train_df, ex_tr], ignore_index=True)
+    if args.extra_cal_features and args.extra_cal_matrix:
+        ex_cal = load_merged(Path(args.extra_cal_features).resolve(), Path(args.extra_cal_matrix).resolve())
+        cal_df = pd.concat([cal_df, ex_cal], ignore_index=True)
+
+    feat_schema_path = Path(args.extra_train_features).resolve() if args.extra_train_features else (data_dir / "features_train_pre2020.csv")
+    pre_cols, online_cols = get_feature_columns(feat_schema_path)
+    all_cols = list(dict.fromkeys(pre_cols + online_cols))
+    train_df = _align_feature_cols(train_df, all_cols)
+    cal_df = _align_feature_cols(cal_df, all_cols)
+    b1_df = _align_feature_cols(b1_df, all_cols)
+    pb_df = _align_feature_cols(pb_df, all_cols)
+    b2_df = _align_feature_cols(b2_df, all_cols)
+
     print(f"Loaded: Train={len(train_df)}, Cal={len(cal_df)}, Bank1={len(b1_df)}, PB={len(pb_df)}, Bank2_40={len(b2_df)}", flush=True)
     print(f"Features: V7-Pre={len(pre_cols)}, V7-Online={len(online_cols)}", flush=True)
 
     candidates = make_candidate_models()
+    if args.portable_only:
+        candidates = {k: v for k, v in candidates.items() if k in ("LogReg_L2", "ShallowRF")}
     summary: dict[str, Any] = {
         "features": {"v7_pre_count": len(pre_cols), "v7_online_count": len(online_cols), "pre_cols": pre_cols, "online_cols": online_cols},
         "models": {},
@@ -671,6 +705,7 @@ def main() -> int:
             }
             trained_bundle[tgt_key][mode_name] = {
                 "family": best_fam,
+                "selected_family": best_fam,
                 "feature_cols": fcols,
                 "models": models,
                 "crc_cal": crc_cal,
@@ -689,7 +724,22 @@ def main() -> int:
                 summary["cohorts"][cname][tgt_key][mode_name] = ev
 
     joblib.dump(trained_bundle, model_out)
-    print(f"Saved trained V7 bundle -> {model_out}", flush=True)
+    export_bundle_to_json(trained_bundle, json_out)
+    print(f"Saved trained V7 bundle -> {model_out} & portable JSON -> {json_out}", flush=True)
+
+    # Verify numerical parity between sklearn joblib bundle and pure-NumPy portable JSON
+    if "top1_2A" in trained_bundle and "V7-Online" in trained_bundle["top1_2A"]:
+        p_bundle = load_v7_portable_bundle(json_out)
+        spec_sk = trained_bundle["top1_2A"]["V7-Online"]
+        f_onl = spec_sk["feature_cols"]
+        max_diff = 0.0
+        for r_i in range(min(25, len(cal_df))):
+            row_dict = {c: float(cal_df.iloc[r_i][c]) for c in f_onl}
+            _, p_sk = predict_bundle(spec_sk["models"], cal_df.iloc[r_i : r_i + 1], f_onl)
+            p_port = predict_portable_instance(p_bundle, row_dict, mode="V7-Online", target="top1_2A", alpha="alpha_0.25")
+            max_diff = max(max_diff, abs(float(p_sk[0]) - float(p_port["p_solvable"])))
+        print(f"Portable V7 JSON parity check (N<=25): max |p_sklearn - p_json| = {max_diff:.2e}", flush=True)
+        assert max_diff < 5e-4, f"Portable JSON mismatch: {max_diff}"
 
     out_json = out_dir / "v7_meta_router_summary.json"
     out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")

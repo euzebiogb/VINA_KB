@@ -16,6 +16,7 @@ struct hf_weights {
 	fl w_buried_polar;
 	fl w_sinkhorn;
 	fl w_lrt_if;
+	fl w_metal_coord;
 
 	hf_weights()
 		: w_hb_dir(0.0818),
@@ -26,7 +27,8 @@ struct hf_weights {
 		  w_salt_bridge(0.0385),
 		  w_buried_polar(0.0397),
 		  w_sinkhorn(0.3099),
-		  w_lrt_if(0.1098) {}
+		  w_lrt_if(0.1098),
+		  w_metal_coord(0.0) {}
 
 	bool load_from_file(const std::string& path);
 };
@@ -42,12 +44,13 @@ struct hf_features {
 	fl e_buried_polar;
 	fl e_sinkhorn;
 	fl e_lrt_if;
+	fl e_metal_coord;
 	fl total;
 
 	hf_features()
 		: e_vina(0), e_hb_dir(0), e_weak_hb(0), e_pi_stack(0),
 		  e_cation_pi(0), e_halogen(0), e_salt_bridge(0),
-		  e_buried_polar(0), e_sinkhorn(0), e_lrt_if(0), total(0) {}
+		  e_buried_polar(0), e_sinkhorn(0), e_lrt_if(0), e_metal_coord(0), total(0) {}
 };
 
 struct hf_scorer {
@@ -56,11 +59,17 @@ struct hf_scorer {
 		sz c_idx;
 		fl r_vdw;
 	};
+	struct metal_info {
+		sz rec_idx;
+		vec pos;
+		vecv donor_dirs;
+	};
 
 	// Pocket receptor state
 	vecv rec_xyz;
 	std::vector<sz> rec_xs;
 	std::vector<fl> rec_charges;
+	std::vector<metal_info> rec_metals;
 	vecv rec_parent_dir;
 	std::vector<bool> rec_has_parent;
 

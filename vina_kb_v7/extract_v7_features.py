@@ -23,10 +23,24 @@ POLAR_RES = {"SER", "THR", "ASN", "GLN", "TYR", "CYS"}
 POS_RES = {"ARG", "LYS", "HIS"}
 NEG_RES = {"ASP", "GLU"}
 BACKBONE_ATOMS = {"N", "CA", "C", "O", "OXT"}
+NA_RES = {"DA", "DT", "DG", "DC", "A", "U", "G", "C", "DU", "ADE", "GUA", "CYT", "THY", "URA"}
+METAL_RES = {"ZN", "MN", "MG", "FE", "CA", "CO", "NI", "CU"}
+COF_RES = {"HEM", "HEC", "NAD", "NAP", "FAD", "FMN", "ATP", "GTP", "SAM", "SAH", "TPP"}
+
+PRO_AMIDE_PAT = Chem.MolFromSmarts("[#6;X4,X3]-[#6](=[#8])-[#7;R]")
+ZBG_PATS = [
+    Chem.MolFromSmarts("[#16X2H1,#16X1-]"),
+    Chem.MolFromSmarts("[#6](=[#8])-[#7]-[#8]"),
+    Chem.MolFromSmarts("[#6](=[#8])-[#8X2H1,#8X1-]"),
+    Chem.MolFromSmarts("[#16](=[#8])(=[#8])-[#7]"),
+    Chem.MolFromSmarts("[#15](=[#8])([#8X2H1,#8X1-])"),
+    Chem.MolFromSmarts("[nX2H0;r5,r6]"),
+]
 
 HF_RE = re.compile(
     r"REMARK VINA-KB HF:\s*e_hf=([-\d.]+)\s+e_sink=([-\d.]+)\s+e_lrt=([-\d.]+)"
     r"\s+e_pi=([-\d.]+)\s+e_hal=([-\d.]+)\s+e_sb=([-\d.]+)\s+e_whb=([-\d.]+)"
+    r"(?:\s+e_met=([-\d.]+))?"
 )
 
 # 26 evenly spaced unit rays (+/- axes, face diagonals, body diagonals)
@@ -42,18 +56,23 @@ UNIT_RAYS = np.vstack(_RAYS)
 
 
 def parse_receptor_atoms(rec_pdb: Path) -> dict[str, Any]:
-    xyz, vdw, bfac, is_ca = [], [], [], []
+    xyz, vdw, bfac, is_ca, is_na, is_metal, is_cof = [], [], [], [], [], [], []
     resname, aname, reskey = [], [], []
-    # Standard VdW radii
-    vdw_map = {"C": 1.70, "N": 1.55, "O": 1.52, "S": 1.80, "P": 1.80, "F": 1.47, "CL": 1.75, "BR": 1.85, "I": 1.98}
+    # Standard VdW radii (including catalytic metals)
+    vdw_map = {
+        "C": 1.70, "N": 1.55, "O": 1.52, "S": 1.80, "P": 1.80,
+        "F": 1.47, "CL": 1.75, "BR": 1.85, "I": 1.98,
+        "ZN": 1.20, "MN": 1.20, "MG": 1.20, "FE": 1.20, "CA": 1.30, "CO": 1.20, "NI": 1.20, "CU": 1.20,
+    }
     for ln in rec_pdb.read_text(encoding="utf-8", errors="ignore").splitlines():
         rt = ln[:6].strip()
         if rt not in ("ATOM", "HETATM"):
             continue
-        an = ln[12:16].strip()
+        an = ln[12:16].strip().upper()
+        rn = ln[17:20].strip().upper()
         elem = ln[76:78].strip().upper() if len(ln) >= 78 else ""
         if not elem:
-            elem = an[0].upper()
+            elem = rn if rn in METAL_RES else an[0].upper()
         if elem in ("H", "D"):
             continue
         try:
@@ -63,15 +82,18 @@ def parse_receptor_atoms(rec_pdb: Path) -> dict[str, Any]:
             bf = float(ln[60:66]) if len(ln) >= 66 and ln[60:66].strip() else 20.0
         except ValueError:
             continue
-        rn = ln[17:20].strip().upper()
         chain = ln[21:22]
         rseq = ln[22:27].strip()
         xyz.append([x, y, z])
         vdw.append(vdw_map.get(elem, 1.70))
         bfac.append(bf)
-        is_ca.append(an == "CA" and rt == "ATOM")
+        is_backbone_node = (an == "CA" and rt == "ATOM") or (rn in NA_RES and an in ("C4'", "C4*"))
+        is_ca.append(is_backbone_node)
+        is_na.append(rn in NA_RES)
+        is_metal.append((rn in METAL_RES or elem in METAL_RES) and not (rn == "CA" and an == "CA"))
+        is_cof.append(rn in COF_RES)
         resname.append(rn)
-        aname.append(an.upper())
+        aname.append(an)
         reskey.append(f"{chain}:{rseq}:{rn}")
 
     return {
@@ -79,6 +101,9 @@ def parse_receptor_atoms(rec_pdb: Path) -> dict[str, Any]:
         "vdw": np.asarray(vdw, dtype=float),
         "bfac": np.asarray(bfac, dtype=float),
         "is_ca": np.asarray(is_ca, dtype=bool),
+        "is_na": np.asarray(is_na, dtype=bool),
+        "is_metal": np.asarray(is_metal, dtype=bool),
+        "is_cof": np.asarray(is_cof, dtype=bool),
         "resname": resname,
         "aname": aname,
         "reskey": reskey,
@@ -283,6 +308,10 @@ def extract_pocket_features(rec_pdb: Path, box: dict[str, Any]) -> dict[str, flo
         "pkt_hba_cnt_10A": float(n_hba),
         "pkt_backbone_polar_frac": n_bb_polar / n_polar_tot,
         "pkt_cys_met_his_frac": n_cys_met_his / n_p,
+        "n_metals_8A": float(np.sum(rec["is_metal"] & m8)),
+        "has_catalytic_metal": float(np.any(rec["is_metal"] & m8)),
+        "na_atom_frac_10A": float(np.sum(rec["is_na"] & m10)) / n_p,
+        "has_cofactor_8A": float(np.any(rec["is_cof"] & m8)),
     }
     feats.update(anm_feats)
     return feats
@@ -331,6 +360,11 @@ def extract_ligand_features(cdir: Path, smiles_hint: str | None = None) -> dict[
         if m:
             pdbqt_tors = float(int(m.group(1)))
 
+    atom_rings = mol.GetRingInfo().AtomRings()
+    max_ring_sz = float(max((len(r) for r in atom_rings), default=0))
+    lig_zbg = 1.0 if any(p is not None and mol.HasSubstructMatch(p) for p in ZBG_PATS) else 0.0
+    has_pro = 1.0 if (PRO_AMIDE_PAT is not None and mol.HasSubstructMatch(PRO_AMIDE_PAT)) else 0.0
+
     return {
         "lig_heavy_atoms": n_heavy,
         "lig_mw": float(Descriptors.MolWt(mol)),
@@ -353,6 +387,11 @@ def extract_ligand_features(cdir: Path, smiles_hint: str | None = None) -> dict[
         "lig_p_s_count": float(n_p_or_s),
         "lig_bertz_ct": bertz,
         "lig_hall_kier_alpha": hk_alpha,
+        "lig_has_zbg": lig_zbg,
+        "max_ring_size": max_ring_sz,
+        "is_macrocycle_10_18": 1.0 if (10.0 <= max_ring_sz <= 18.0) else 0.0,
+        "is_macrocycle_ge19": 1.0 if (max_ring_sz >= 19.0) else 0.0,
+        "has_proline_amide": has_pro,
     }
 
 
@@ -410,7 +449,8 @@ def extract_stage1_features(
     # Parse HF breakdown from Mode 1 REMARK
     m_hf = HF_RE.search(models[0][1])
     if m_hf:
-        e_hf, e_sink, e_lrt, e_pi, e_hal, e_sb, e_whb = [float(g) for g in m_hf.groups()]
+        grps = m_hf.groups()
+        e_hf, e_sink, e_lrt, e_pi, e_hal, e_sb, e_whb = [float(g) for g in grps[:7]]
     else:
         e_hf, e_sink, e_lrt, e_pi, e_hal, e_sb, e_whb = sc1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
 

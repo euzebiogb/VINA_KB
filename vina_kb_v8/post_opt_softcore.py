@@ -67,10 +67,17 @@ def optimize_pose_softcore_mmff(
     t0 = time.perf_counter()
     pre_pb = check_pb_fn(mol_ref_no_h, coords_heavy_init, rec_xyz, rec_vdw, lig_vdw)
 
-    # Check margin to protein clash even if currently valid
-    dmat0 = np.sqrt(np.sum((rec_xyz[:, None, :] - coords_heavy_init[None, :, :]) ** 2, axis=2))
-    rsum0 = rec_vdw[:, None] + lig_vdw[None, :]
-    min_ratio0 = float(np.min(dmat0 / np.maximum(rsum0, 1e-6))) if len(rec_xyz) else 2.0
+    # Check margin to protein clash even if currently valid (exempt physical metal coordination >= 1.70 A)
+    dmat0 = np.sqrt(np.sum((rec_xyz[:, None, :] - coords_heavy_init[None, :, :]) ** 2, axis=2)) if len(rec_xyz) else np.zeros((0, len(coords_heavy_init)))
+    rsum0 = (rec_vdw[:, None] + lig_vdw[None, :]) if len(rec_xyz) else np.ones((0, len(coords_heavy_init)))
+    if len(rec_xyz):
+        lig_zbg = np.array([mol_ref_no_h.GetAtomWithIdx(i).GetAtomicNum() in (7, 8, 16) for i in range(len(coords_heavy_init))], dtype=bool)
+        rec_met0 = rec_vdw <= 1.35
+        coord_ok0 = rec_met0[:, None] & lig_zbg[None, :] & (dmat0 >= 1.70) & (dmat0 <= 2.65)
+        rat0 = np.where(coord_ok0, 0.85, dmat0 / np.maximum(rsum0, 1e-6))
+        min_ratio0 = float(np.min(rat0))
+    else:
+        min_ratio0 = 2.0
 
     needs_rescue = (not pre_pb["pb_valid"]) or (min_ratio0 < 0.74)
     if mode == "triggered" and not needs_rescue:
@@ -100,6 +107,10 @@ def optimize_pose_softcore_mmff(
     near_mask = np.linalg.norm(rec_xyz - lig_ctr[None, :], axis=1) <= (float(np.max(np.linalg.norm(x0_heavy - lig_ctr[None, :], axis=1))) + 8.0)
     sub_rec_xyz = rec_xyz[near_mask]
     sub_rsum = rec_vdw[near_mask, None] + lig_vdw[None, :]
+    sub_rec_met = rec_vdw[near_mask] <= 1.35
+    lig_zbg_mask = np.array([mol_ref_no_h.GetAtomWithIdx(i).GetAtomicNum() in (7, 8, 16) for i in range(n_heavy)], dtype=bool)
+    # Replace vdW threshold for metal-ZBG pairs with physical coordination hard wall (1.70 A) so V8a doesn't push chelators off metals
+    coord_pair_mask = sub_rec_met[:, None] & lig_zbg_mask[None, :]
 
     def run_stage(x_start: np.ndarray, soft_core: bool, eta: float, k_t: float, w_r: float, maxiter: int) -> np.ndarray:
         def obj_and_grad(x_flat: np.ndarray) -> tuple[float, np.ndarray]:
@@ -117,7 +128,7 @@ def optimize_pose_softcore_mmff(
             if len(sub_rec_xyz) > 0:
                 delta = xh[None, :, :] - sub_rec_xyz[:, None, :]  # (R, L, 3)
                 dist = np.sqrt(np.sum(delta * delta, axis=2) + 1e-10)
-                thresh = eta * sub_rsum
+                thresh = np.where(coord_pair_mask, 1.70, eta * sub_rsum)
                 u = np.maximum(0.0, thresh - dist)
                 active = u > 0.0
                 if np.any(active):

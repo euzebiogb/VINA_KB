@@ -184,11 +184,24 @@ void cache::populate(const model& m, const precalculate& p, const szv& atom_type
 		std::vector<int> rec_types(n_rec > 0 ? n_rec : 1, 0);
 		std::vector<float> rec_bf(n_rec > 0 ? n_rec : 1, 0.0f);
 		std::vector<unsigned char> rec_sc(n_rec > 0 ? n_rec : 1, 1);
+		std::vector<float> bfs_pkt;
+		bfs_pkt.reserve(n_rec > 0 ? n_rec : 1);
 		VINA_FOR(k, n_rec) {
 			const atom& a = m.grid_atoms[rec_idx[k]];
 			rec_types[k] = int(a.get(atu));
 			rec_bf[k] = float(a.bfactor);
 			rec_sc[k] = is_sc_atom_name(a.atom_name);
+			bfs_pkt.push_back(float(a.bfactor));
+		}
+		float bf_floor = 20.0f;
+		if(!bfs_pkt.empty()) {
+			std::nth_element(bfs_pkt.begin(), bfs_pkt.begin() + bfs_pkt.size() / 2, bfs_pkt.end());
+			bf_floor = std::max(20.0f, bfs_pkt[bfs_pkt.size() / 2]);
+		}
+		std::vector<float> rec_bf_eff(n_rec > 0 ? n_rec : 1, 0.0f);
+		VINA_FOR(k, n_rec) {
+			float ex = rec_bf[k] - bf_floor;
+			rec_bf_eff[k] = (ex > 0.0f) ? (20.0f + ex) : 0.0f;
 		}
 
 		const int nx = int(g.m_data.dim0());
@@ -213,7 +226,7 @@ void cache::populate(const model& m, const precalculate& p, const szv& atom_type
 				&table_fast[0],
 				eff_states, n_rec,
 				sxyz_ptr, state_weights,
-				&rec_types[0], &rec_bf[0], &rec_sc[0],
+				&rec_types[0], &rec_bf_eff[0], &rec_sc[0],
 				int(needed_i.size()), &needed_i[0],
 				float(dro_bfactor), float(soft_cap), float(lse_beta),
 				&host_out[0]
@@ -242,9 +255,9 @@ void cache::populate(const model& m, const precalculate& p, const szv& atom_type
 								const sz t1 = sz(rec_types[k]);
 								if(t1 >= nat) continue;
 								fl rho = 0;
-								fl bf = fl(rec_bf[k]);
+								fl bf = fl(rec_bf_eff[k]);
 								if(dro_bfactor > 0 && bf > fl(20.0))
-									rho = std::min(fl(0.75), dro_bfactor * std::sqrt((bf - fl(20.0)) / (fl(8.0) * pi * pi)));
+									rho = std::min(fl(0.30), dro_bfactor * std::sqrt((bf - fl(20.0)) / (fl(8.0) * pi * pi)));
 								const bool do_dro = (rho > fl(0.02));
 								const bool can_sc = (soft_cap > 0 && rec_sc[k] != 0);
 								const sz pair_idx = p.index_permissive(t1, t2);
@@ -265,7 +278,9 @@ void cache::populate(const model& m, const precalculate& p, const szv& atom_type
 											if(e0 > 0) e0 = soft_cap * std::tanh(e0 / soft_cap);
 											if(ep > 0) ep = soft_cap * std::tanh(ep / soft_cap);
 										}
-										state_e[s] += fl(0.25) * em + fl(0.50) * e0 + fl(0.25) * ep;
+										fl e_dro = fl(0.25) * em + fl(0.50) * e0 + fl(0.25) * ep;
+										if(e0 <= fl(0.0) && e_dro > e0) e_dro = fl(0.50) * (e0 + ep);
+										state_e[s] += e_dro;
 									} else {
 										fl e0 = p.eval_fast(pair_idx, r2);
 										if(can_sc && e0 > 0) e0 = soft_cap * std::tanh(e0 / soft_cap);
@@ -293,6 +308,26 @@ void cache::populate(const model& m, const precalculate& p, const szv& atom_type
 		}
 	}
 
+	fl bf_floor_cpu = fl(20.0);
+	if(dro_bfactor > 0) {
+		std::vector<fl> bfs;
+		bfs.reserve(m.grid_atoms.size());
+		const fl rad_pad = std::sqrt(cutoff_sqr) + fl(4.5);
+		VINA_FOR_IN(i, m.grid_atoms) {
+			const atom& a = m.grid_atoms[i];
+			if(a.get(atu) >= nat) continue;
+			if(a.coords[0] >= gd[0].begin - rad_pad && a.coords[0] <= gd[0].end + rad_pad &&
+			   a.coords[1] >= gd[1].begin - rad_pad && a.coords[1] <= gd[1].end + rad_pad &&
+			   a.coords[2] >= gd[2].begin - rad_pad && a.coords[2] <= gd[2].end + rad_pad) {
+				bfs.push_back(a.bfactor);
+			}
+		}
+		if(!bfs.empty()) {
+			std::nth_element(bfs.begin(), bfs.begin() + bfs.size() / 2, bfs.end());
+			bf_floor_cpu = std::max(fl(20.0), bfs[bfs.size() / 2]);
+		}
+	}
+
 	grid_dims gd_reduced = szv_grid_dims(gd);
 	szv_grid ig(m, gd_reduced, cutoff_sqr);
 
@@ -310,8 +345,8 @@ void cache::populate(const model& m, const precalculate& p, const szv& atom_type
 					const fl r2 = vec_distance_sqr(a.coords, probe_coords);
 					if(r2 <= cutoff_sqr) {
 						fl rho = 0;
-						if(dro_bfactor > 0 && a.bfactor > fl(20.0)) {
-							rho = std::min(fl(0.75), dro_bfactor * std::sqrt((a.bfactor - fl(20.0)) / (fl(8.0) * pi * pi)));
+						if(dro_bfactor > 0 && a.bfactor > bf_floor_cpu) {
+							rho = std::min(fl(0.30), dro_bfactor * std::sqrt((a.bfactor - bf_floor_cpu) / (fl(8.0) * pi * pi)));
 						}
 						if(rho > fl(0.02)) {
 							const fl r = std::sqrt(r2);
@@ -335,7 +370,9 @@ void cache::populate(const model& m, const precalculate& p, const szv& atom_type
 									e0 = p.eval_fast(type_pair_index, r2);
 									ep = p_ok ? p.eval_fast(type_pair_index, r2_p) : fl(0);
 								}
-								affinities[j] += fl(0.25) * em + fl(0.50) * e0 + fl(0.25) * ep;
+								fl e_dro = fl(0.25) * em + fl(0.50) * e0 + fl(0.25) * ep;
+								if(e0 <= fl(0.0) && e_dro > e0) e_dro = fl(0.50) * (e0 + ep);
+								affinities[j] += e_dro;
 							}
 						}
 						else {

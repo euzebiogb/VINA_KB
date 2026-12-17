@@ -1,0 +1,10 @@
+e_hb_dir 0.0818
+e_weak_hb 0.0385
+e_pi_stack 0.0732
+e_cation_pi 0.0
+e_halogen 0.0052
+e_salt_bridge 0.0385
+e_buried_polar 0.0397
+e_sinkhorn 0.3099
+e_lrt_if 0.1098
+e_metal_coord 0.2500
