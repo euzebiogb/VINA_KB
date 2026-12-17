@@ -427,7 +427,7 @@ def process_cohort_v8c(
         })
 
     # Calibrate (pool_mode, w_bb) ONLY on Bank 4 if w_bb_opt is None
-    tau = 0.430  # calibrated alpha_0.25 Caso Omisso threshold from V7
+    tau = 0.430  # calibrated alpha_0.25 Intractable-Case threshold from V7
     if w_bb_opt is None or pool_mode_opt is None:
         best_cfg, best_sc = ("s1_only", 0.0), (-1.0, -1.0, -1.0)
         for pmode in ("s1_only", "multi_pool"):
@@ -448,13 +448,13 @@ def process_cohort_v8c(
         pool_mode_opt, w_bb_opt = best_cfg
         print(f"[V8c Selected on Bank 4] pool_mode={pool_mode_opt}, w_bb={w_bb_opt}", flush=True)
 
-    # Evaluate V8c_Rescore (backbone + consensus on Casos Omissos + V8a) AND V8c_OpenMM (OpenMM 2-stage flex-pocket on Casos Omissos!)
+    # Evaluate V8c_Rescore (backbone + consensus on Intractable Cases + V8a) AND V8c_OpenMM (OpenMM 2-stage flex-pocket on Intractable Cases!)
     rows_out = []
-    omisso_openmm_ok = 0
-    omisso_total = 0
+    intractable_openmm_ok = 0
+    intractable_total = 0
 
     for ld in loaded:
-        is_omisso = (ld["p_solv"] < tau)
+        is_intractable = (ld["p_solv"] < tau)
         # V4-S1 base
         s1_xyz = ld["pools"]["v4_s1"][0][1]
         s1_opt_xyz, s1_opt_ms, s1_opt_pb, _ = optimize_pose_softcore_mmff(
@@ -463,8 +463,8 @@ def process_cohort_v8c(
         )
 
         t_bb_start = time.perf_counter()
-        if is_omisso:
-            omisso_total += 1
+        if is_intractable:
+            intractable_total += 1
             sel_xyz, sel_src = select_with_backbone_pool(ld["pools"], E_bb, ld["ca_xyz"], ld["e2s"], ld["rg"], ld["lg"], w_bb=w_bb_opt, pool_mode=pool_mode_opt)
             bb_opt_xyz, bb_opt_ms, bb_opt_pb, _ = optimize_pose_softcore_mmff(
                 ld["nat"], sel_xyz, ld["rec_xyz"], ld["rec_vdw"], ld["lig_vdw"], helpers["check_posebusters_validity"],
@@ -472,12 +472,12 @@ def process_cohort_v8c(
             )
             bb_dt = (time.perf_counter() - t_bb_start) * 1000.0
 
-            # OpenMM 2-stage soft-core flex-pocket relaxation on flagged Casos Omissos
+            # OpenMM 2-stage soft-core flex-pocket relaxation on flagged Intractable Cases
             omm_xyz, omm_rec_xyz, omm_rec_vdw, omm_pb, omm_ms, omm_ok = openmm_softcore_flex_relax(
                 ld["rec_pdb"], ld["nat"], bb_opt_xyz, helpers["VDW_MAP"], helpers["check_posebusters_validity"]
             )
             if omm_ok:
-                omisso_openmm_ok += 1
+                intractable_openmm_ok += 1
                 final_xyz = omm_xyz
                 final_pb = omm_pb["pb_valid"]
             else:
@@ -500,7 +500,7 @@ def process_cohort_v8c(
         r_s1 = compute_rmsd_coords(ld["ref_xyz"], ld["autos"], s1_opt_xyz)
         rows_out.append({
             "complex_id": ld["cid"], "stratum": ld["stratum"], "p_solv": round(ld["p_solv"], 4),
-            "omisso_triggered": int(is_omisso), "src": sel_src, "openmm_ok": int(omm_ok),
+            "intractable_triggered": int(is_intractable), "src": sel_src, "openmm_ok": int(omm_ok),
             "v8a_rmsd": round(r_s1, 3), "v8a_t1": int(r_s1 <= 2.0), "v8a_pb2": int(r_s1 <= 2.0 and s1_opt_pb["pb_valid"]),
             "v8c_bb_rmsd": round(r_bb, 3), "v8c_bb_t1": int(r_bb <= 2.0), "v8c_bb_pb": int(bb_opt_pb["pb_valid"]), "v8c_bb_pb2": int(r_bb <= 2.0 and bb_opt_pb["pb_valid"]),
             "v8c_omm_rmsd": round(r_omm, 3), "v8c_omm_t1": int(r_omm <= 2.0), "v8c_omm_pb": int(final_pb), "v8c_omm_pb2": int(r_omm <= 2.0 and final_pb),
@@ -538,9 +538,9 @@ def process_cohort_v8c(
         "n": len(rows_out),
         "pool_mode": pool_mode_opt,
         "w_bb": w_bb_opt,
-        "omisso_triggered_n": omisso_total,
-        "openmm_success_n": omisso_openmm_ok,
-        "openmm_fallback_n": omisso_total - omisso_openmm_ok,
+        "intractable_triggered_n": intractable_total,
+        "openmm_success_n": intractable_openmm_ok,
+        "openmm_fallback_n": intractable_total - intractable_openmm_ok,
         "v8c_backbone_pool": _agg("v8c_bb", "time_rescore_ms"),
         "v8c_openmm_flex": _agg("v8c_omm", "time_openmm_ms"),
     }

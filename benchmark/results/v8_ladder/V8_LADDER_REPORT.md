@@ -2,7 +2,7 @@
 
 ## 1. Zero-Leakage Calibration & Evaluation Protocol
 - **V8a (`Post-Docking 2-Stage Soft-Core -> MMFF94s`):** Parameters calibrated strictly on `Bank 4 (N=50)`: `{'k_tether': 10.0, 'w_rep': 50.0, 'mode': 'triggered'}` (`36.0% -> 46.0%` `PB-Valid & <= 2.0 A` on Bank 4).
-- **V8b (`Native C++ Vinardo + --soft_repulsion`):** Policy calibrated strictly on `Bank 4 (N=50)`: `sel_a25_vinardo` (`tau=0.43`, triggered on `V7-Online` Casos Omissos).
+- **V8b (`Native C++ Vinardo + --soft_repulsion`):** Policy calibrated strictly on `Bank 4 (N=50)`: `sel_a25_vinardo` (`tau=0.43`, triggered on `V7-Online` Intractable Cases).
 - **V8c (`KORP-PL-Inspired Backbone 3D Potential + OpenMM 8.6 Flex-Pocket`):** Backbone potential trained strictly on `Train-Pre2020 (N=158)`; `(pool_mode=s1_only, w_bb=0.0)` selected strictly on `Bank 4 (N=50)`.
 
 ## 2. PoseBusters Blind Benchmark (N = 227)

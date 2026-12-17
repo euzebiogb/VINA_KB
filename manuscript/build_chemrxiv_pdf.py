@@ -164,7 +164,7 @@ def _plot_fig3_english(summary: dict, out_png: Path) -> None:
         ax.text(abs(v) + 0.002, i, lbl_txt, va="center", fontsize=7.5)
     ax.set_xlabel("|Model Weight / Importance| on Train-Pre2020 (N=158)")
     ax.set_title(
-        f"D. Key Pocket/Ligand/Stage-1 Drivers of Solvability\n(V7-Online PoseBusters All-Fail AUROC={pb_top1['V7-Online']['omisso_detection']['auroc']:.3f} vs V7-Pre={pb_top1['V7-Pre']['omisso_detection']['auroc']:.3f})",
+        f"D. Key Pocket/Ligand/Stage-1 Drivers of Solvability\n(V7-Online PoseBusters All-Fail AUROC={pb_top1['V7-Online']['intractable_detection']['auroc']:.3f} vs V7-Pre={pb_top1['V7-Pre']['intractable_detection']['auroc']:.3f})",
         fontweight="bold", fontsize=10.2,
     )
     ax.set_xlim(0, max(abs(v) for v in f_vals) * 1.45 if f_vals else 1.0)
@@ -426,7 +426,7 @@ def build_pdf(figs: dict[str, Path], out_pdf: Path) -> None:
         "(8)", eq_dir / "eq8.png", fontsize=7.9,
     ))
     story.append(Paragraph(
-        "Concurrently, <b>V7-Pre</b> (64 static descriptors) and <b>V7-Online</b> (82 descriptors adding 18 Stage-1 funnel terms, <font face='Courier'>ShallowRF</font> selected via UniProt-grouped CV on Train-Pre2020) predict solvability <i>p<sub>solv</sub></i>(<i>x</i>), while Conformal Risk Control (CRC) [16] on Bank 4 (<i>n</i>=50) selects cutoff <i>tau</i>(alpha) flagging intractable complexes (<font face='Courier'>WARNING_CASO_OMISSO</font> in CLI output):",
+        "Concurrently, <b>V7-Pre</b> (64 static descriptors) and <b>V7-Online</b> (82 descriptors adding 18 Stage-1 funnel terms, <font face='Courier'>ShallowRF</font> selected via UniProt-grouped CV on Train-Pre2020) predict solvability <i>p<sub>solv</sub></i>(<i>x</i>), while Conformal Risk Control (CRC) [16] on Bank 4 (<i>n</i>=50) selects cutoff <i>tau</i>(alpha) flagging intractable complexes (<font face='Courier'>WARNING_INTRACTABLE</font> in CLI output):",
         s_body,
     ))
     story.append(render_eq_png(

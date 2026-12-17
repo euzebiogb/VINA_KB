@@ -1,4 +1,4 @@
-cohort,n,pre_v0_le2A_pct,pre_vkb_le2A_pct,v9_le2A_pct,v9_pb_valid_pct,v9_pb_valid_2A_pct,pre_vkb_med_rmsd,v9_med_rmsd,omisso_or_ood_flagged,high_conf_n,high_conf_acc_pct,med_time_s
+cohort,n,pre_v0_le2A_pct,pre_vkb_le2A_pct,v9_le2A_pct,v9_pb_valid_pct,v9_pb_valid_2A_pct,pre_vkb_med_rmsd,v9_med_rmsd,intractable_or_ood_flagged,high_conf_n,high_conf_acc_pct,med_time_s
 ECA_7,7,0.0,0.0,85.7,100.0,85.7,7.916,1.017,1,1,100.0,11.34
 Metals_10,10,40.0,40.0,60.0,100.0,60.0,3.256,1.586,5,5,60.0,2.71
 DNA_10,10,0.0,0.0,10.0,100.0,10.0,5.955,6.488,6,4,25.0,8.39

@@ -1,4 +1,4 @@
-complex_id,stratum,p_solv,omisso_triggered,chosen_engine,cons_src,rmsd_top1,top1_2A,pb_valid,pb_valid_2A,total_time_ms
+complex_id,stratum,p_solv,intractable_triggered,chosen_engine,cons_src,rmsd_top1,top1_2A,pb_valid,pb_valid_2A,total_time_ms
 5OGH_vs_1DY5,medium,0.3476,1,vinardo_soft,vinardo#rank1,5.84,0,1,0,15159.1
 8CHM_vs_2PPN,medium,0.267,1,vinardo_soft,vinardo#rank1,1.111,1,1,1,20252.5
 6T2L_vs_1SWU,medium,0.6025,0,v4_s1,vinardo#rank1,1.0,1,1,1,8036.8

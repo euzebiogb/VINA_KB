@@ -63,7 +63,7 @@ def plot_master_benchmark(
     c_prev = "#F59E0B"    # Amber: Prior Vina-KB V4/V8
     c_v9 = "#0F766E"      # Deep teal: Vina-KB V9.1
     c_blue = "#1D4ED8"    # Royal blue: High-Confidence
-    c_red = "#DC2626"     # Crimson: Caso Omisso / OOD
+    c_red = "#DC2626"     # Crimson: Intractable-Case / OOD
 
     # ------------------------------------------------------------------
     # PANEL A: PoseBusters (N=227) & Bank 3B Screening Enrichment
@@ -213,7 +213,7 @@ def plot_master_benchmark(
 
     ood_res_csv = ood_csv.parent / "ood47_v9_results.csv"
     ood_full = pd.read_csv(ood_res_csv)
-    ood_ab = ood_full[ood_full["confidence_flag"].isin(["WARNING_CASO_OMISSO", "WARNING_MACROCYCLE_OOD"])]
+    ood_ab = ood_full[ood_full["confidence_flag"].isin(["WARNING_INTRACTABLE", "WARNING_MACROCYCLE_OOD"])]
     ood_ab_fail_n = int(sum(1 - ood_ab["v9_top1_le2A"]))
     ood_ab_fail_pct = 100.0 * ood_ab_fail_n / max(len(ood_ab), 1)
     rec_ab_fail_pct = float(rec_df.loc["ALL_RECENT_2024_2025", "abstained_fail_pct"])
@@ -222,7 +222,7 @@ def plot_master_benchmark(
     w = 0.25
     b_all = ax.bar(x - w, overall_acc, w, label="All Complexes Top-1 <= 2.0 A", color=c_v0, edgecolor="#1E293B", linewidth=0.5)
     b_hc = ax.bar(x, high_conf_acc, w, label="HIGH_CONFIDENCE Accepted Acc (%)", color=c_blue, edgecolor="#1E293B", linewidth=0.5)
-    b_ab = ax.bar([1 + w, 2 + w], [rec_ab_fail_pct, ood_ab_fail_pct], w, label="Flagged Omisso / OOD True Fails (>2 A %)", color=c_red, edgecolor="#1E293B", linewidth=0.5)
+    b_ab = ax.bar([1 + w, 2 + w], [rec_ab_fail_pct, ood_ab_fail_pct], w, label="Flagged Intractable / OOD True Fails (>2 A %)", color=c_red, edgecolor="#1E293B", linewidth=0.5)
 
     for bar in b_all:
         h = bar.get_height()
@@ -236,7 +236,7 @@ def plot_master_benchmark(
 
     ax.text(
         0.0 + w + 0.02, 58.0,
-        "Omisso AUROC\n0.853\nJSON parity\n< 5e-5",
+        "Intractable AUROC\n0.853\nJSON parity\n< 5e-5",
         ha="center", va="center", fontsize=7.4, fontweight="bold", color="#0F172A",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#FEF2F2", edgecolor=c_red, linewidth=0.8),
     )
@@ -245,7 +245,7 @@ def plot_master_benchmark(
     ax.set_xticks(x)
     ax.set_xticklabels(cohorts_d, fontsize=8.5, fontweight="bold")
     ax.set_ylabel("Accuracy / Failure Detection (%)", fontweight="bold", color="#1E293B")
-    ax.set_title("D. Portable V7 Conformal Self-Critique & 'Caso Omisso' Filtering", loc="left", pad=10, color="#0F172A")
+    ax.set_title("D. Portable V7 Conformal Self-Critique & 'Intractable-Case' Filtering", loc="left", pad=10, color="#0F172A")
     ax.grid(axis="y", linestyle="--", alpha=0.45, color="#CBD5E1")
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -444,7 +444,7 @@ def plot_pipeline_architecture(out_png: Path) -> None:
         "6. Ranked Outputs",
         "[HIGH_CONF] 83%-96% <=2A\n"
         "[MED_CONF] Moderate risk\n"
-        "[CASO_OMISSO] Likely fail\n"
+        "[INTRACTABLE] Likely fail\n"
         "  (8/8 recent fails caught)\n"
         "[MACRO_OOD] Ring >= 19m",
         face="#FEF2F2", edge="#B91C1C", title_size=8.7, body_size=7.4,

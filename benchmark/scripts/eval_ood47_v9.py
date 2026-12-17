@@ -390,7 +390,7 @@ def main() -> int:
             "v9_pb_valid_2A_pct": round(100.0 * float(np.mean(sub["v9_pb_valid_2A"])), 1),
             "pre_vkb_med_rmsd": round(float(np.median(sub["pre_vkb_top1_rmsd"])), 3),
             "v9_med_rmsd": round(float(np.median(sub["v9_top1_rmsd"])), 3),
-            "omisso_or_ood_flagged": int(sum(sub["confidence_flag"].isin(["WARNING_CASO_OMISSO", "WARNING_MACROCYCLE_OOD"]))),
+            "intractable_or_ood_flagged": int(sum(sub["confidence_flag"].isin(["WARNING_INTRACTABLE", "WARNING_MACROCYCLE_OOD"]))),
             "high_conf_n": int(sum(sub["confidence_flag"] == "HIGH_CONFIDENCE")),
             "high_conf_acc_pct": round(
                 100.0 * float(np.mean(sub[sub["confidence_flag"] == "HIGH_CONFIDENCE"]["v9_top1_le2A"])), 1

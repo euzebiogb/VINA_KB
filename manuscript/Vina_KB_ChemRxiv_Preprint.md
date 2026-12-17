@@ -84,7 +84,7 @@ In `vina_kb_v7/`, we replace uncalibrated heuristic confidence with distribution
 
 On `Train-Pre2020` ($N=158$), 5-fold `StratifiedGroupKFold` grouped by `uniprot_id` selected `HistGB_d2` (`V7-Pre`) and `ShallowRF` (`V7-Online`) to output calibrated probability $\hat{p}_{\text{solv}}(x) = P(\exists m:\text{Top-1}_m \le 2.0\text{ \AA} \mid x)$. On frozen `Bank 4` ($n=50$), CRC selects threshold $\hat{\tau}(\alpha)$ bounding accepted false-confidence all-fail risk $L(\tau)$ below level $\alpha \in \{0.15, 0.20, 0.25\}$:
 $$\hat{\tau}(\alpha) = \inf\!\left\{\tau \in [0, 1] : \frac{n}{n+1}\hat{R}_n(\tau) + \frac{1}{n+1} \le \alpha\right\} \quad \Longrightarrow \quad \mathbb{E}\big[L(\hat{\tau}(\alpha))\big] \le \alpha \qquad (9)$$
-Complexes with $\hat{p}_{\text{solv}}(x) < \hat{\tau}(\alpha)$ are explicitly flagged as intractable-case abstentions (`WARNING_CASO_OMISSO` in the CLI output).
+Complexes with $\hat{p}_{\text{solv}}(x) < \hat{\tau}(\alpha)$ are explicitly flagged as intractable-case abstentions (`WARNING_INTRACTABLE` in the CLI output).
 
 - **Role of `Orchestrator Gemini 4 Neon` in Stage 2.4:** Implemented the 82-feature extractor (`extract_v7_features.py`), the `UniProt`-grouped cross-validation pipeline preventing homology leakage across folds, the Bank-4 CRC threshold calibration routine (`meta_router.py`), and risk–coverage diagnostics. The author framed the intractable-case abstention hypothesis and verified strict train/calibration separation.
 
@@ -180,7 +180,7 @@ On blind `Bank 2-40` Apo/Holo pairs ($N=40$, `72.5%` rigid `All-Fail`), `V6_cros
 
 1. **Soft-core $\rightarrow$ MMFF94s (`V8a`) solves geometry/clash failures cleanly:** Roughly `42%` (`24/57`) of PoseBusters validity-adjusted failures in Vina outputs trace to small steric overlaps or bond/ring distortions alongside accurate pose placement. Replacing singular $1/r^{12}$ walls with Eq. (8a) resolves these cleanly (`98.7% PB-Valid`) in `~264 ms`.
 2. **Local relaxation cannot escape misplaced energy basins:** Even Amber `ff14SB` + OpenFF `2.1.0` sidechain minimization shifts atoms by only `~0.3–1.0 Å`; misplaced Top-1 modes (`>3.0 Å`) stay trapped locally, while coarse `N,CA,C` potentials lack sidechain rotamer specificity.
-3. **Rescoring abstention-flagged intractable complexes across the Top-20 pool is the decisive lever:** Combining `V7-Online` (`AUROC = 0.871`) with Top-20 multi-engine pools (`94.7% PoseBusters` / `52.5% Bank 2-40`) pinpoints a surgical fork architecture: keep fast `V4-S1 + V8a` for `HIGH_CONFIDENCE` hits, and route **only** abstention-flagged pools (`WARNING_CASO_OMISSO`) to neural rescorers (`GNINA` [31], `RTMScore` [32]) or explicit `--flex` rotamer sampling.
+3. **Rescoring abstention-flagged intractable complexes across the Top-20 pool is the decisive lever:** Combining `V7-Online` (`AUROC = 0.871`) with Top-20 multi-engine pools (`94.7% PoseBusters` / `52.5% Bank 2-40`) pinpoints a surgical fork architecture: keep fast `V4-S1 + V8a` for `HIGH_CONFIDENCE` hits, and route **only** abstention-flagged pools (`WARNING_INTRACTABLE`) to neural rescorers (`GNINA` [31], `RTMScore` [32]) or explicit `--flex` rotamer sampling.
 
 ---
 
@@ -195,13 +195,13 @@ cd vina_src/build/linux/release && make -j8 && cd ../../../..
 python3 vina_kb_screen.py --receptor target.pdb --ligands library.smi \
   --ref_ligand cocrystal_ligand.sdf --mode best --out screening_results --workers 4 --cpu 4
 ```
-The default build uses `USE_ROCM=0` (`gpu_grid_stub.cpp`) so every CPU Linux/macOS/WSL2 workstation compiles out of the box, while AMD ROCm users pass `USE_ROCM=1`. Outputs comprise `screening_ranked.csv` (`score_hf`, `p_solvable`, `pb_valid`, `WARNING_CASO_OMISSO`), minimized `top_hits.sdf`, and `screening_summary.json`.
+The default build uses `USE_ROCM=0` (`gpu_grid_stub.cpp`) so every CPU Linux/macOS/WSL2 workstation compiles out of the box, while AMD ROCm users pass `USE_ROCM=1`. Outputs comprise `screening_ranked.csv` (`score_hf`, `p_solvable`, `pb_valid`, `WARNING_INTRACTABLE`), minimized `top_hits.sdf`, and `screening_summary.json`.
 
 **Table 5.** High-impact community fork opportunities directly exposed by Vina-KB empirical findings.
 
 | Fork Opportunity | Concrete Entry Point in `VINA_KB` | Target Bottleneck / Expected Gain |
 |---|---|---|
-| **1. Neural Pool Rescoring on Intractable Cases** | Plug `GNINA` [31] or `RTMScore` [32] into `vina_kb_v8/run_v8b_vinardo_rescue.py` Top-20 pools **only** on abstention-flagged complexes (`WARNING_CASO_OMISSO`) | Unlock **94.7%** (`PoseBusters`) and **52.5%** (`Bank 2-40`) Pool Oracle without slowing routine screens |
+| **1. Neural Pool Rescoring on Intractable Cases** | Plug `GNINA` [31] or `RTMScore` [32] into `vina_kb_v8/run_v8b_vinardo_rescue.py` Top-20 pools **only** on abstention-flagged complexes (`WARNING_INTRACTABLE`) | Unlock **94.7%** (`PoseBusters`) and **52.5%** (`Bank 2-40`) Pool Oracle without slowing routine screens |
 | **2. CUDA / Apple Metal Port of `gpu_grid.h`** | Implement CUDA/Metal kernels matching the C ABI in `vina_src/src/lib/gpu_grid.h` | Extend `59–284×` grid speedups and `1.33M poses/s` batch scoring beyond AMD ROCm |
 | **3. Conformal-Triggered Explicit `--flex`** | Trigger flexible sidechains on top ANM/B-factor pocket residues when `V7` flags Apo clash risk | Rescue `11/40` severe `< 2.0 Å` Apo rotamer occlusions (`Bank 2-40`) |
 | **4. $\Delta G$-Calibrated Affinity Head** | Calibrate desolvation/entropy terms on `Bank 3A` train split atop `hf_scorer` descriptors | Pair strong pose enrichment (`EF 1% = 4.22`) with cross-target $\text{p}K$ accuracy |

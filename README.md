@@ -4,7 +4,7 @@
 1. **Enhanced Global & Local Search (`V4-S1` / `V6`):** MAP-Elites niche archive, Stein Variational Gradient Descent (SVGD) multi-wave repulsion, correlated CMA crankshaft moves, and B-factor Wasserstein DRO grid smoothing.
 2. **Knowledge-Based & Physical Rescoring (`V2.1 HF`):** Directional H-bonds, weak C–H···O/N bonds, $\pi$-stacking, $\sigma$-hole halogens, salt bridges, Sinkhorn Optimal Transport pocket–ligand matching, and Anisotropic Network Model (ANM) Linear Response Theory (LRT).
 3. **2-Stage Soft-Core Repulsion $\rightarrow$ MMFF94s Post-Optimization (`V8a`):** Automatically relieves steric clashes and corrects bond/ring geometry in ~`264 ms` per complex without crystal coordinate leakage, lifting PoseBusters `PB-Valid & <= 2.0 Å` from **68.7% $\rightarrow$ 76.7%** (`PB-Valid` **98.7%**, McNemar $p = 4.66 \times 10^{-10}$).
-4. **Conformal "Caso Omisso" Abstention Filter (`V7-Online`):** Predicts whether a protein–ligand pair is solvable (`<= 2.0 Å`) or an intractable **All-Fail** case (**AUROC = 0.871** on blind PoseBusters), reaching **95.7%** selective Top-1 accuracy at $\alpha = 0.15$ (`HIGH_CONFIDENCE` tier) and flagging unreliable hits before costly experimental follow-up.
+4. **Conformal "Intractable-Case" Abstention Filter (`V7-Online`):** Predicts whether a protein–ligand pair is solvable (`<= 2.0 Å`) or an intractable **All-Fail** case (**AUROC = 0.871** on blind PoseBusters), reaching **95.7%** selective Top-1 accuracy at $\alpha = 0.15$ (`HIGH_CONFIDENCE` tier) and flagging unreliable hits before costly experimental follow-up.
 5. **Native Orthogonal C++ Scoring (`Vinardo` + `--soft_repulsion`):** Built directly into the Vina C++ binary alongside the default Vina/Vina-KB engine.
 
 ---
@@ -23,7 +23,7 @@ All weights and conformal thresholds were trained/calibrated **strictly pre-2020
 
 ![Vina-KB V8 Ladder Progression](benchmark/results/v8_ladder/v8_ladder_progression.png)
 
-> **Honest Scope Note:** Cross-docking against rigid Apo pockets with `< 2.0 Å` sidechain clashes (`Bank 2-40`) remains challenging (`72.5%` All-Fail across all rigid-receptor variants), where `V7-Online` properly warns users via `WARNING_CASO_OMISSO`. Additionally, V2.1 HF weights optimize intra-pocket pose ranking and screening enrichment (`Bank 3B`), rather than cross-target $\Delta G$ linear correlation (`Bank 3A` $r = 0.357$ vs $0.382$).
+> **Honest Scope Note:** Cross-docking against rigid Apo pockets with `< 2.0 Å` sidechain clashes (`Bank 2-40`) remains challenging (`72.5%` All-Fail across all rigid-receptor variants), where `V7-Online` properly warns users via `WARNING_INTRACTABLE`. Additionally, V2.1 HF weights optimize intra-pocket pose ranking and screening enrichment (`Bank 3B`), rather than cross-target $\Delta G$ linear correlation (`Bank 3A` $r = 0.357$ vs $0.382$).
 
 ---
 
@@ -101,7 +101,7 @@ python3 vina_kb_screen.py \
    - `confidence_flag`:
      - **`HIGH_CONFIDENCE`** (`p_solvable >= 0.650`): Calibrated $\alpha=0.15$ tier (`95.7%` expected Top-1 accuracy on Holo pockets). Prioritize these hits first!
      - **`MEDIUM_CONFIDENCE`** (`0.430 <= p_solvable < 0.650`): Calibrated $\alpha=0.25$ tier (`85.6%` selective accuracy).
-     - **`WARNING_CASO_OMISSO`** (`p_solvable < 0.430`): High risk of rigid-pocket mismatch, weak funnel specificity, or poor fit — inspect visually or test flexible-receptor / co-folding methods before synthesis.
+     - **`WARNING_INTRACTABLE`** (`p_solvable < 0.430`): High risk of rigid-pocket mismatch, weak funnel specificity, or poor fit — inspect visually or test flexible-receptor / co-folding methods before synthesis.
    - `pb_valid`: `1` if the pose passes PoseBusters physical checks (bond lengths, ring planarity, zero internal or protein steric clashes).
 2. **`top_hits.sdf`** — Top `--top_n_export` (default 50) energy-minimized 3D poses with `score_hf`, `p_solvable`, `confidence_flag`, and `pb_valid` embedded as SDF tags (ready to load in PyMOL, ChimeraX, or RDKit).
 3. **`screening_summary.json`** — Run metadata, pocket coordinates, confidence counts, `PB-Valid %`, and top 5 hits.
@@ -138,7 +138,7 @@ You can also invoke the compiled `vina` binary directly:
 - [`vina_kb_screen.py`](vina_kb_screen.py) — Ready-to-use virtual screening CLI (recommended entry point).
 - [`vina_src/`](vina_src/) — Modified C++14 / ROCm HIP AutoDock Vina engine (`hf_scorer`, `gpu_grid`, MAP-Elites, SVGD, CMA, DRO, native `vinardo`, `--soft_repulsion`).
 - [`weights/v21_weights.txt`](weights/v21_weights.txt) — Pre-2020 trained V2.1 High-Fidelity scoring weights.
-- [`vina_kb_v7/`](vina_kb_v7/) — V7 Pocket+Ligand+Stage-1 Meta-Router & Conformal "Caso Omisso" abstainer (`v7_router_model.joblib`, `extract_v7_features.py`, `meta_router.py`).
+- [`vina_kb_v7/`](vina_kb_v7/) — V7 Pocket+Ligand+Stage-1 Meta-Router & Conformal "Intractable-Case" abstainer (`v7_router_model.joblib`, `extract_v7_features.py`, `meta_router.py`).
 - [`vina_kb_v8/`](vina_kb_v8/) — V8a Soft-Core MMFF94s post-optimizer (`post_opt_softcore.py`), V8b Vinardo rescue (`run_v8b_vinardo_rescue.py`), and V8c backbone rescorer + OpenMM flex-pocket (`run_v8c_openmm_backbone.py`).
 - [`benchmark/`](benchmark/) — Zero-leakage benchmark curation/evaluation scripts, markdown reports, and result summaries (`V0` $\rightarrow$ `V8c`).
 - [`examples/5SAK_demo/`](examples/5SAK_demo/) — Self-contained 3-ligand virtual screening demo.

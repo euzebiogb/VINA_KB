@@ -1,4 +1,4 @@
-"""V8b: Native C++ Orthogonal Engine (Vinardo + --soft_repulsion) triggered selectively on V7-Online 'Casos Omissos'."""
+"""V8b: Native C++ Orthogonal Engine (Vinardo + --soft_repulsion) triggered selectively on V7-Online 'Intractable Cases'."""
 
 from __future__ import annotations
 
@@ -180,7 +180,7 @@ def consensus_select_pose(
                     for _, xyz_j in pools[e_j][:9]
                 )
                 supp += float(np.exp(-(min_d * min_d) / (2.0 * sigma * sigma)))
-            # Slight orthogonal diversity preference for vinardo_soft / vinardo on Casos Omissos
+            # Slight orthogonal diversity preference for vinardo_soft / vinardo on Intractable Cases
             bonus = 0.05 if e_i != "v4_s1" else 0.0
             sc = supp - rank_pen * r_i + bonus
             if sc > best_score:
@@ -307,16 +307,16 @@ def eval_cohort_v8b(
         t1_arr, pb_arr, pb2_arr, rm_arr, tm_arr, triggered = [], [], [], [], [], []
         csv_rows = []
         for p in prepped:
-            is_omisso = (p["p_solv"] < tau)
-            triggered.append(int(is_omisso))
-            chosen_k = rescue_src if is_omisso else "v4_s1"
+            is_intractable = (p["p_solv"] < tau)
+            triggered.append(int(is_intractable))
+            chosen_k = rescue_src if is_intractable else "v4_s1"
             d = p["cands"][chosen_k][stage]
             t1_arr.append(d["t1"])
             pb_arr.append(d["pb"])
             pb2_arr.append(d["pb2"])
             rm_arr.append(d["rmsd"])
             t_total = p["s1_time"] + d.get("opt_ms", 0.0)
-            if is_omisso:
+            if is_intractable:
                 if rescue_src == "vinardo":
                     t_total += p["vin_time"]
                 elif rescue_src == "vinardo_soft":
@@ -326,7 +326,7 @@ def eval_cohort_v8b(
             tm_arr.append(t_total)
             csv_rows.append({
                 "complex_id": p["cid"], "stratum": p["stratum"], "p_solv": round(p["p_solv"], 4),
-                "omisso_triggered": int(is_omisso), "chosen_engine": chosen_k, "cons_src": p["cons_src"],
+                "intractable_triggered": int(is_intractable), "chosen_engine": chosen_k, "cons_src": p["cons_src"],
                 "rmsd_top1": round(d["rmsd"], 3), "top1_2A": d["t1"], "pb_valid": d["pb"], "pb_valid_2A": d["pb2"],
                 "total_time_ms": round(t_total, 1),
             })

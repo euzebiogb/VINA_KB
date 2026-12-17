@@ -105,7 +105,7 @@ def main() -> int:
                 "pb_valid_2A_pct": c_om["pb_valid_2A_pct"],
                 "rmsd_median": c_om["rmsd_median"],
                 "time_median_ms": c_om["time_median_ms"],
-                "note": f"OpenMM 2-stage flex ({c_d['openmm_success_n']}/{c_d['omisso_triggered_n']} ok)",
+                "note": f"OpenMM 2-stage flex ({c_d['openmm_success_n']}/{c_d['intractable_triggered_n']} ok)",
             },
         ]
 
@@ -130,7 +130,7 @@ def main() -> int:
         "",
         "## 1. Zero-Leakage Calibration & Evaluation Protocol",
         f"- **V8a (`Post-Docking 2-Stage Soft-Core -> MMFF94s`):** Parameters calibrated strictly on `Bank 4 (N=50)`: `{v8a['selected_params']}` (`36.0% -> 46.0%` `PB-Valid & <= 2.0 A` on Bank 4).",
-        f"- **V8b (`Native C++ Vinardo + --soft_repulsion`):** Policy calibrated strictly on `Bank 4 (N=50)`: `{best_pol_b}` (`tau={v8b['bank4_calibration']['policies'][best_pol_b]['tau']}`, triggered on `V7-Online` Casos Omissos).",
+        f"- **V8b (`Native C++ Vinardo + --soft_repulsion`):** Policy calibrated strictly on `Bank 4 (N=50)`: `{best_pol_b}` (`tau={v8b['bank4_calibration']['policies'][best_pol_b]['tau']}`, triggered on `V7-Online` Intractable Cases).",
         f"- **V8c (`KORP-PL-Inspired Backbone 3D Potential + OpenMM 8.6 Flex-Pocket`):** Backbone potential trained strictly on `Train-Pre2020 (N=158)`; `(pool_mode={v8c['selected_pool_mode']}, w_bb={v8c['selected_w_bb']})` selected strictly on `Bank 4 (N=50)`.",
         "",
         "## 2. PoseBusters Blind Benchmark (N = 227)",

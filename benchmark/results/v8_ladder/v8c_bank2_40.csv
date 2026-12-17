@@ -1,4 +1,4 @@
-complex_id,stratum,p_solv,omisso_triggered,src,openmm_ok,v8a_rmsd,v8a_t1,v8a_pb2,v8c_bb_rmsd,v8c_bb_t1,v8c_bb_pb,v8c_bb_pb2,v8c_omm_rmsd,v8c_omm_t1,v8c_omm_pb,v8c_omm_pb2,time_rescore_ms,time_openmm_ms,openmm_relax_ms
+complex_id,stratum,p_solv,intractable_triggered,src,openmm_ok,v8a_rmsd,v8a_t1,v8a_pb2,v8c_bb_rmsd,v8c_bb_t1,v8c_bb_pb,v8c_bb_pb2,v8c_omm_rmsd,v8c_omm_t1,v8c_omm_pb,v8c_omm_pb2,time_rescore_ms,time_openmm_ms,openmm_relax_ms
 5OGH_vs_1DY5,medium,0.3476,1,v4_s1#r1,1,1.949,1,1,1.949,1,1,1,1.351,1,1,1,4921.0,7398.4,2477.4
 8CHM_vs_2PPN,medium,0.267,1,v4_s1#r1,1,5.973,0,0,5.973,0,1,0,6.137,0,1,0,6876.6,8525.9,1649.3
 6T2L_vs_1SWU,medium,0.6025,0,v4_s1,0,1.0,1,1,1.0,1,1,1,1.0,1,1,1,7918.7,7918.7,0.0

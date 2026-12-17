@@ -164,7 +164,7 @@ def predict_portable_instance(
         if na_frac >= 0.15 or n_met >= 2.0:
             tau_high = max(tau_high, 0.72)
         if abstained:
-            flag = "WARNING_CASO_OMISSO"
+            flag = "WARNING_INTRACTABLE"
         elif p_solv >= tau_high:
             flag = "HIGH_CONFIDENCE"
         else:

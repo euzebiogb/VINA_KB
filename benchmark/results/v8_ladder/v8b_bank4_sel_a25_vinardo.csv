@@ -1,4 +1,4 @@
-complex_id,stratum,p_solv,omisso_triggered,chosen_engine,cons_src,rmsd_top1,top1_2A,pb_valid,pb_valid_2A,total_time_ms
+complex_id,stratum,p_solv,intractable_triggered,chosen_engine,cons_src,rmsd_top1,top1_2A,pb_valid,pb_valid_2A,total_time_ms
 6ZPA,rigid,0.6555,0,v4_s1,vinardo#rank4,0.63,1,1,1,2362.4
 5R2D,rigid,0.3529,1,vinardo,v4_s1#rank1,7.2,0,1,0,4830.0
 6ROB,rigid,0.6759,0,v4_s1,vinardo#rank1,0.387,1,1,1,846.8

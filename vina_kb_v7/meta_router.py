@@ -1,4 +1,4 @@
-"""Production V7 Instance-Specific Algorithm Selector & 'Caso Omisso' Conformal Abstainer."""
+"""Production V7 Instance-Specific Algorithm Selector & 'Intractable-Case' Conformal Abstainer."""
 
 from __future__ import annotations
 
@@ -71,9 +71,9 @@ def predict_instance(
         "alpha": alpha,
         "tau_solv": tau,
         "p_solvable": round(p_solv, 4),
-        "omisso_risk": round(1.0 - p_solv, 4),
-        "abstained_caso_omisso": abstained,
-        "decision": "ABSTAIN_CASO_OMISSO" if abstained else f"ROUTE_{chosen.upper()}",
+        "intractable_risk": round(1.0 - p_solv, 4),
+        "abstained_caso_intractable": abstained,
+        "decision": "ABSTAIN_INTRACTABLE" if abstained else f"ROUTE_{chosen.upper()}",
         "chosen_solver": chosen,
         "per_solver_prob": {s: round(probs[s], 4) for s in solvers},
         "per_solver_utility": {s: round(utilities[s], 4) for s in solvers},
@@ -131,7 +131,7 @@ def main() -> int:
     bundle = joblib.load(args.model_path)
     res = predict_instance(bundle, feats, mode=mode_key, target=args.target, alpha=args.alpha)
 
-    if args.execute and not res["abstained_caso_omisso"]:
+    if args.execute and not res["abstained_caso_intractable"]:
         chosen = res["chosen_solver"]
         out_pose = Path(args.out_pose).resolve() if args.out_pose else (cdir / f"docked_v7_{chosen}.pdbqt")
         if args.mode == "online" and chosen == "v4_s1" and args.s1_pose:

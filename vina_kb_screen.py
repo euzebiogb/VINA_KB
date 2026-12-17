@@ -663,7 +663,7 @@ def screen_one_ligand(
         elif p_solv >= tau_med:
             conf_flag = "MEDIUM_CONFIDENCE"
         else:
-            conf_flag = "WARNING_CASO_OMISSO"
+            conf_flag = "WARNING_INTRACTABLE"
 
     # Build final 3D RDKit pose for SDF export
     pose_mol = Chem.Mol(mol_no_conf)
@@ -727,7 +727,7 @@ def main() -> int:
     parser.add_argument("--box_center", default="", help="Binding box center 'x,y,z' (required if --ref_ligand not set)")
     parser.add_argument("--box_size", default="20.0,20.0,20.0", help="Binding box size 'sx,sy,sz' in Angstroms")
     parser.add_argument("--mode", choices=["auto", "best", "fast", "high_accuracy", "vinardo"], default="auto")
-    parser.add_argument("--alpha", choices=["0.15", "0.20", "0.25"], default="0.25", help="Conformal Caso Omisso risk level (default 0.25)")
+    parser.add_argument("--alpha", choices=["0.15", "0.20", "0.25"], default="0.25", help="Conformal Intractable-Case risk level (default 0.25)")
     parser.add_argument("--lambda_strain", type=float, default=None, help="Optional strain penalty weight for multi-conformer ranking")
     parser.add_argument("--gpu_grid", action="store_true", help="Enable AMD ROCm HIP GPU grid acceleration (if compiled)")
     parser.add_argument("--out", required=True, help="Output directory")
@@ -819,7 +819,7 @@ def main() -> int:
     n_tot = len(rows)
     n_high = sum(1 for r in rows if r["confidence_flag"] == "HIGH_CONFIDENCE")
     n_med = sum(1 for r in rows if r["confidence_flag"] == "MEDIUM_CONFIDENCE")
-    n_om = sum(1 for r in rows if r["confidence_flag"] == "WARNING_CASO_OMISSO")
+    n_om = sum(1 for r in rows if r["confidence_flag"] == "WARNING_INTRACTABLE")
     n_mc_ood = sum(1 for r in rows if r["confidence_flag"] == "WARNING_MACROCYCLE_OOD")
     summary = {
         "mode": args.mode,
@@ -832,7 +832,7 @@ def main() -> int:
         "confidence_counts": {
             "HIGH_CONFIDENCE": n_high,
             "MEDIUM_CONFIDENCE": n_med,
-            "WARNING_CASO_OMISSO": n_om,
+            "WARNING_INTRACTABLE": n_om,
             "WARNING_MACROCYCLE_OOD": n_mc_ood,
         },
         "pb_valid_pct": round(100.0 * sum(r["pb_valid"] for r in rows) / n_tot, 1),

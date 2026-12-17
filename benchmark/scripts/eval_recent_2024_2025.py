@@ -605,7 +605,7 @@ def main() -> int:
         mc = mcnemar_exact(sub["v0_le2A"].to_numpy(dtype=int), sub["v9_le2A"].to_numpy(dtype=int))
         wp = wilcoxon_p(sub["v0_rmsd"].to_numpy(dtype=float), sub["v9_rmsd"].to_numpy(dtype=float))
         hc = sub[sub["confidence_flag"] == "HIGH_CONFIDENCE"]
-        ab = sub[sub["confidence_flag"].isin(["WARNING_CASO_OMISSO", "WARNING_MACROCYCLE_OOD"])]
+        ab = sub[sub["confidence_flag"].isin(["WARNING_INTRACTABLE", "WARNING_MACROCYCLE_OOD"])]
         sum_rows.append({
             "domain": dom,
             "n": len(sub),

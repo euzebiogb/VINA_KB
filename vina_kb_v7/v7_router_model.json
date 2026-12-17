@@ -98,25 +98,25 @@
           "alpha_0.10": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.15": {
             "tau_solv": 0.68,
             "cal_coverage_pct": 33.9,
-            "cal_omisso_rate_accepted_pct": 10.0,
+            "cal_intractable_rate_accepted_pct": 10.0,
             "cal_selected_success_pct": 70.0
           },
           "alpha_0.20": {
             "tau_solv": 0.64,
             "cal_coverage_pct": 37.3,
-            "cal_omisso_rate_accepted_pct": 13.6,
+            "cal_intractable_rate_accepted_pct": 13.6,
             "cal_selected_success_pct": 68.2
           },
           "alpha_0.25": {
             "tau_solv": 0.46,
             "cal_coverage_pct": 45.8,
-            "cal_omisso_rate_accepted_pct": 22.2,
+            "cal_intractable_rate_accepted_pct": 22.2,
             "cal_selected_success_pct": 55.6
           }
         },
@@ -2047,25 +2047,25 @@
           "alpha_0.10": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.15": {
             "tau_solv": 0.65,
             "cal_coverage_pct": 23.7,
-            "cal_omisso_rate_accepted_pct": 7.1,
+            "cal_intractable_rate_accepted_pct": 7.1,
             "cal_selected_success_pct": 92.9
           },
           "alpha_0.20": {
             "tau_solv": 0.64,
             "cal_coverage_pct": 27.1,
-            "cal_omisso_rate_accepted_pct": 12.5,
+            "cal_intractable_rate_accepted_pct": 12.5,
             "cal_selected_success_pct": 87.5
           },
           "alpha_0.25": {
             "tau_solv": 0.47,
             "cal_coverage_pct": 47.5,
-            "cal_omisso_rate_accepted_pct": 21.4,
+            "cal_intractable_rate_accepted_pct": 21.4,
             "cal_selected_success_pct": 67.9
           }
         },
@@ -110984,25 +110984,25 @@
           "alpha_0.10": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.15": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.20": {
             "tau_solv": 0.7,
             "cal_coverage_pct": 15.3,
-            "cal_omisso_rate_accepted_pct": 11.1,
+            "cal_intractable_rate_accepted_pct": 11.1,
             "cal_selected_success_pct": 77.8
           },
           "alpha_0.25": {
             "tau_solv": 0.65,
             "cal_coverage_pct": 18.6,
-            "cal_omisso_rate_accepted_pct": 18.2,
+            "cal_intractable_rate_accepted_pct": 18.2,
             "cal_selected_success_pct": 72.7
           }
         },
@@ -221559,25 +221559,25 @@
           "alpha_0.10": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.15": {
             "tau_solv": 0.65,
             "cal_coverage_pct": 22.0,
-            "cal_omisso_rate_accepted_pct": 7.7,
+            "cal_intractable_rate_accepted_pct": 7.7,
             "cal_selected_success_pct": 76.9
           },
           "alpha_0.20": {
             "tau_solv": 0.61,
             "cal_coverage_pct": 25.4,
-            "cal_omisso_rate_accepted_pct": 13.3,
+            "cal_intractable_rate_accepted_pct": 13.3,
             "cal_selected_success_pct": 73.3
           },
           "alpha_0.25": {
             "tau_solv": 0.6,
             "cal_coverage_pct": 27.1,
-            "cal_omisso_rate_accepted_pct": 18.8,
+            "cal_intractable_rate_accepted_pct": 18.8,
             "cal_selected_success_pct": 68.8
           }
         },

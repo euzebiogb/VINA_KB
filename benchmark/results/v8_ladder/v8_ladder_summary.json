@@ -1179,7 +1179,7 @@
         "n": 50,
         "pool_mode": "s1_only",
         "w_bb": 0.0,
-        "omisso_triggered_n": 22,
+        "intractable_triggered_n": 22,
         "openmm_success_n": 22,
         "openmm_fallback_n": 0,
         "v8c_backbone_pool": {
@@ -1241,7 +1241,7 @@
         "n": 227,
         "pool_mode": "s1_only",
         "w_bb": 0.0,
-        "omisso_triggered_n": 40,
+        "intractable_triggered_n": 40,
         "openmm_success_n": 40,
         "openmm_fallback_n": 0,
         "v8c_backbone_pool": {
@@ -1303,7 +1303,7 @@
         "n": 40,
         "pool_mode": "s1_only",
         "w_bb": 0.0,
-        "omisso_triggered_n": 22,
+        "intractable_triggered_n": 22,
         "openmm_success_n": 22,
         "openmm_fallback_n": 0,
         "v8c_backbone_pool": {

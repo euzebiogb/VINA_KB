@@ -1,4 +1,4 @@
-# Vina-KB V7: Instance-Specific Algorithm Selection + Explicit Conformal Abstention ('Casos Omissos')
+# Vina-KB V7: Instance-Specific Algorithm Selection + Explicit Conformal Abstention ('Intractable Cases')
 
 ## 1. Zero-Leakage Protocol
 - **Training (`Train-Pre2020`, `N = 158`):** 5-fold UniProt-grouped `StratifiedGroupKFold` selected model families without touching any calibration or blind test set, then refit on all `N = 158` complexes.
@@ -14,7 +14,7 @@
 | `pb_valid_2A` | `V7-Online` | `ShallowRF` | 47.47% | 47.47% | 0.1685 | 0.8451 | 0.8323 |
 
 ## 3. Blind Evaluation Summary (Top-1 <= 2.0 A & PB-Valid <= 2.0 A)
-| Cohort (N) | Target | SBS (Best Single) | V0 (Vanilla) | V7-Pre (Acc / Tradeoff) | V7-Online (Acc / Tradeoff) | Oracle (VBS) | All-Fail (Omisso) | V7-Online vs SBS McNemar p | V7-Online Omisso AUROC / AUPRC |
+| Cohort (N) | Target | SBS (Best Single) | V0 (Vanilla) | V7-Pre (Acc / Tradeoff) | V7-Online (Acc / Tradeoff) | Oracle (VBS) | All-Fail (Intractable) | V7-Online vs SBS McNemar p | V7-Online Intractable AUROC / AUPRC |
 |---|---|---|---|---|---|---|---|---|---|
 | PoseBusters (227) | `top1_2A` | `v4_s1` (77.5%) | 73.6% | 76.7% / 76.7% | **76.7% / 77.5%** | 85.5% | 14.5% (33) | +4/-4 (p=1.0000) | **0.871** / 0.520 |
 | PoseBusters (227) | `pb_valid_2A` | `v4_s1` (68.7%) | 64.3% | 66.5% / 66.5% | **67.0% / 67.0%** | 74.9% | 25.1% (57) | +2/-6 (p=0.2891) | **0.755** / 0.509 |
@@ -23,7 +23,7 @@
 | Bank 2-40 Apo/Holo (40) | `top1_2A` | `v4b` (20.0%) | 17.5% | 17.5% / 17.5% | **20.0% / 20.0%** | 27.5% | 72.5% (29) | +0/-0 (p=1.0000) | **0.696** / 0.878 |
 | Bank 2-40 Apo/Holo (40) | `pb_valid_2A` | `v4b` (17.5%) | 15.0% | 17.5% / 17.5% | **17.5% / 17.5%** | 25.0% | 75.0% (30) | +0/-0 (p=1.0000) | **0.677** / 0.881 |
 
-## 4. Conformal Abstention ('Casos Omissos') on Blind PoseBusters (N = 227) & Bank 2-40 (N = 40)
+## 4. Conformal Abstention ('Intractable Cases') on Blind PoseBusters (N = 227) & Bank 2-40 (N = 40)
 | Cohort | Mode | Alpha | Cal Tau (`p_solv >= tau`) | Coverage (%) | Abstained (%) | Accepted All-Fail Leak (%) | Accepted Routed Success (%) | Abstained True All-Fail Precision (%) |
 |---|---|---|---|---|---|---|---|---|
 | PoseBusters (227) | `V7-Pre` | alpha_0.10 | 0.990 | 0.0% | 100.0% | None | None | 14.5 |

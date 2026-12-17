@@ -151,21 +151,21 @@ def compute_oof_and_select(
         acc_l2 = float(np.mean([Y[SOLVERS[c]][i] for i, c in enumerate(choice_l2)]))
 
         brier_mean = float(np.mean([brier_score_loss(Y[s], oof_p[s]) for s in SOLVERS]))
-        # All-fail ("Caso Omisso") positive class is 1 - Y_solv
-        y_omisso = 1 - Y_solv
+        # All-fail ("Intractable-Case") positive class is 1 - Y_solv
+        y_intractable = 1 - Y_solv
         solv_blend = 0.5 * oof_solv + 0.5 * np.max(P_mat, axis=1)
-        omisso_score = 1.0 - solv_blend
-        auroc_omisso = float(roc_auc_score(y_omisso, omisso_score)) if len(np.unique(y_omisso)) == 2 else 0.5
-        auprc_omisso = float(average_precision_score(y_omisso, omisso_score)) if len(np.unique(y_omisso)) == 2 else 0.0
+        intractable_score = 1.0 - solv_blend
+        auroc_intractable = float(roc_auc_score(y_intractable, intractable_score)) if len(np.unique(y_intractable)) == 2 else 0.5
+        auprc_intractable = float(average_precision_score(y_intractable, intractable_score)) if len(np.unique(y_intractable)) == 2 else 0.0
 
-        # Composite CV selection score: routed accuracy + 0.15 * omisso AUROC - 0.15 * Brier (no test/cal peeking)
-        comp = 0.5 * (acc_l0 + acc_l2) + 0.15 * auroc_omisso - 0.15 * brier_mean
+        # Composite CV selection score: routed accuracy + 0.15 * intractable AUROC - 0.15 * Brier (no test/cal peeking)
+        comp = 0.5 * (acc_l0 + acc_l2) + 0.15 * auroc_intractable - 0.15 * brier_mean
         cv_summary[fam_name] = {
             "oof_routed_l0_pct": round(100.0 * acc_l0, 2),
             "oof_routed_l2_pct": round(100.0 * acc_l2, 2),
             "oof_mean_brier": round(brier_mean, 4),
-            "oof_omisso_auroc": round(auroc_omisso, 4),
-            "oof_omisso_auprc": round(auprc_omisso, 4),
+            "oof_intractable_auroc": round(auroc_intractable, 4),
+            "oof_intractable_auprc": round(auprc_intractable, 4),
             "composite_cv_score": round(comp, 5),
         }
         if comp > best_score:
@@ -214,7 +214,7 @@ def calibrate_crc_thresholds(
     alphas: tuple[float, ...] = (0.10, 0.15, 0.20, 0.25),
 ) -> dict[str, Any]:
     """Conformal Risk Control on Bank 4 (N=50): find smallest p_solv threshold guaranteeing finite-sample All-Fail leak <= alpha."""
-    y_omisso_cal = 1 - y_solv_cal  # 1 when ALL solvers fail (false solvability error if accepted)
+    y_intractable_cal = 1 - y_solv_cal  # 1 when ALL solvers fail (false solvability error if accepted)
     grid = np.linspace(0.05, 0.98, 187)
     out: dict[str, Any] = {}
     for alpha in alphas:
@@ -225,9 +225,9 @@ def calibrate_crc_thresholds(
             n_acc = int(np.sum(acc))
             if n_acc < 5:
                 continue
-            k_omisso = int(np.sum(y_omisso_cal[acc]))
+            k_intractable = int(np.sum(y_intractable_cal[acc]))
             # Finite-sample Conformal Risk Control bound: (sum losses + B) / (n + 1) <= alpha (B=1)
-            ucb = (k_omisso + 1.0) / (n_acc + 1.0)
+            ucb = (k_intractable + 1.0) / (n_acc + 1.0)
             if ucb <= alpha:
                 chosen_tau = float(tau)
                 best_cov = float(n_acc / len(p_solv_cal))
@@ -236,7 +236,7 @@ def calibrate_crc_thresholds(
         out[f"alpha_{alpha:.2f}"] = {
             "tau_solv": round(chosen_tau, 4),
             "cal_coverage_pct": round(100.0 * np.mean(acc), 1),
-            "cal_omisso_rate_accepted_pct": round(100.0 * np.mean(y_omisso_cal[acc]), 1) if np.any(acc) else 0.0,
+            "cal_intractable_rate_accepted_pct": round(100.0 * np.mean(y_intractable_cal[acc]), 1) if np.any(acc) else 0.0,
             "cal_selected_success_pct": round(100.0 * np.mean(chosen_succ_cal[acc]), 1) if np.any(acc) else 0.0,
         }
     return out
@@ -290,14 +290,14 @@ def eval_cohort(
             "time_median_ms": round(float(np.nanmedian(T_mat[:, j])), 1),
         }
 
-    # Oracle (VBS) & All-Fail ("Casos Omissos")
+    # Oracle (VBS) & All-Fail ("Intractable Cases")
     y_vbs = (np.max(Y_mat, axis=1) > 0).astype(int)
-    y_omisso = 1 - y_vbs
+    y_intractable = 1 - y_vbs
     y_all_pass = (np.min(Y_mat, axis=1) > 0).astype(int)
     res["vbs_oracle_pct"] = round(100.0 * np.mean(y_vbs), 1)
     res["all_pass_pct"] = round(100.0 * np.mean(y_all_pass), 1)
-    res["all_fail_omisso_pct"] = round(100.0 * np.mean(y_omisso), 1)
-    res["all_fail_omisso_n"] = int(np.sum(y_omisso))
+    res["all_fail_intractable_pct"] = round(100.0 * np.mean(y_intractable), 1)
+    res["all_fail_intractable_n"] = int(np.sum(y_intractable))
 
     # Best Single Solver (SBS) in this cohort by success rate
     sbs_idx = int(np.argmax(np.mean(Y_mat, axis=0)))
@@ -342,17 +342,17 @@ def eval_cohort(
             ),
         }
 
-    # Caso Omisso (Abstention) metrics
-    omisso_score = 1.0 - p_solv
-    if len(np.unique(y_omisso)) == 2:
-        auroc = float(roc_auc_score(y_omisso, omisso_score))
-        auprc = float(average_precision_score(y_omisso, omisso_score))
+    # Intractable-Case (Abstention) metrics
+    intractable_score = 1.0 - p_solv
+    if len(np.unique(y_intractable)) == 2:
+        auroc = float(roc_auc_score(y_intractable, intractable_score))
+        auprc = float(average_precision_score(y_intractable, intractable_score))
     else:
-        auroc, auprc = 0.5, float(np.mean(y_omisso))
-    res["omisso_detection"] = {
+        auroc, auprc = 0.5, float(np.mean(y_intractable))
+    res["intractable_detection"] = {
         "auroc": round(auroc, 4),
         "auprc": round(auprc, 4),
-        "baseline_omisso_rate_pct": round(100.0 * np.mean(y_omisso), 1),
+        "baseline_intractable_rate_pct": round(100.0 * np.mean(y_intractable), 1),
         "crc_operating_points": {},
     }
 
@@ -362,25 +362,25 @@ def eval_cohort(
         acc_mask = p_solv >= tau
         n_acc = int(np.sum(acc_mask))
         cov = 100.0 * n_acc / len(df)
-        res["omisso_detection"]["crc_operating_points"][a_key] = {
+        res["intractable_detection"]["crc_operating_points"][a_key] = {
             "tau_solv": tau,
             "coverage_pct": round(cov, 1),
             "abstained_pct": round(100.0 - cov, 1),
             "accepted_n": n_acc,
-            "accepted_omisso_leak_pct": round(100.0 * np.mean(y_omisso[acc_mask]), 1) if n_acc > 0 else None,
+            "accepted_intractable_leak_pct": round(100.0 * np.mean(y_intractable[acc_mask]), 1) if n_acc > 0 else None,
             "accepted_routed_success_pct": round(100.0 * np.mean(y_rt_l2[acc_mask]), 1) if n_acc > 0 else None,
-            "abstained_true_omisso_precision_pct": round(100.0 * np.mean(y_omisso[~acc_mask]), 1) if n_acc < len(df) else None,
+            "abstained_true_intractable_precision_pct": round(100.0 * np.mean(y_intractable[~acc_mask]), 1) if n_acc < len(df) else None,
         }
 
     # Risk-Coverage curve points for figure plotting
     order = np.argsort(-p_solv)
-    rc_cov, rc_succ, rc_omisso_leak = [], [], []
+    rc_cov, rc_succ, rc_intractable_leak = [], [], []
     for k in range(max(5, int(0.2 * len(df))), len(df) + 1):
         sub = order[:k]
         rc_cov.append(round(100.0 * k / len(df), 1))
         rc_succ.append(round(100.0 * float(np.mean(y_rt_l2[sub])), 2))
-        rc_omisso_leak.append(round(100.0 * float(np.mean(y_omisso[sub])), 2))
-    res["risk_coverage_curve"] = {"coverage_pct": rc_cov, "accepted_success_pct": rc_succ, "accepted_omisso_leak_pct": rc_omisso_leak}
+        rc_intractable_leak.append(round(100.0 * float(np.mean(y_intractable[sub])), 2))
+    res["risk_coverage_curve"] = {"coverage_pct": rc_cov, "accepted_success_pct": rc_succ, "accepted_intractable_leak_pct": rc_intractable_leak}
     return res
 
 
@@ -457,7 +457,7 @@ def plot_v7_figure(summary: dict[str, Any], out_png: Path) -> None:
     ax.legend(loc="lower right", frameon=True, fontsize=8)
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel B: Blind Risk-Coverage Curve (Conformal Abstention on Casos Omissos)
+    # Panel B: Blind Risk-Coverage Curve (Conformal Abstention on Intractable Cases)
     ax = axes[0, 1]
     for mode, col, ls in [("V7-Pre", "#2980b9", "--"), ("V7-Online", "#16a085", "-")]:
         rc_pb = pb_top1[mode]["risk_coverage_curve"]
@@ -467,7 +467,7 @@ def plot_v7_figure(summary: dict[str, Any], out_png: Path) -> None:
     ax.axhline(pb_top1["V7-Pre"]["solvers"]["v4_s1"]["success_pct"], color="#7f8c8d", ls=":", lw=1.2, label="PoseBusters SBS (77.5%)")
     ax.set_xlabel("Coverage (% Accepted Complexes after Abstention)")
     ax.set_ylabel("Selective Top-1 <= 2.0 A (%)")
-    ax.set_title("B. Selective Risk-Coverage (Rejecting Predicted 'Casos Omissos')", fontweight="bold")
+    ax.set_title("B. Selective Risk-Coverage (Rejecting Predicted 'Intractable Cases')", fontweight="bold")
     ax.set_xlim(20, 102)
     ax.set_ylim(15, 100)
     ax.grid(alpha=0.25)
@@ -504,7 +504,7 @@ def plot_v7_figure(summary: dict[str, Any], out_png: Path) -> None:
     ax.legend(loc="upper right", fontsize=8)
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel D: Top Interpretable Feature Importances / Weights for Solvability ("Caso Omisso")
+    # Panel D: Top Interpretable Feature Importances / Weights for Solvability ("Intractable-Case")
     ax = axes[1, 1]
     imp_pre = summary["models"]["top1_2A"]["V7-Pre"]["top_features"]["solv_direct"][:8]
     imp_onl = summary["models"]["top1_2A"]["V7-Online"]["top_features"]["solv_direct"][:8]
@@ -518,14 +518,14 @@ def plot_v7_figure(summary: dict[str, Any], out_png: Path) -> None:
     ax.set_yticklabels(f_names, fontsize=8.5)
     for i, v in enumerate(f_vals):
         if is_signed:
-            sign_txt = "(+Solvable)" if v >= 0 else "(-Caso Omisso)"
+            sign_txt = "(+Solvable)" if v >= 0 else "(-Intractable-Case)"
             lbl_txt = f"{v:+.3f} {sign_txt}"
         else:
             lbl_txt = f"{v:.4f}"
         ax.text(abs(v) + 0.002, i, lbl_txt, va="center", fontsize=7.5)
     ax.set_xlabel("|Model Weight / Importance| on Train-Pre2020 (N=158)")
     ax.set_title(
-        f"D. Key Pocket/Ligand/Stage-1 Drivers of Solvability\n(V7-Online PoseBusters Omisso AUROC={pb_top1['V7-Online']['omisso_detection']['auroc']:.3f} vs V7-Pre={pb_top1['V7-Pre']['omisso_detection']['auroc']:.3f})",
+        f"D. Key Pocket/Ligand/Stage-1 Drivers of Solvability\n(V7-Online PoseBusters Intractable AUROC={pb_top1['V7-Online']['intractable_detection']['auroc']:.3f} vs V7-Pre={pb_top1['V7-Pre']['intractable_detection']['auroc']:.3f})",
         fontweight="bold",
     )
     ax.set_xlim(0, max(abs(v) for v in f_vals) * 1.45 if f_vals else 1.0)
@@ -538,7 +538,7 @@ def plot_v7_figure(summary: dict[str, Any], out_png: Path) -> None:
 
 def write_markdown_report(summary: dict[str, Any], out_md: Path) -> None:
     lines = [
-        "# Vina-KB V7: Instance-Specific Algorithm Selection + Explicit Conformal Abstention ('Casos Omissos')",
+        "# Vina-KB V7: Instance-Specific Algorithm Selection + Explicit Conformal Abstention ('Intractable Cases')",
         "",
         "## 1. Zero-Leakage Protocol",
         f"- **Training (`Train-Pre2020`, `N = {summary['cohorts']['train_pre2020']['n']}`):** 5-fold UniProt-grouped `StratifiedGroupKFold` selected model families without touching any calibration or blind test set, then refit on all `N = 158` complexes.",
@@ -554,13 +554,13 @@ def write_markdown_report(summary: dict[str, Any], out_md: Path) -> None:
             m = summary["models"][tgt][mode]
             cv = m["cv_results"][m["selected_family"]]
             lines.append(
-                f"| `{tgt}` | `{mode}` | `{m['selected_family']}` | {cv['oof_routed_l0_pct']:.2f}% | {cv['oof_routed_l2_pct']:.2f}% | {cv['oof_mean_brier']:.4f} | {cv['oof_omisso_auroc']:.4f} | {cv['oof_omisso_auprc']:.4f} |"
+                f"| `{tgt}` | `{mode}` | `{m['selected_family']}` | {cv['oof_routed_l0_pct']:.2f}% | {cv['oof_routed_l2_pct']:.2f}% | {cv['oof_mean_brier']:.4f} | {cv['oof_intractable_auroc']:.4f} | {cv['oof_intractable_auprc']:.4f} |"
             )
 
     lines.extend([
         "",
         "## 3. Blind Evaluation Summary (Top-1 <= 2.0 A & PB-Valid <= 2.0 A)",
-        "| Cohort (N) | Target | SBS (Best Single) | V0 (Vanilla) | V7-Pre (Acc / Tradeoff) | V7-Online (Acc / Tradeoff) | Oracle (VBS) | All-Fail (Omisso) | V7-Online vs SBS McNemar p | V7-Online Omisso AUROC / AUPRC |",
+        "| Cohort (N) | Target | SBS (Best Single) | V0 (Vanilla) | V7-Pre (Acc / Tradeoff) | V7-Online (Acc / Tradeoff) | Oracle (VBS) | All-Fail (Intractable) | V7-Online vs SBS McNemar p | V7-Online Intractable AUROC / AUPRC |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ])
     for cname, label in [("posebusters", "PoseBusters (227)"), ("bank1", "Bank 1 (30)"), ("bank2_40", "Bank 2-40 Apo/Holo (40)")]:
@@ -576,23 +576,23 @@ def write_markdown_report(summary: dict[str, Any], out_md: Path) -> None:
             onl_a = onl["routed_acc"][metric_k]
             onl_v = onl["routed_tradeoff"][metric_k]
             mc = onl["routed_tradeoff"]["vs_sbs"]
-            om = onl["omisso_detection"]
+            om = onl["intractable_detection"]
             lines.append(
-                f"| {label} | `{tgt}` | `{sbs_n}` ({sbs_v:.1f}%) | {v0_v:.1f}% | {pre_a:.1f}% / {pre_v:.1f}% | **{onl_a:.1f}% / {onl_v:.1f}%** | {pre['vbs_oracle_pct']:.1f}% | {pre['all_fail_omisso_pct']:.1f}% ({pre['all_fail_omisso_n']}) | +{mc['improved']}/-{mc['regressed']} (p={mc['p_value']:.4f}) | **{om['auroc']:.3f}** / {om['auprc']:.3f} |"
+                f"| {label} | `{tgt}` | `{sbs_n}` ({sbs_v:.1f}%) | {v0_v:.1f}% | {pre_a:.1f}% / {pre_v:.1f}% | **{onl_a:.1f}% / {onl_v:.1f}%** | {pre['vbs_oracle_pct']:.1f}% | {pre['all_fail_intractable_pct']:.1f}% ({pre['all_fail_intractable_n']}) | +{mc['improved']}/-{mc['regressed']} (p={mc['p_value']:.4f}) | **{om['auroc']:.3f}** / {om['auprc']:.3f} |"
             )
 
     lines.extend([
         "",
-        "## 4. Conformal Abstention ('Casos Omissos') on Blind PoseBusters (N = 227) & Bank 2-40 (N = 40)",
+        "## 4. Conformal Abstention ('Intractable Cases') on Blind PoseBusters (N = 227) & Bank 2-40 (N = 40)",
         "| Cohort | Mode | Alpha | Cal Tau (`p_solv >= tau`) | Coverage (%) | Abstained (%) | Accepted All-Fail Leak (%) | Accepted Routed Success (%) | Abstained True All-Fail Precision (%) |",
         "|---|---|---|---|---|---|---|---|---|",
     ])
     for cname, label in [("posebusters", "PoseBusters (227)"), ("bank2_40", "Bank 2-40 (40)")]:
         for mode in ("V7-Pre", "V7-Online"):
-            om = summary["cohorts"][cname]["top1_2A"][mode]["omisso_detection"]
+            om = summary["cohorts"][cname]["top1_2A"][mode]["intractable_detection"]
             for ak, vals in om["crc_operating_points"].items():
                 lines.append(
-                    f"| {label} | `{mode}` | {ak} | {vals['tau_solv']:.3f} | {vals['coverage_pct']:.1f}% | {vals['abstained_pct']:.1f}% | {vals['accepted_omisso_leak_pct']} | {vals['accepted_routed_success_pct']} | {vals['abstained_true_omisso_precision_pct']} |"
+                    f"| {label} | `{mode}` | {ak} | {vals['tau_solv']:.3f} | {vals['coverage_pct']:.1f}% | {vals['abstained_pct']:.1f}% | {vals['accepted_intractable_leak_pct']} | {vals['accepted_routed_success_pct']} | {vals['abstained_true_intractable_precision_pct']} |"
                 )
 
     lines.extend([

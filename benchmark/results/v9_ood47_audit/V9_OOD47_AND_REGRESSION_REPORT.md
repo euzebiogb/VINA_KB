@@ -20,14 +20,14 @@
 - **`PoseBusters (N = 227)` Cego ([`pb227_v9_regression.json`](./pb227_v9_regression.json)):**
   - **Top-1 ≤ 2.0 Å (`V4-S1 + V8a`, `v22_weights.txt`):** **78.0%** (vs `77.5%` V4/V8)
   - **PB-Valid:** **98.7%** | **PB-Valid & ≤ 2.0 Å:** **77.1%** (vs `76.7%`) | **Mediana RMSD:** **0.834 Å**
-  - **`V7-Online` Caso Omisso AUROC:** **0.853** (`alpha=0.15` → `96.3%` de acerto nos aceitos, `0.0%` de vazamento)
+  - **`V7-Online` Intractable-Case AUROC:** **0.853** (`alpha=0.15` → `96.3%` de acerto nos aceitos, `0.0%` de vazamento)
 
 ---
 
 ## 3. Auditoria Cega `OOD-47` (`--mode auto`, SMILES Canônicos 2D)
 
 ### Tabela Sumária Antes vs V9.1 (todos os 47 complexos)
-| Coorte | N | Antes `V0` ≤2Å | Antes `VKB best` ≤2Å | **V9.1 `auto` ≤2Å** | **V9.1 PB-Valid** | **V9.1 PB-Valid & ≤2Å** | Med. RMSD Antes (`VKB`) → **V9.1** | Sinalizados (`Omisso`/`Macro OOD`) | Aceitos `HIGH_CONF` (Acc%) |
+| Coorte | N | Antes `V0` ≤2Å | Antes `VKB best` ≤2Å | **V9.1 `auto` ≤2Å** | **V9.1 PB-Valid** | **V9.1 PB-Valid & ≤2Å** | Med. RMSD Antes (`VKB`) → **V9.1** | Sinalizados (`Intractable`/`Macro OOD`) | Aceitos `HIGH_CONF` (Acc%) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `ECA_7` | 7 | 0.0% | 0.0% | **85.7% (6/7)** | 100.0% | **85.7%** | 7.916 → **1.017 Å** | 1 | 1 (100.0%) |
 | `Metals_10` | 10 | 40.0% | 40.0% | **60.0% (6/10)** | 100.0% | **60.0%** | 3.256 → **1.586 Å** | 5 | 5 (60.0%) |
@@ -38,5 +38,5 @@
 
 ### Principais Achados na Reauditoria V9.1
 - **Salto na ECA Humana (`0.0% → 85.7%`):** Com os rotâmeros explícitos *cis*/*trans* de amida de prolina, `1UZE_enalaprilat` caiu de `8.238 Å` para **`0.867 Å`** e `9QAN_ramiprilat` caiu de `7.916 Å` para **`0.958 Å`**, somando-se a `1O86` (`1.017 Å`), `1UZF` (`1.663 Å`), `4C2P` (`1.093 Å`) e `9SS9` (`0.869 Å`). Apenas `7Z70_fosinoprilat` (`10.705 Å`) permaneceu sem solução.
-- **Restauração da Detecção de `Casos Omissos` em Ácidos Nucleicos:** Após a exportação correta do `RobustScaler` em `V7-Pre`, `DNA_10` passou de `0/10` para **`6/10`** casos difíceis sinalizados como `WARNING_CASO_OMISSO` (ex.: `8BNA` `12.098 Å`, `121D` `6.013 Å`, `1D64` `6.963 Å`, `2DND` `12.491 Å`) e `RNA_10` passou para **`2/10`** (`1J7T`, `2GDI`).
+- **Restauração da Detecção de `Intractable Cases` em Ácidos Nucleicos:** Após a exportação correta do `RobustScaler` em `V7-Pre`, `DNA_10` passou de `0/10` para **`6/10`** casos difíceis sinalizados como `WARNING_INTRACTABLE` (ex.: `8BNA` `12.098 Å`, `121D` `6.013 Å`, `1D64` `6.963 Å`, `2DND` `12.491 Å`) e `RNA_10` passou para **`2/10`** (`1J7T`, `2GDI`).
 - **Fronteiras em aberto:** `4EXS` (NDM-1 `2xZn`, `4.822 Å`), `1PHG` (P450 Heme `Fe`, `4.484 Å`), sulcos menores de DNA longos sem águas explícitas e macrociclos `>= 19m` (corretamente bloqueados por `WARNING_MACROCYCLE_OOD`).

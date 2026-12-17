@@ -180,16 +180,16 @@
             "oof_routed_l0_pct": 47.78,
             "oof_routed_l2_pct": 47.78,
             "oof_mean_brier": 0.2054,
-            "oof_omisso_auroc": 0.8075,
-            "oof_omisso_auprc": 0.7879,
+            "oof_intractable_auroc": 0.8075,
+            "oof_intractable_auprc": 0.7879,
             "composite_cv_score": 0.56809
           },
           "ShallowRF": {
             "oof_routed_l0_pct": 46.67,
             "oof_routed_l2_pct": 46.67,
             "oof_mean_brier": 0.1925,
-            "oof_omisso_auroc": 0.8054,
-            "oof_omisso_auprc": 0.7808,
+            "oof_intractable_auroc": 0.8054,
+            "oof_intractable_auprc": 0.7808,
             "composite_cv_score": 0.55859
           }
         },
@@ -197,25 +197,25 @@
           "alpha_0.10": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.15": {
             "tau_solv": 0.68,
             "cal_coverage_pct": 33.9,
-            "cal_omisso_rate_accepted_pct": 10.0,
+            "cal_intractable_rate_accepted_pct": 10.0,
             "cal_selected_success_pct": 70.0
           },
           "alpha_0.20": {
             "tau_solv": 0.64,
             "cal_coverage_pct": 37.3,
-            "cal_omisso_rate_accepted_pct": 13.6,
+            "cal_intractable_rate_accepted_pct": 13.6,
             "cal_selected_success_pct": 68.2
           },
           "alpha_0.25": {
             "tau_solv": 0.46,
             "cal_coverage_pct": 45.8,
-            "cal_omisso_rate_accepted_pct": 22.2,
+            "cal_intractable_rate_accepted_pct": 22.2,
             "cal_selected_success_pct": 55.6
           }
         },
@@ -433,16 +433,16 @@
             "oof_routed_l0_pct": 46.11,
             "oof_routed_l2_pct": 47.22,
             "oof_mean_brier": 0.1852,
-            "oof_omisso_auroc": 0.8269,
-            "oof_omisso_auprc": 0.8083,
+            "oof_intractable_auroc": 0.8269,
+            "oof_intractable_auprc": 0.8083,
             "composite_cv_score": 0.56292
           },
           "ShallowRF": {
             "oof_routed_l0_pct": 49.44,
             "oof_routed_l2_pct": 48.89,
             "oof_mean_brier": 0.1675,
-            "oof_omisso_auroc": 0.8589,
-            "oof_omisso_auprc": 0.8342,
+            "oof_intractable_auroc": 0.8589,
+            "oof_intractable_auprc": 0.8342,
             "composite_cv_score": 0.59537
           }
         },
@@ -450,25 +450,25 @@
           "alpha_0.10": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.15": {
             "tau_solv": 0.65,
             "cal_coverage_pct": 23.7,
-            "cal_omisso_rate_accepted_pct": 7.1,
+            "cal_intractable_rate_accepted_pct": 7.1,
             "cal_selected_success_pct": 92.9
           },
           "alpha_0.20": {
             "tau_solv": 0.64,
             "cal_coverage_pct": 27.1,
-            "cal_omisso_rate_accepted_pct": 12.5,
+            "cal_intractable_rate_accepted_pct": 12.5,
             "cal_selected_success_pct": 87.5
           },
           "alpha_0.25": {
             "tau_solv": 0.47,
             "cal_coverage_pct": 47.5,
-            "cal_omisso_rate_accepted_pct": 21.4,
+            "cal_intractable_rate_accepted_pct": 21.4,
             "cal_selected_success_pct": 67.9
           }
         },
@@ -688,16 +688,16 @@
             "oof_routed_l0_pct": 44.44,
             "oof_routed_l2_pct": 44.44,
             "oof_mean_brier": 0.2184,
-            "oof_omisso_auroc": 0.7848,
-            "oof_omisso_auprc": 0.7833,
+            "oof_intractable_auroc": 0.7848,
+            "oof_intractable_auprc": 0.7833,
             "composite_cv_score": 0.52942
           },
           "ShallowRF": {
             "oof_routed_l0_pct": 45.0,
             "oof_routed_l2_pct": 43.89,
             "oof_mean_brier": 0.1995,
-            "oof_omisso_auroc": 0.7982,
-            "oof_omisso_auprc": 0.7752,
+            "oof_intractable_auroc": 0.7982,
+            "oof_intractable_auprc": 0.7752,
             "composite_cv_score": 0.53425
           }
         },
@@ -705,25 +705,25 @@
           "alpha_0.10": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.15": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.20": {
             "tau_solv": 0.7,
             "cal_coverage_pct": 15.3,
-            "cal_omisso_rate_accepted_pct": 11.1,
+            "cal_intractable_rate_accepted_pct": 11.1,
             "cal_selected_success_pct": 77.8
           },
           "alpha_0.25": {
             "tau_solv": 0.65,
             "cal_coverage_pct": 18.6,
-            "cal_omisso_rate_accepted_pct": 18.2,
+            "cal_intractable_rate_accepted_pct": 18.2,
             "cal_selected_success_pct": 72.7
           }
         },
@@ -941,16 +941,16 @@
             "oof_routed_l0_pct": 44.44,
             "oof_routed_l2_pct": 44.44,
             "oof_mean_brier": 0.1898,
-            "oof_omisso_auroc": 0.8348,
-            "oof_omisso_auprc": 0.8269,
+            "oof_intractable_auroc": 0.8348,
+            "oof_intractable_auprc": 0.8269,
             "composite_cv_score": 0.5412
           },
           "ShallowRF": {
             "oof_routed_l0_pct": 45.0,
             "oof_routed_l2_pct": 45.56,
             "oof_mean_brier": 0.1783,
-            "oof_omisso_auroc": 0.8435,
-            "oof_omisso_auprc": 0.8291,
+            "oof_intractable_auroc": 0.8435,
+            "oof_intractable_auprc": 0.8291,
             "composite_cv_score": 0.55256
           }
         },
@@ -958,25 +958,25 @@
           "alpha_0.10": {
             "tau_solv": 0.99,
             "cal_coverage_pct": 0.0,
-            "cal_omisso_rate_accepted_pct": 0.0,
+            "cal_intractable_rate_accepted_pct": 0.0,
             "cal_selected_success_pct": 0.0
           },
           "alpha_0.15": {
             "tau_solv": 0.65,
             "cal_coverage_pct": 22.0,
-            "cal_omisso_rate_accepted_pct": 7.7,
+            "cal_intractable_rate_accepted_pct": 7.7,
             "cal_selected_success_pct": 76.9
           },
           "alpha_0.20": {
             "tau_solv": 0.61,
             "cal_coverage_pct": 25.4,
-            "cal_omisso_rate_accepted_pct": 13.3,
+            "cal_intractable_rate_accepted_pct": 13.3,
             "cal_selected_success_pct": 73.3
           },
           "alpha_0.25": {
             "tau_solv": 0.6,
             "cal_coverage_pct": 27.1,
-            "cal_omisso_rate_accepted_pct": 18.8,
+            "cal_intractable_rate_accepted_pct": 18.8,
             "cal_selected_success_pct": 68.8
           }
         },
@@ -1275,8 +1275,8 @@
           },
           "vbs_oracle_pct": 56.7,
           "all_pass_pct": 40.0,
-          "all_fail_omisso_pct": 43.3,
-          "all_fail_omisso_n": 13,
+          "all_fail_intractable_pct": 43.3,
+          "all_fail_intractable_n": 13,
           "sbs_name": "v4b",
           "routed_acc": {
             "success_pct": 46.7,
@@ -1346,46 +1346,46 @@
             },
             "oracle_gap_closed_pct": -200.0
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.8371,
             "auprc": 0.8272,
-            "baseline_omisso_rate_pct": 43.3,
+            "baseline_intractable_rate_pct": 43.3,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 43.3
+                "abstained_true_intractable_precision_pct": 43.3
               },
               "alpha_0.15": {
                 "tau_solv": 0.68,
                 "coverage_pct": 36.7,
                 "abstained_pct": 63.3,
                 "accepted_n": 11,
-                "accepted_omisso_leak_pct": 9.1,
+                "accepted_intractable_leak_pct": 9.1,
                 "accepted_routed_success_pct": 72.7,
-                "abstained_true_omisso_precision_pct": 63.2
+                "abstained_true_intractable_precision_pct": 63.2
               },
               "alpha_0.20": {
                 "tau_solv": 0.64,
                 "coverage_pct": 43.3,
                 "abstained_pct": 56.7,
                 "accepted_n": 13,
-                "accepted_omisso_leak_pct": 15.4,
+                "accepted_intractable_leak_pct": 15.4,
                 "accepted_routed_success_pct": 69.2,
-                "abstained_true_omisso_precision_pct": 64.7
+                "abstained_true_intractable_precision_pct": 64.7
               },
               "alpha_0.25": {
                 "tau_solv": 0.46,
                 "coverage_pct": 53.3,
                 "abstained_pct": 46.7,
                 "accepted_n": 16,
-                "accepted_omisso_leak_pct": 18.8,
+                "accepted_intractable_leak_pct": 18.8,
                 "accepted_routed_success_pct": 68.8,
-                "abstained_true_omisso_precision_pct": 71.4
+                "abstained_true_intractable_precision_pct": 71.4
               }
             }
           },
@@ -1444,7 +1444,7 @@
               48.28,
               46.67
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               16.67,
               14.29,
               12.5,
@@ -1549,8 +1549,8 @@
           },
           "vbs_oracle_pct": 56.7,
           "all_pass_pct": 40.0,
-          "all_fail_omisso_pct": 43.3,
-          "all_fail_omisso_n": 13,
+          "all_fail_intractable_pct": 43.3,
+          "all_fail_intractable_n": 13,
           "sbs_name": "v4b",
           "routed_acc": {
             "success_pct": 46.7,
@@ -1620,46 +1620,46 @@
             },
             "oracle_gap_closed_pct": -200.0
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.8416,
             "auprc": 0.823,
-            "baseline_omisso_rate_pct": 43.3,
+            "baseline_intractable_rate_pct": 43.3,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 43.3
+                "abstained_true_intractable_precision_pct": 43.3
               },
               "alpha_0.15": {
                 "tau_solv": 0.65,
                 "coverage_pct": 30.0,
                 "abstained_pct": 70.0,
                 "accepted_n": 9,
-                "accepted_omisso_leak_pct": 11.1,
+                "accepted_intractable_leak_pct": 11.1,
                 "accepted_routed_success_pct": 77.8,
-                "abstained_true_omisso_precision_pct": 57.1
+                "abstained_true_intractable_precision_pct": 57.1
               },
               "alpha_0.20": {
                 "tau_solv": 0.64,
                 "coverage_pct": 30.0,
                 "abstained_pct": 70.0,
                 "accepted_n": 9,
-                "accepted_omisso_leak_pct": 11.1,
+                "accepted_intractable_leak_pct": 11.1,
                 "accepted_routed_success_pct": 77.8,
-                "abstained_true_omisso_precision_pct": 57.1
+                "abstained_true_intractable_precision_pct": 57.1
               },
               "alpha_0.25": {
                 "tau_solv": 0.47,
                 "coverage_pct": 50.0,
                 "abstained_pct": 50.0,
                 "accepted_n": 15,
-                "accepted_omisso_leak_pct": 13.3,
+                "accepted_intractable_leak_pct": 13.3,
                 "accepted_routed_success_pct": 80.0,
-                "abstained_true_omisso_precision_pct": 73.3
+                "abstained_true_intractable_precision_pct": 73.3
               }
             }
           },
@@ -1718,7 +1718,7 @@
               48.28,
               46.67
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               0.0,
               0.0,
               12.5,
@@ -1825,8 +1825,8 @@
           },
           "vbs_oracle_pct": 56.7,
           "all_pass_pct": 40.0,
-          "all_fail_omisso_pct": 43.3,
-          "all_fail_omisso_n": 13,
+          "all_fail_intractable_pct": 43.3,
+          "all_fail_intractable_n": 13,
           "sbs_name": "v4b",
           "routed_acc": {
             "success_pct": 46.7,
@@ -1896,46 +1896,46 @@
             },
             "oracle_gap_closed_pct": -200.0
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.7466,
             "auprc": 0.7555,
-            "baseline_omisso_rate_pct": 43.3,
+            "baseline_intractable_rate_pct": 43.3,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 43.3
+                "abstained_true_intractable_precision_pct": 43.3
               },
               "alpha_0.15": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 43.3
+                "abstained_true_intractable_precision_pct": 43.3
               },
               "alpha_0.20": {
                 "tau_solv": 0.7,
                 "coverage_pct": 23.3,
                 "abstained_pct": 76.7,
                 "accepted_n": 7,
-                "accepted_omisso_leak_pct": 14.3,
+                "accepted_intractable_leak_pct": 14.3,
                 "accepted_routed_success_pct": 71.4,
-                "abstained_true_omisso_precision_pct": 52.2
+                "abstained_true_intractable_precision_pct": 52.2
               },
               "alpha_0.25": {
                 "tau_solv": 0.65,
                 "coverage_pct": 30.0,
                 "abstained_pct": 70.0,
                 "accepted_n": 9,
-                "accepted_omisso_leak_pct": 22.2,
+                "accepted_intractable_leak_pct": 22.2,
                 "accepted_routed_success_pct": 66.7,
-                "abstained_true_omisso_precision_pct": 52.4
+                "abstained_true_intractable_precision_pct": 52.4
               }
             }
           },
@@ -1994,7 +1994,7 @@
               48.28,
               46.67
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               16.67,
               14.29,
               12.5,
@@ -2099,8 +2099,8 @@
           },
           "vbs_oracle_pct": 56.7,
           "all_pass_pct": 40.0,
-          "all_fail_omisso_pct": 43.3,
-          "all_fail_omisso_n": 13,
+          "all_fail_intractable_pct": 43.3,
+          "all_fail_intractable_n": 13,
           "sbs_name": "v4b",
           "routed_acc": {
             "success_pct": 46.7,
@@ -2170,46 +2170,46 @@
             },
             "oracle_gap_closed_pct": -100.0
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.8507,
             "auprc": 0.8384,
-            "baseline_omisso_rate_pct": 43.3,
+            "baseline_intractable_rate_pct": 43.3,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 43.3
+                "abstained_true_intractable_precision_pct": 43.3
               },
               "alpha_0.15": {
                 "tau_solv": 0.65,
                 "coverage_pct": 30.0,
                 "abstained_pct": 70.0,
                 "accepted_n": 9,
-                "accepted_omisso_leak_pct": 11.1,
+                "accepted_intractable_leak_pct": 11.1,
                 "accepted_routed_success_pct": 77.8,
-                "abstained_true_omisso_precision_pct": 57.1
+                "abstained_true_intractable_precision_pct": 57.1
               },
               "alpha_0.20": {
                 "tau_solv": 0.61,
                 "coverage_pct": 30.0,
                 "abstained_pct": 70.0,
                 "accepted_n": 9,
-                "accepted_omisso_leak_pct": 11.1,
+                "accepted_intractable_leak_pct": 11.1,
                 "accepted_routed_success_pct": 77.8,
-                "abstained_true_omisso_precision_pct": 57.1
+                "abstained_true_intractable_precision_pct": 57.1
               },
               "alpha_0.25": {
                 "tau_solv": 0.6,
                 "coverage_pct": 33.3,
                 "abstained_pct": 66.7,
                 "accepted_n": 10,
-                "accepted_omisso_leak_pct": 10.0,
+                "accepted_intractable_leak_pct": 10.0,
                 "accepted_routed_success_pct": 80.0,
-                "abstained_true_omisso_precision_pct": 60.0
+                "abstained_true_intractable_precision_pct": 60.0
               }
             }
           },
@@ -2268,7 +2268,7 @@
               51.72,
               50.0
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               0.0,
               0.0,
               12.5,
@@ -2378,8 +2378,8 @@
           },
           "vbs_oracle_pct": 85.5,
           "all_pass_pct": 66.1,
-          "all_fail_omisso_pct": 14.5,
-          "all_fail_omisso_n": 33,
+          "all_fail_intractable_pct": 14.5,
+          "all_fail_intractable_n": 33,
           "sbs_name": "v4_s1",
           "routed_acc": {
             "success_pct": 76.7,
@@ -2449,46 +2449,46 @@
             },
             "oracle_gap_closed_pct": -16.7
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.7505,
             "auprc": 0.374,
-            "baseline_omisso_rate_pct": 14.5,
+            "baseline_intractable_rate_pct": 14.5,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 1.8,
                 "abstained_pct": 98.2,
                 "accepted_n": 4,
-                "accepted_omisso_leak_pct": 25.0,
+                "accepted_intractable_leak_pct": 25.0,
                 "accepted_routed_success_pct": 75.0,
-                "abstained_true_omisso_precision_pct": 14.3
+                "abstained_true_intractable_precision_pct": 14.3
               },
               "alpha_0.15": {
                 "tau_solv": 0.68,
                 "coverage_pct": 65.6,
                 "abstained_pct": 34.4,
                 "accepted_n": 149,
-                "accepted_omisso_leak_pct": 6.7,
+                "accepted_intractable_leak_pct": 6.7,
                 "accepted_routed_success_pct": 87.2,
-                "abstained_true_omisso_precision_pct": 29.5
+                "abstained_true_intractable_precision_pct": 29.5
               },
               "alpha_0.20": {
                 "tau_solv": 0.64,
                 "coverage_pct": 70.0,
                 "abstained_pct": 30.0,
                 "accepted_n": 159,
-                "accepted_omisso_leak_pct": 9.4,
+                "accepted_intractable_leak_pct": 9.4,
                 "accepted_routed_success_pct": 84.9,
-                "abstained_true_omisso_precision_pct": 26.5
+                "abstained_true_intractable_precision_pct": 26.5
               },
               "alpha_0.25": {
                 "tau_solv": 0.46,
                 "coverage_pct": 82.4,
                 "abstained_pct": 17.6,
                 "accepted_n": 187,
-                "accepted_omisso_leak_pct": 10.7,
+                "accepted_intractable_leak_pct": 10.7,
                 "accepted_routed_success_pct": 81.3,
-                "abstained_true_omisso_precision_pct": 32.5
+                "abstained_true_intractable_precision_pct": 32.5
               }
             }
           },
@@ -2863,7 +2863,7 @@
               76.55,
               76.21
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               4.44,
               4.35,
               4.26,
@@ -3126,8 +3126,8 @@
           },
           "vbs_oracle_pct": 85.5,
           "all_pass_pct": 66.1,
-          "all_fail_omisso_pct": 14.5,
-          "all_fail_omisso_n": 33,
+          "all_fail_intractable_pct": 14.5,
+          "all_fail_intractable_n": 33,
           "sbs_name": "v4_s1",
           "routed_acc": {
             "success_pct": 77.5,
@@ -3197,46 +3197,46 @@
             },
             "oracle_gap_closed_pct": 0.0
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.8525,
             "auprc": 0.4986,
-            "baseline_omisso_rate_pct": 14.5,
+            "baseline_intractable_rate_pct": 14.5,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 14.5
+                "abstained_true_intractable_precision_pct": 14.5
               },
               "alpha_0.15": {
                 "tau_solv": 0.65,
                 "coverage_pct": 48.0,
                 "abstained_pct": 52.0,
                 "accepted_n": 109,
-                "accepted_omisso_leak_pct": 0.0,
+                "accepted_intractable_leak_pct": 0.0,
                 "accepted_routed_success_pct": 96.3,
-                "abstained_true_omisso_precision_pct": 28.0
+                "abstained_true_intractable_precision_pct": 28.0
               },
               "alpha_0.20": {
                 "tau_solv": 0.64,
                 "coverage_pct": 50.2,
                 "abstained_pct": 49.8,
                 "accepted_n": 114,
-                "accepted_omisso_leak_pct": 0.9,
+                "accepted_intractable_leak_pct": 0.9,
                 "accepted_routed_success_pct": 95.6,
-                "abstained_true_omisso_precision_pct": 28.3
+                "abstained_true_intractable_precision_pct": 28.3
               },
               "alpha_0.25": {
                 "tau_solv": 0.47,
                 "coverage_pct": 77.1,
                 "abstained_pct": 22.9,
                 "accepted_n": 175,
-                "accepted_omisso_leak_pct": 7.4,
+                "accepted_intractable_leak_pct": 7.4,
                 "accepted_routed_success_pct": 85.7,
-                "abstained_true_omisso_precision_pct": 38.5
+                "abstained_true_intractable_precision_pct": 38.5
               }
             }
           },
@@ -3611,7 +3611,7 @@
               77.88,
               77.53
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               0.0,
               0.0,
               0.0,
@@ -3876,8 +3876,8 @@
           },
           "vbs_oracle_pct": 74.9,
           "all_pass_pct": 53.3,
-          "all_fail_omisso_pct": 25.1,
-          "all_fail_omisso_n": 57,
+          "all_fail_intractable_pct": 25.1,
+          "all_fail_intractable_n": 57,
           "sbs_name": "v4_s1",
           "routed_acc": {
             "success_pct": 67.4,
@@ -3947,46 +3947,46 @@
             },
             "oracle_gap_closed_pct": -28.6
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.7032,
             "auprc": 0.4656,
-            "baseline_omisso_rate_pct": 25.1,
+            "baseline_intractable_rate_pct": 25.1,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 25.1
+                "abstained_true_intractable_precision_pct": 25.1
               },
               "alpha_0.15": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 25.1
+                "abstained_true_intractable_precision_pct": 25.1
               },
               "alpha_0.20": {
                 "tau_solv": 0.7,
                 "coverage_pct": 33.9,
                 "abstained_pct": 66.1,
                 "accepted_n": 77,
-                "accepted_omisso_leak_pct": 13.0,
+                "accepted_intractable_leak_pct": 13.0,
                 "accepted_routed_success_pct": 81.8,
-                "abstained_true_omisso_precision_pct": 31.3
+                "abstained_true_intractable_precision_pct": 31.3
               },
               "alpha_0.25": {
                 "tau_solv": 0.65,
                 "coverage_pct": 48.0,
                 "abstained_pct": 52.0,
                 "accepted_n": 109,
-                "accepted_omisso_leak_pct": 12.8,
+                "accepted_intractable_leak_pct": 12.8,
                 "accepted_routed_success_pct": 79.8,
-                "abstained_true_omisso_precision_pct": 36.4
+                "abstained_true_intractable_precision_pct": 36.4
               }
             }
           },
@@ -4361,7 +4361,7 @@
               67.26,
               66.96
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               8.89,
               8.7,
               8.51,
@@ -4624,8 +4624,8 @@
           },
           "vbs_oracle_pct": 74.9,
           "all_pass_pct": 53.3,
-          "all_fail_omisso_pct": 25.1,
-          "all_fail_omisso_n": 57,
+          "all_fail_intractable_pct": 25.1,
+          "all_fail_intractable_n": 57,
           "sbs_name": "v4_s1",
           "routed_acc": {
             "success_pct": 65.2,
@@ -4695,46 +4695,46 @@
             },
             "oracle_gap_closed_pct": -21.4
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.749,
             "auprc": 0.4899,
-            "baseline_omisso_rate_pct": 25.1,
+            "baseline_intractable_rate_pct": 25.1,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 25.1
+                "abstained_true_intractable_precision_pct": 25.1
               },
               "alpha_0.15": {
                 "tau_solv": 0.65,
                 "coverage_pct": 41.4,
                 "abstained_pct": 58.6,
                 "accepted_n": 94,
-                "accepted_omisso_leak_pct": 9.6,
+                "accepted_intractable_leak_pct": 9.6,
                 "accepted_routed_success_pct": 83.0,
-                "abstained_true_omisso_precision_pct": 36.1
+                "abstained_true_intractable_precision_pct": 36.1
               },
               "alpha_0.20": {
                 "tau_solv": 0.61,
                 "coverage_pct": 49.8,
                 "abstained_pct": 50.2,
                 "accepted_n": 113,
-                "accepted_omisso_leak_pct": 12.4,
+                "accepted_intractable_leak_pct": 12.4,
                 "accepted_routed_success_pct": 81.4,
-                "abstained_true_omisso_precision_pct": 37.7
+                "abstained_true_intractable_precision_pct": 37.7
               },
               "alpha_0.25": {
                 "tau_solv": 0.6,
                 "coverage_pct": 52.9,
                 "abstained_pct": 47.1,
                 "accepted_n": 120,
-                "accepted_omisso_leak_pct": 13.3,
+                "accepted_intractable_leak_pct": 13.3,
                 "accepted_routed_success_pct": 80.0,
-                "abstained_true_omisso_precision_pct": 38.3
+                "abstained_true_intractable_precision_pct": 38.3
               }
             }
           },
@@ -5109,7 +5109,7 @@
               67.7,
               67.4
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               4.44,
               4.35,
               4.26,
@@ -5363,8 +5363,8 @@
           },
           "vbs_oracle_pct": 27.5,
           "all_pass_pct": 12.5,
-          "all_fail_omisso_pct": 72.5,
-          "all_fail_omisso_n": 29,
+          "all_fail_intractable_pct": 72.5,
+          "all_fail_intractable_n": 29,
           "sbs_name": "v4b",
           "routed_acc": {
             "success_pct": 20.0,
@@ -5432,46 +5432,46 @@
             },
             "oracle_gap_closed_pct": 0.0
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.6426,
             "auprc": 0.8512,
-            "baseline_omisso_rate_pct": 72.5,
+            "baseline_intractable_rate_pct": 72.5,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 25.0,
                 "abstained_pct": 75.0,
                 "accepted_n": 10,
-                "accepted_omisso_leak_pct": 70.0,
+                "accepted_intractable_leak_pct": 70.0,
                 "accepted_routed_success_pct": 30.0,
-                "abstained_true_omisso_precision_pct": 73.3
+                "abstained_true_intractable_precision_pct": 73.3
               },
               "alpha_0.15": {
                 "tau_solv": 0.68,
                 "coverage_pct": 90.0,
                 "abstained_pct": 10.0,
                 "accepted_n": 36,
-                "accepted_omisso_leak_pct": 69.4,
+                "accepted_intractable_leak_pct": 69.4,
                 "accepted_routed_success_pct": 22.2,
-                "abstained_true_omisso_precision_pct": 100.0
+                "abstained_true_intractable_precision_pct": 100.0
               },
               "alpha_0.20": {
                 "tau_solv": 0.64,
                 "coverage_pct": 90.0,
                 "abstained_pct": 10.0,
                 "accepted_n": 36,
-                "accepted_omisso_leak_pct": 69.4,
+                "accepted_intractable_leak_pct": 69.4,
                 "accepted_routed_success_pct": 22.2,
-                "abstained_true_omisso_precision_pct": 100.0
+                "abstained_true_intractable_precision_pct": 100.0
               },
               "alpha_0.25": {
                 "tau_solv": 0.46,
                 "coverage_pct": 97.5,
                 "abstained_pct": 2.5,
                 "accepted_n": 39,
-                "accepted_omisso_leak_pct": 71.8,
+                "accepted_intractable_leak_pct": 71.8,
                 "accepted_routed_success_pct": 20.5,
-                "abstained_true_omisso_precision_pct": 100.0
+                "abstained_true_intractable_precision_pct": 100.0
               }
             }
           },
@@ -5546,7 +5546,7 @@
               20.51,
               20.0
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               75.0,
               77.78,
               70.0,
@@ -5645,8 +5645,8 @@
           },
           "vbs_oracle_pct": 27.5,
           "all_pass_pct": 12.5,
-          "all_fail_omisso_pct": 72.5,
-          "all_fail_omisso_n": 29,
+          "all_fail_intractable_pct": 72.5,
+          "all_fail_intractable_n": 29,
           "sbs_name": "v4b",
           "routed_acc": {
             "success_pct": 20.0,
@@ -5714,46 +5714,46 @@
             },
             "oracle_gap_closed_pct": 0.0
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.6928,
             "auprc": 0.8742,
-            "baseline_omisso_rate_pct": 72.5,
+            "baseline_intractable_rate_pct": 72.5,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 72.5
+                "abstained_true_intractable_precision_pct": 72.5
               },
               "alpha_0.15": {
                 "tau_solv": 0.65,
                 "coverage_pct": 2.5,
                 "abstained_pct": 97.5,
                 "accepted_n": 1,
-                "accepted_omisso_leak_pct": 100.0,
+                "accepted_intractable_leak_pct": 100.0,
                 "accepted_routed_success_pct": 0.0,
-                "abstained_true_omisso_precision_pct": 71.8
+                "abstained_true_intractable_precision_pct": 71.8
               },
               "alpha_0.20": {
                 "tau_solv": 0.64,
                 "coverage_pct": 2.5,
                 "abstained_pct": 97.5,
                 "accepted_n": 1,
-                "accepted_omisso_leak_pct": 100.0,
+                "accepted_intractable_leak_pct": 100.0,
                 "accepted_routed_success_pct": 0.0,
-                "abstained_true_omisso_precision_pct": 71.8
+                "abstained_true_intractable_precision_pct": 71.8
               },
               "alpha_0.25": {
                 "tau_solv": 0.47,
                 "coverage_pct": 35.0,
                 "abstained_pct": 65.0,
                 "accepted_n": 14,
-                "accepted_omisso_leak_pct": 64.3,
+                "accepted_intractable_leak_pct": 64.3,
                 "accepted_routed_success_pct": 21.4,
-                "abstained_true_omisso_precision_pct": 76.9
+                "abstained_true_intractable_precision_pct": 76.9
               }
             }
           },
@@ -5828,7 +5828,7 @@
               20.51,
               20.0
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               37.5,
               44.44,
               50.0,
@@ -5929,8 +5929,8 @@
           },
           "vbs_oracle_pct": 25.0,
           "all_pass_pct": 10.0,
-          "all_fail_omisso_pct": 75.0,
-          "all_fail_omisso_n": 30,
+          "all_fail_intractable_pct": 75.0,
+          "all_fail_intractable_n": 30,
           "sbs_name": "v4b",
           "routed_acc": {
             "success_pct": 17.5,
@@ -5998,46 +5998,46 @@
             },
             "oracle_gap_closed_pct": 0.0
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.61,
             "auprc": 0.8392,
-            "baseline_omisso_rate_pct": 75.0,
+            "baseline_intractable_rate_pct": 75.0,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 75.0
+                "abstained_true_intractable_precision_pct": 75.0
               },
               "alpha_0.15": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 75.0
+                "abstained_true_intractable_precision_pct": 75.0
               },
               "alpha_0.20": {
                 "tau_solv": 0.7,
                 "coverage_pct": 10.0,
                 "abstained_pct": 90.0,
                 "accepted_n": 4,
-                "accepted_omisso_leak_pct": 100.0,
+                "accepted_intractable_leak_pct": 100.0,
                 "accepted_routed_success_pct": 0.0,
-                "abstained_true_omisso_precision_pct": 72.2
+                "abstained_true_intractable_precision_pct": 72.2
               },
               "alpha_0.25": {
                 "tau_solv": 0.65,
                 "coverage_pct": 25.0,
                 "abstained_pct": 75.0,
                 "accepted_n": 10,
-                "accepted_omisso_leak_pct": 70.0,
+                "accepted_intractable_leak_pct": 70.0,
                 "accepted_routed_success_pct": 10.0,
-                "abstained_true_omisso_precision_pct": 76.7
+                "abstained_true_intractable_precision_pct": 76.7
               }
             }
           },
@@ -6112,7 +6112,7 @@
               17.95,
               17.5
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               62.5,
               66.67,
               70.0,
@@ -6211,8 +6211,8 @@
           },
           "vbs_oracle_pct": 25.0,
           "all_pass_pct": 10.0,
-          "all_fail_omisso_pct": 75.0,
-          "all_fail_omisso_n": 30,
+          "all_fail_intractable_pct": 75.0,
+          "all_fail_intractable_n": 30,
           "sbs_name": "v4b",
           "routed_acc": {
             "success_pct": 17.5,
@@ -6280,46 +6280,46 @@
             },
             "oracle_gap_closed_pct": 0.0
           },
-          "omisso_detection": {
+          "intractable_detection": {
             "auroc": 0.6467,
             "auprc": 0.8733,
-            "baseline_omisso_rate_pct": 75.0,
+            "baseline_intractable_rate_pct": 75.0,
             "crc_operating_points": {
               "alpha_0.10": {
                 "tau_solv": 0.99,
                 "coverage_pct": 0.0,
                 "abstained_pct": 100.0,
                 "accepted_n": 0,
-                "accepted_omisso_leak_pct": null,
+                "accepted_intractable_leak_pct": null,
                 "accepted_routed_success_pct": null,
-                "abstained_true_omisso_precision_pct": 75.0
+                "abstained_true_intractable_precision_pct": 75.0
               },
               "alpha_0.15": {
                 "tau_solv": 0.65,
                 "coverage_pct": 2.5,
                 "abstained_pct": 97.5,
                 "accepted_n": 1,
-                "accepted_omisso_leak_pct": 100.0,
+                "accepted_intractable_leak_pct": 100.0,
                 "accepted_routed_success_pct": 0.0,
-                "abstained_true_omisso_precision_pct": 74.4
+                "abstained_true_intractable_precision_pct": 74.4
               },
               "alpha_0.20": {
                 "tau_solv": 0.61,
                 "coverage_pct": 5.0,
                 "abstained_pct": 95.0,
                 "accepted_n": 2,
-                "accepted_omisso_leak_pct": 50.0,
+                "accepted_intractable_leak_pct": 50.0,
                 "accepted_routed_success_pct": 50.0,
-                "abstained_true_omisso_precision_pct": 76.3
+                "abstained_true_intractable_precision_pct": 76.3
               },
               "alpha_0.25": {
                 "tau_solv": 0.6,
                 "coverage_pct": 5.0,
                 "abstained_pct": 95.0,
                 "accepted_n": 2,
-                "accepted_omisso_leak_pct": 50.0,
+                "accepted_intractable_leak_pct": 50.0,
                 "accepted_routed_success_pct": 50.0,
-                "abstained_true_omisso_precision_pct": 76.3
+                "abstained_true_intractable_precision_pct": 76.3
               }
             }
           },
@@ -6394,7 +6394,7 @@
               17.95,
               17.5
             ],
-            "accepted_omisso_leak_pct": [
+            "accepted_intractable_leak_pct": [
               62.5,
               66.67,
               70.0,
