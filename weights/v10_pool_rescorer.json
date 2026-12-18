@@ -1,0 +1,33 @@
+{
+  "version": "V10-PoolRescorer-v1 (V10-CrossScoreOnly)",
+  "selected_by": "Nested 5x5 StratifiedGroupKFold OOF Top-1",
+  "n_train_complexes": 299,
+  "l2_reg": 0.05,
+  "native_crystal_poses_in_train": false,
+  "features": [
+    "d_vina",
+    "d_vinardo",
+    "d_hb_dir",
+    "d_weak_hb",
+    "d_pi_stack",
+    "d_salt_bridge",
+    "d_buried_polar",
+    "d_sinkhorn",
+    "d_lrt_if",
+    "eng_norm_rank",
+    "clash_ratio"
+  ],
+  "weights": {
+    "d_vina": 0.117854,
+    "d_vinardo": 0.826532,
+    "d_hb_dir": 0.207921,
+    "d_weak_hb": 0.0,
+    "d_pi_stack": 0.0,
+    "d_salt_bridge": 0.980632,
+    "d_buried_polar": 0.121101,
+    "d_sinkhorn": 2.0,
+    "d_lrt_if": 0.0,
+    "eng_norm_rank": 0.570527,
+    "clash_ratio": 0.0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "n_total": 120,
+  "ablation_pb_valid": {
+    "v0_pb_valid_k": 108,
+    "v0_pb_valid_pct": 90.0,
+    "v4s1_raw_pb_valid_k": 107,
+    "v4s1_raw_pb_valid_pct": 89.2,
+    "v91_pb_valid_k": 114,
+    "v91_pb_valid_pct": 95.0,
+    "v4s1_raw_pb_2a_pct": 40.0,
+    "v91_pb_2a_pct": 41.7,
+    "v8a_rescued_pb_valid_k": 7,
+    "v8a_broke_pb_valid_k": 0,
+    "v8a_mcnemar_pb_valid_p": 0.0156,
+    "v4s1_vs_v0_pb_valid_pairs": "+1/-2 (p=1.0000)",
+    "v4s1_raw_fail_reasons": [
+      "clash_internal_ok",
+      "clash_internal_ok",
+      "clash_internal_ok",
+      "clash_internal_ok",
+      "clash_internal_ok",
+      "clash_internal_ok",
+      "clash_internal_ok",
+      "clash_internal_ok",
+      "clash_internal_ok;clash_protein_ok",
+      "clash_internal_ok",
+      "clash_internal_ok",
+      "clash_internal_ok",
+      "clash_internal_ok"
+    ],
+    "v4s1_raw_pb_auc_pct": 40.64,
+    "v91_pb_auc_pct": 42.45,
+    "delta_pb_auc_v4s1_minus_v0_pp": 3.15,
+    "delta_pb_auc_v4s1_minus_v0_ci95": [
+      -1.12,
+      7.65
+    ],
+    "delta_pb_auc_v91_minus_v4s1_pp": 1.81,
+    "delta_pb_auc_v91_minus_v4s1_ci95": [
+      0.0,
+      4.27
+    ],
+    "delta_pb_auc_v91_minus_v4s1_wilcoxon_p": 0.0679,
+    "v8a_med_ms": 12.5,
+    "v8a_mean_ms": 41.4,
+    "v8a_triggered_pct": 55.8
+  },
+  "crystallographic_water_baserate": {
+    "pct_ge_1_water_3_5A_all120": 80.0,
+    "k_ge_1_water_3_5A_all120": 96,
+    "pct_ge_2_waters_3_5A_all120": 60.0,
+    "k_ge_2_waters_3_5A_all120": 72,
+    "pct_ge_2_waters_3_5A_nonreg117": 59.0,
+    "pct_ge_4_waters_3_5A_all120": 30.0,
+    "med_waters_3_5A_all120": 2.0,
+    "iqr_waters_3_5A_all120": "1.0-4.0",
+    "med_waters_3_5A_3reg": 3.0,
+    "fisher_p_ge2_waters_3reg_vs_117": 0.2739,
+    "mannwhitney_p_waters_3_5A_3reg_vs_117": 0.4687,
+    "mannwhitney_p_waters_5_0A_3reg_vs_117": 0.2655
+  },
+  "subthermal_tie_baserate": {
+    "pct_gap_rep_le_0_1_all120": 59.2,
+    "k_gap_rep_le_0_1_all120": 71,
+    "k_gap_rep_le_0_1_in_3reg": 3,
+    "fisher_p_gap_rep_le_0_1_3reg_vs_117": 0.2691,
+    "pct_abs_ehf_gap_le_0_1_all120": 48.3,
+    "k_abs_ehf_gap_le_0_1_all120": 58,
+    "k_abs_ehf_gap_le_0_1_in_3reg": 3,
+    "fisher_p_ehf_gap_le_0_1_3reg_vs_117": 0.1099,
+    "v4s1_top1_on_non_ties_pct": 46.9,
+    "v4s1_top1_on_ties_pct": 40.8,
+    "v4s1_top2_on_ties_pct": 49.3,
+    "combined_top1_nontie_plus_top2_tie_pct": 48.3,
+    "combined_hit_k": 58
+  }
+}

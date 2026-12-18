@@ -665,6 +665,9 @@ def screen_one_ligand(
         else:
             conf_flag = "WARNING_INTRACTABLE"
 
+    score_pose = float(score_effective)
+    score_rank = float(score_pose / (max(1, nh) ** (1.0 / 3.0)))
+
     # Build final 3D RDKit pose for SDF export
     pose_mol = Chem.Mol(mol_no_conf)
     conf = Chem.Conformer(nh)
@@ -673,7 +676,10 @@ def screen_one_ligand(
     pose_mol.AddConformer(conf, assignId=True)
     pose_mol.SetProp("_Name", lid)
     pose_mol.SetProp("context", context)
+    pose_mol.SetProp("n_heavy", str(int(nh)))
     pose_mol.SetProp("score_hf", f"{score_hf:.4f}")
+    pose_mol.SetProp("score_pose", f"{score_pose:.4f}")
+    pose_mol.SetProp("score_rank", f"{score_rank:.4f}")
     pose_mol.SetProp("score_effective", f"{score_effective:.4f}")
     pose_mol.SetProp("vina_score", f"{top1_vina_score:.3f}")
     pose_mol.SetProp("e_metal_coord", f"{best['e_met']:.4f}")
@@ -687,12 +693,15 @@ def screen_one_ligand(
         "row": {
             "ligand_id": lid,
             "smiles": item["smiles"],
+            "n_heavy": int(nh),
             "context": context,
             "pre_dock_warnings": ";".join(pre_warns) if pre_warns else "NONE",
             "n_conformers_docked": len(confs) if (mode == "auto" and len(confs) > 1) else 1,
             "best_conf_idx": best["conf_idx"],
             "delta_e_strain": round(best["delta_e_strain"], 3),
             "score_hf": round(score_hf, 4),
+            "score_pose": round(score_pose, 4),
+            "score_rank": round(score_rank, 4),
             "score_effective": round(score_effective, 4),
             "e_metal_coord": round(best["e_met"], 4),
             "vina_score": round(top1_vina_score, 3),
@@ -727,6 +736,12 @@ def main() -> int:
     parser.add_argument("--box_center", default="", help="Binding box center 'x,y,z' (required if --ref_ligand not set)")
     parser.add_argument("--box_size", default="20.0,20.0,20.0", help="Binding box size 'sx,sy,sz' in Angstroms")
     parser.add_argument("--mode", choices=["auto", "best", "fast", "high_accuracy", "vinardo"], default="auto")
+    parser.add_argument(
+        "--rank_by",
+        choices=["score_rank", "score_pose"],
+        default="score_rank",
+        help="Inter-ligand ranking score: size-debiased 'score_rank' (default, score_pose/N_heavy^(1/3)) or unnormalized 'score_pose'",
+    )
     parser.add_argument("--alpha", choices=["0.15", "0.20", "0.25"], default="0.25", help="Conformal Intractable-Case risk level (default 0.25)")
     parser.add_argument("--lambda_strain", type=float, default=None, help="Optional strain penalty weight for multi-conformer ranking")
     parser.add_argument("--gpu_grid", action="store_true", help="Enable AMD ROCm HIP GPU grid acceleration (if compiled)")
@@ -798,7 +813,10 @@ def main() -> int:
             if idx % 10 == 0 or idx == len(ligands):
                 print(f"  Completed {idx}/{len(ligands)}", flush=True)
 
-    results.sort(key=lambda r: (r["row"]["score_effective"], r["row"]["score_hf"], -r["row"]["p_solvable"]))
+    if args.rank_by == "score_rank":
+        results.sort(key=lambda r: (r["row"]["score_rank"], r["row"]["score_pose"], -r["row"]["p_solvable"]))
+    else:
+        results.sort(key=lambda r: (r["row"]["score_pose"], r["row"]["score_hf"], -r["row"]["p_solvable"]))
     rows = [r["row"] for r in results]
     for rank_i, row in enumerate(rows, 1):
         row["rank"] = rank_i
@@ -823,6 +841,7 @@ def main() -> int:
     n_mc_ood = sum(1 for r in rows if r["confidence_flag"] == "WARNING_MACROCYCLE_OOD")
     summary = {
         "mode": args.mode,
+        "rank_by": args.rank_by,
         "alpha": args.alpha,
         "lambda_strain": lambda_strain,
         "v8a_enabled": apply_v8a,

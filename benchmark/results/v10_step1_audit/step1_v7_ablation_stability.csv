@@ -1,0 +1,8 @@
+feature_set,n_features,best_model_oof,winner_5seeds,oof_auroc_mean,oof_auroc_std,bank4_auroc,posebusters_auroc,bank2_40_auroc
+1-feat (s1_top1_score),1,LogReg_L2,"LogReg_L2,LogReg_L2,LogReg_L2,ShallowRF,LogReg_L2",0.7878,0.0027,0.7464,0.7675,0.5671
+"3-feat Pre (atoms,rot,burial)",3,LogReg_L2,"LogReg_L2,LogReg_L2,LogReg_L2,LogReg_L2,LogReg_L2",0.7677,0.0108,0.7907,0.6651,0.3939
+"6-feat Pre (+bfac,hb,fsp3)",6,LogReg_L2,"HistGB_d2,HistGB_d2,LogReg_L2,LogReg_L2,LogReg_L2",0.7439,0.014,0.7987,0.6624,0.4026
+6-feat Online (Pre3+Stage1_3),6,ShallowRF,"ShallowRF,HistGB_d2,ShallowRF,HistGB_d2,HistGB_d2",0.857,0.0094,0.7907,0.8475,0.6147
+12-feat Compact Online,12,HistGB_d2,"ShallowRF,HistGB_d2,LogReg_L2,HistGB_d2,HistGB_d2",0.8487,0.0141,0.8301,0.8422,0.539
+Full V7-Pre (73f),73,LogReg_L2,"ShallowRF,LogReg_L2,LogReg_L2,LogReg_L2,LogReg_L2",0.7903,0.0117,0.8309,0.7559,0.3723
+Full V7-Online (91f),91,ShallowRF,"ShallowRF,ShallowRF,ShallowRF,ShallowRF,ShallowRF",0.8632,0.0047,0.8196,0.8466,0.5152

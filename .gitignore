@@ -44,3 +44,8 @@ venv/
 .DS_Store
 Thumbs.db
 examples/*/out_demo/
+
+
+# Private research campaigns & local review drafts (never commit)
+caso_real_1_leticia/
+analise_claude/

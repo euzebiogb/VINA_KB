@@ -1,0 +1,25 @@
+dimension,group,n,method,top1_2A_pct,pb_valid_2A_pct,med_rmsd_A,escalated_pct
+flexibility,rigid,54,V0 (Vanilla),37.0,33.3,4.576,
+flexibility,rigid,54,V9.1 (V4-S1 + V8a),38.9,35.2,3.976,
+flexibility,rigid,54,V10-Adaptive (tau=0.555),40.7,38.9,3.583,66.7
+flexibility,rigid,54,V10-AlwaysOn (3-Engine),42.6,38.9,3.097,
+flexibility,medium,56,V0 (Vanilla),44.6,44.6,3.172,
+flexibility,medium,56,V9.1 (V4-S1 + V8a),51.8,51.8,1.961,
+flexibility,medium,56,V10-Adaptive (tau=0.555),48.2,48.2,2.056,60.7
+flexibility,medium,56,V10-AlwaysOn (3-Engine),48.2,48.2,2.056,
+flexibility,flexible,10,V0 (Vanilla),30.0,30.0,4.136,
+flexibility,flexible,10,V9.1 (V4-S1 + V8a),20.0,20.0,7.611,
+flexibility,flexible,10,V10-Adaptive (tau=0.555),30.0,30.0,5.17,90.0
+flexibility,flexible,10,V10-AlwaysOn (3-Engine),20.0,20.0,5.17,
+release_year,2023,54,V0 (Vanilla),38.9,35.2,3.787,
+release_year,2023,54,V9.1 (V4-S1 + V8a),48.1,44.4,2.325,
+release_year,2023,54,V10-Adaptive (tau=0.555),46.3,44.4,2.105,66.7
+release_year,2023,54,V10-AlwaysOn (3-Engine),46.3,42.6,2.105,
+release_year,2024,49,V0 (Vanilla),38.8,38.8,4.226,
+release_year,2024,49,V9.1 (V4-S1 + V8a),36.7,36.7,3.795,
+release_year,2024,49,V10-Adaptive (tau=0.555),36.7,36.7,4.162,61.2
+release_year,2024,49,V10-AlwaysOn (3-Engine),36.7,36.7,3.958,
+release_year,2025+,17,V0 (Vanilla),47.1,47.1,2.631,
+release_year,2025+,17,V9.1 (V4-S1 + V8a),47.1,47.1,2.465,
+release_year,2025+,17,V10-Adaptive (tau=0.555),52.9,52.9,1.648,76.5
+release_year,2025+,17,V10-AlwaysOn (3-Engine),52.9,52.9,1.648,

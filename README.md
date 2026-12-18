@@ -11,19 +11,42 @@
 
 ## Blind Benchmark Highlights (`Zero-Leakage` Temporal & UniProt Split)
 
-All weights and conformal thresholds were trained/calibrated **strictly pre-2020** (`Train-Pre2020`, $N=158$) and `Bank 4` ($N=50$), then evaluated **strictly blind** on post-2020 unseen targets:
+All weights and conformal thresholds were trained/calibrated **strictly pre-2020** (`Train-Pre2020`, $N=158$, later expanded to `Train_V10` $N=299$ for V10 router/rescorer experiments) and `Bank 4` ($N=50$).
 
-| Benchmark Cohort ($N$) | Pipeline | Key Metric | Baseline (`V0` Vanilla Vina) | Vina-KB (`Best`: `V4-S1 + V8a`) | Gain / $p$-value |
+> **Benchmark Role Note:** `PoseBusters-227` (`76.7%` `PB-Valid & <= 2.0 Å`) served as our longitudinal **development/regression benchmark** (`V6–V9.1`), whereas true prospective generalization on structurally unrelated targets (`SeqID < 30%` and `ECFP4 < 0.35`) is measured separately on the permanently sealed **`Prospective-2023+ (N = 120)`** blind exam below.
+
+| Development / Regression Cohort ($N$) | Pipeline | Key Metric | Baseline (`V0` Vanilla Vina) | Vina-KB (`V9.1`: `V4-S1 + V8a`) | Gain / $p$-value |
 |---|---|---|---|---|---|
-| **PoseBusters** ($N=227$, 94.3% novel UniProts) | Holo Docking + Geometry | `PB-Valid & <= 2.0 Å` | 64.3% (`PB-Valid` 84.6%) | **76.7%** (`PB-Valid` **98.7%**) | **+12.4 pp** (`+8.0 pp` over `V4-S1`, $p=7.6\times 10^{-6}$) |
-| **PoseBusters** ($N=227$) | Pose Accuracy & Speed | `Top-1 <= 2.0 Å` / Med RMSD / Time | 73.6% / 0.893 Å / 8.3 s | **77.5%** / **0.849 Å** / **7.0 s** | **+3.9 pp**, 16% faster |
-| **PoseBusters** ($N=227$) | `V7-Online` Selective (`alpha=0.15`, 51% cov) | Selective `Top-1 <= 2.0 Å` | — | **95.7%** (All-Fail leak **0.9%**) | **AUROC = 0.871** (All-Fail) |
-| **Bank 3B ChEMBL** (6 targets $<35\%$ seqID, $N=1{,}140$) | Unseen Virtual Screening | `EF 1%` / `BEDROC80.5` / `BEDROC20` | 2.64 / 0.3404 / 0.3730 | **4.22** / **0.4545** / **0.4348** (`V4-S1`) | **+60.0% EF1%**, +33.5% BEDROC80.5 |
-| **Bank 2-40** ($N=40$ Apo/Holo OOD) | Cross-Docking `PB-Valid` | Physical Validity / `Top-1 <= 2.0 Å` | 92.5% / 17.5% | **97.5%** / 17.5% | `PB-Valid` $+20\text{ pp}$ vs `V4-S1` ($p=0.0078$) |
+| **PoseBusters** ($N=227$, dev/reg.) | Holo Docking + Geometry | `PB-Valid & <= 2.0 Å` | 64.3% (`PB-Valid` 84.6%) | **76.7%** (`PB-Valid` **98.7%**) | **+12.4 pp** (`+8.0 pp` over `V4-S1`, $p=7.6\times 10^{-6}$) |
+| **PoseBusters** ($N=227$, dev/reg.) | Pose Accuracy & Speed | `Top-1 <= 2.0 Å` / Med RMSD / Time | 73.6% / 0.893 Å / 8.3 s | **77.5%** / **0.849 Å** / **7.0 s** | **+3.9 pp**, 16% faster |
+| **PoseBusters** ($N=227$, dev/reg.) | `V7-Online` Selective (`alpha=0.15`, 51% cov) | Selective `Top-1 <= 2.0 Å` | — | **95.7%** (All-Fail leak **0.9%**) | **AUROC = 0.871** (All-Fail) |
+| **LIT-PCBA Unbiased** ($N=2{,}400$, 8 HTS targets) | HTS Virtual Screening (`score_rank`) | Mean ROC AUC `[95% CI]` | **0.593** `[0.565, 0.622]` | 0.582 `[0.554, 0.613]` (`V4-S1`, `Null +cLogP=0.579`) | Honest HTS baseline; motivates `--rank_by score_rank` |
+| **Bank 2-40** ($N=40$, *exploratory*) | Rigid Apo Cross-Docking | `PB-Valid` / `Top-1 <= 2.0 Å` | 92.5% / 17.5% | **97.5%** / 17.5% | `PB-Valid` $+20\text{ pp}$ vs `V4-S1` ($p=0.0078$) |
 
-![Vina-KB V8 Ladder Progression](benchmark/results/v8_ladder/v8_ladder_progression.png)
+---
 
-> **Honest Scope Note:** Cross-docking against rigid Apo pockets with `< 2.0 Å` sidechain clashes (`Bank 2-40`) remains challenging (`72.5%` All-Fail across all rigid-receptor variants), where `V7-Online` properly warns users via `WARNING_INTRACTABLE`. Additionally, V2.1 HF weights optimize intra-pocket pose ranking and screening enrichment (`Bank 3B`), rather than cross-target $\Delta G$ linear correlation (`Bank 3A` $r = 0.357$ vs $0.382$).
+### Pre-Registered Single-Shot Prospective Exam: `Prospective-2023+` ($N = 120$, Permanently Sealed)
+
+To test genuine out-of-distribution generalization without benchmark overfitting, we pre-registered ([`PROSPECTIVE_V10_PREREGISTRATION.md`](benchmark/results/v10_step4_prospective/PROSPECTIVE_V10_PREREGISTRATION.md)) and executed **once** a strictly blind cohort of **120 post-2023 X-ray complexes** (**120 distinct UniProts**, $\le 2.2\text{ \AA}$, **`max SeqID = 0.2899 < 0.30`** and **`max ECFP4 Tanimoto = 0.3488 < 0.35`** vs. all 349 training + calibration structures), initialized solely from 2D-derived `ETKDGv3 + MMFF94s` ligand conformers (`min raw start RMSD = 6.495 Å`).
+
+| Method ($N = 120$) | **Primary Continuous:** `PB-Valid AUC_{0.5–5.0 Å}` `[95% CI]` | `PB-Valid` (%) | **Pre-Reg. Binary:** `Top-1 <= 2.0 Å` (`PB&<=2Å`) | Med. Runtime (`s`) | Tail Asymmetry `|dRMSD| >= 2.0 Å` |
+|---|---|---|---|---|---|
+| **`V0` (Vanilla Vina, `exh=8`)** | 37.50% `[30.38, 44.67]` | 90.0% (`108/120`) | 40.0% (38.3%) | 16.75 s | ref (`64/120` unsolved by `V0` & `V9.1`) |
+| **`V4-S1 Raw` (Search + HF, no `V8a`)** | 40.64% (`Δ=+3.15 pp [-1.12, 7.65]`) | 89.2% (`107/120`) | 43.3% (40.0%) | 13.95 s | Drives lost-pose rediscovery (`-3.318 Å` med. shift) |
+| **`V9.1` (`V4-S1 + V8a`, `--mode auto`)** | **42.45%** (`Δ=+4.95 pp [0.69, 9.49]`, $p=0.0275$) | **95.0%** (`114/120`, $+7/-0$, $p=0.0156$) | 43.3% (41.7%, McNemar $+8/-4$, $p=0.388$) | **13.96 s** (**118/120 faster**, 0 slower, $p=2.0\times 10^{-21}$) | **21 rescues vs 3 losses** (`7.0x`, $p=2.77\times 10^{-4}$, Net **+15.0 pp**) |
+| **`V10-Adaptive` (`Router-6f @ τ=0.555`)** | 44.83% | 95.0% | 43.3% (42.5%) | 35.56 s (65.8% esc.) | Router generalizes (**AUROC = 0.765**); rescorer tied `V9.1` (`+4/-4`) |
+| **`V10-AlwaysOn` (3-Engine Pool)** | 45.00% | 95.0% | 43.3% (41.7%) | 67.72 s (100% esc.) | Tied `V9.1` (`+6/-6`) due to *home-field scale bias* |
+
+![Prospective-120 Cumulative Success & Paired RMSD](benchmark/results/v10_step4_prospective/v10_step4b_cumulative_and_paired_rmsd.png)
+
+**Key Mechanistic & Scientific Takeaways from `Prospective-120`:**
+1. **Lost-Pose Rediscovery (`V4-S1`) + Fast Geometry Repair (`V8a`):** `20/21` (`95.2%`) of `V9.1` large rescues (`ΔRMSD <= -2.0 Å`) came from complexes where Vanilla `V0` was $>5.0\text{ \AA}$ from the crystal pose (`9.55 → 4.97 → 4.95 Å` median across the 21 rescues; e.g., `8QYR` with `occ=1.0`, `RSCC=0.915`: `8.04 → 0.64 Å`). While `61/120` (`50.8%`) remained within `±0.05 Å`, among the `59` complexes that moved `V9.1` won **`44 vs 15` (`74.6%`, Wilcoxon $p = 1.44 \times 10^{-4}$)**, and `V8a` repaired `7` internal steric failures (`+7/-0`, $p = 0.0156$) in `12.5 ms` median time.
+2. **Domain Shift & Honest Scope:** Development performance (`82.4%` on `PoseBusters-227`) does not transfer numerically to `<30% SeqID` targets (`43.3%`), matching out-of-fold training rates (`43.5%`). While binary `<= 2.0 Å` showed no statistically detectable gap (`+8/-4` on 12 discordant pairs, without ruling out ~3–5 pp), **`PB-Valid AUC_{0.5–5.0}`** and **compute speed** both decisively favor `V9.1` over Vanilla `V0`.
+3. **Why `V10-CrossScoreOnly` Is NOT Deployed (`Home-Field Scale Bias`):** Although `V10-Router-6f` transferred cleanly (`AUROC = 0.765`, `73.2%` vs `27.8%` hit split) and multi-engine sampling raised the pool oracle to `60.0%`, [`V10_STEP4B_CONTINUOUS_RMSD_AND_BIAS_DIAGNOSTIC.md`](benchmark/results/v10_step4_prospective/V10_STEP4B_CONTINUOUS_RMSD_AND_BIAS_DIAGNOSTIC.md) proved that `vinardo_sc` scored its own poses more negatively than `v4_s1` poses (`-6.071` vs `-5.473 kcal/mol`, $p = 8.56 \times 10^{-20}$ in `117/120` complexes), biasing `80/120` picks to the weaker engine. Consequently, production [`vina_kb_screen.py`](vina_kb_screen.py) stays strictly on **`V9.1` (`--mode auto`)**, leaving `Prospective-120` permanently sealed ([Full Blind Report](benchmark/results/v10_step4_prospective/V10_STEP4_PROSPECTIVE_BLIND_REPORT.md) | [Quadrant Analysis](benchmark/results/v10_step4_prospective/v10_step4c_rescue_origin_quadrants.png)).
+
+![Lost-Pose Rediscovery & Sub-Thermal Tie Quadrants](benchmark/results/v10_step4_prospective/v10_step4c_rescue_origin_quadrants.png)
+
+> **Honest Scope Note:** Cross-docking against rigid Apo pockets with `< 2.0 Å` sidechain clashes (`Bank 2-40`, $N=40$, exploratory) remains limited (`72.5%` All-Fail), and `64/120` Tier-1 Hard-Novel targets fail `< 2.0 Å` under both `V0` and `V9.1`. Across the 3 large `V9.1` regressions (`8Q0T`, `8T68`, `27JO`), `2/2` where `V0` succeeded also had the native pose in `V4-S1` Mode 2 (`1.75 Å` and `0.83 Å`), overturned by sub-thermal `e_sink` ties (`0.017–0.018 kcal/mol`, ~`3%` of $kT$ at `300 K`). Additionally, `V2.2` HF weights optimize pose ranking rather than linear affinity correlation (`Bank 3A` $r = 0.357$ vs $0.382$).
 
 ---
 
@@ -106,11 +129,13 @@ python3 vina_kb_screen.py \
 2. **`top_hits.sdf`** — Top `--top_n_export` (default 50) energy-minimized 3D poses with `score_hf`, `p_solvable`, `confidence_flag`, and `pb_valid` embedded as SDF tags (ready to load in PyMOL, ChimeraX, or RDKit).
 3. **`screening_summary.json`** — Run metadata, pocket coordinates, confidence counts, `PB-Valid %`, and top 5 hits.
 
-### Screening Modes (`--mode`)
-- `--mode best` *(default, recommended)*: `V4-S1` + `V8a` Soft-Core MMFF94s + `V7-Online` conformal confidence (~3–7 s/ligand). Best Pareto trade-off on virtual screening enrichment (`EF1% = 4.22`) and physical pose validity (`98.7%`).
+### Screening Modes (`--mode`) & Ranking (`--rank_by`)
+- `--mode auto` *(recommended production pipeline, `V9.1`)*: Automatic receptor/ligand context detection (Metalloprotein, Nucleic Acid, Macrocycle OOD, Standard Holo) + `V4-S1` + `V8a` Soft-Core MMFF94s + `V7-Online` conformal confidence. Runs faster than Vanilla Vina while producing physically cleaner geometries.
+- `--mode best`: Standard holo `V4-S1` + `V8a` Soft-Core MMFF94s + `V7-Online` conformal confidence (~3–7 s/ligand).
 - `--mode fast`: `V4-S1` + `V7-Online` without MMFF94s post-optimization (~2–6 s/ligand).
 - `--mode high_accuracy`: `V6a` (`--gpu_grid`, 6+4 DOF MF-RBF refinement, `exhaustiveness=8`) + `V8a` + `V7-Pre`.
 - `--mode vinardo`: Native C++ **Vinardo** scoring (`--scoring vinardo`) + `V8a` + `V7-Pre`.
+- `--rank_by score_rank|score_pose` *(default: `score_rank`)*: `score_rank = score_pose / N_heavy^(1/3)` normalizes size-correlated raw scores for unbiased inter-ligand virtual screening; use `score_pose` for raw energy comparison on same-sized analogs.
 
 ---
 

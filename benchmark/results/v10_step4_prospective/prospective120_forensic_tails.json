@@ -1,0 +1,667 @@
+{
+  "tail_2A": {
+    "rescues": 21,
+    "regressions": 3,
+    "binomial_p": 0.0002771615982055664,
+    "net_rate_pct": 15.0,
+    "net_ci95": [
+      7.5,
+      22.5
+    ]
+  },
+  "tail_05A": {
+    "rescues": 28,
+    "regressions": 6,
+    "binomial_p": 0.00019512558355927467,
+    "net_rate_pct": 18.33,
+    "net_ci95": [
+      9.17,
+      27.5
+    ]
+  },
+  "quadrants_2A": {
+    "both_ok": 44,
+    "v91_only": 8,
+    "v0_only": 4,
+    "both_fail": 64
+  },
+  "rescues_21_origin_counts": {
+    ">5A (lost-pose)": 20,
+    "2-4A (near-native)": 1
+  },
+  "rescues_21_crossed_2A": 7,
+  "rescues_21_med_delta_search_hf": -3.318,
+  "rescues_21_med_delta_v8a": 0.0,
+  "forensic_cases": {
+    "7GNX": {
+      "pdb_id": "7GNX",
+      "ccd_id": "ST0",
+      "uniprot_id": "Q68T42",
+      "stratum": "rigid",
+      "rot_bonds": 3,
+      "heavy_atoms": 15,
+      "smiles": "O=S(=O)(NC1CCCC1)C1CCOCC1",
+      "n_automorphisms_custom": 8,
+      "n_automorphisms_rdkit": 8,
+      "v0_top1_rmsd": 13.0122,
+      "v4s1_raw_rmsd": 1.4964,
+      "v91_top1_rmsd": 1.4964,
+      "delta_v91_minus_v0": -11.5158,
+      "v0_pb": 1,
+      "v91_pb": 1,
+      "p_solv": 0.0317,
+      "escalated": 1,
+      "v0_top1_detail": {
+        "mode": 1,
+        "score": -4.2,
+        "rmsd_sym": 13.0122,
+        "rmsd_rdkit_substruct": 13.0122,
+        "rmsd_nosym": 13.0874,
+        "centroid_dist_A": 12.026,
+        "hf": null
+      },
+      "v0_best_of_9": {
+        "mode": 2,
+        "score": -4.1,
+        "rmsd_sym": 1.531,
+        "rmsd_rdkit_substruct": 1.531,
+        "rmsd_nosym": 1.8446,
+        "centroid_dist_A": 0.432,
+        "hf": null
+      },
+      "v4s1_top1_detail": {
+        "mode": 1,
+        "score": -1.0,
+        "rmsd_sym": 1.4964,
+        "rmsd_rdkit_substruct": 1.4964,
+        "rmsd_nosym": 1.8158,
+        "centroid_dist_A": 0.426,
+        "hf": {
+          "e_hf": -1.0316,
+          "e_sink": 9.9339,
+          "e_lrt": -0.0105,
+          "e_pi": 0.0,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": 0.0
+        }
+      },
+      "v4s1_best_of_9": {
+        "mode": 1,
+        "score": -1.0,
+        "rmsd_sym": 1.4964,
+        "rmsd_rdkit_substruct": 1.4964,
+        "rmsd_nosym": 1.8158,
+        "centroid_dist_A": 0.426,
+        "hf": {
+          "e_hf": -1.0316,
+          "e_sink": 9.9339,
+          "e_lrt": -0.0105,
+          "e_pi": 0.0,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": 0.0
+        }
+      },
+      "pocket_feats": {
+        "pkt_burial_ratio": 0.615,
+        "pkt_bfac_mean_8A": 24.5,
+        "n_metals_8A": 0,
+        "na_atom_frac_10A": 0.0,
+        "is_macrocycle": 0,
+        "s1_score_gap_1_2": 0.1,
+        "s1_top3_rmsd_spread": 1.806
+      },
+      "rcsb_quality": {
+        "pdb_id": "7GNX",
+        "ccd_id": "ST0",
+        "pdb_lig_n_atoms_parsed": 15,
+        "pdb_lig_min_occ": 0.66,
+        "pdb_lig_mean_occ": 0.66,
+        "pdb_lig_mean_bfac": 71.24,
+        "pdb_prot_mean_bfac": 23.77,
+        "cryst_waters_within_3_5A": 2,
+        "cryst_waters_within_5_0A": 3,
+        "metals_within_6A": [],
+        "r_work": 0.18973,
+        "r_free": 0.21598,
+        "lig_chem_name": "N-cyclopentyloxane-4-sulfonamide",
+        "rcsb_validation_instances": [
+          {
+            "chain": "A",
+            "RSCC": 0.517,
+            "RSR": 0.399,
+            "avg_occ": 0.66
+          }
+        ]
+      }
+    },
+    "8V7R": {
+      "pdb_id": "8V7R",
+      "ccd_id": "YG9",
+      "uniprot_id": "Q32ZE1",
+      "stratum": "medium",
+      "rot_bonds": 4,
+      "heavy_atoms": 18,
+      "smiles": "COc1ccc(CC[C@@]2(C)NC(=O)NC2=O)cc1",
+      "n_automorphisms_custom": 2,
+      "n_automorphisms_rdkit": 2,
+      "v0_top1_rmsd": 11.3311,
+      "v4s1_raw_rmsd": 1.8932,
+      "v91_top1_rmsd": 1.8932,
+      "delta_v91_minus_v0": -9.4379,
+      "v0_pb": 0,
+      "v91_pb": 1,
+      "p_solv": 0.3415,
+      "escalated": 1,
+      "v0_top1_detail": {
+        "mode": 1,
+        "score": -7.0,
+        "rmsd_sym": 11.3311,
+        "rmsd_rdkit_substruct": 11.3311,
+        "rmsd_nosym": 11.3418,
+        "centroid_dist_A": 9.231,
+        "hf": null
+      },
+      "v0_best_of_9": {
+        "mode": 8,
+        "score": -6.5,
+        "rmsd_sym": 1.4033,
+        "rmsd_rdkit_substruct": 1.4033,
+        "rmsd_nosym": 1.4033,
+        "centroid_dist_A": 0.866,
+        "hf": null
+      },
+      "v4s1_top1_detail": {
+        "mode": 1,
+        "score": -3.8,
+        "rmsd_sym": 1.8932,
+        "rmsd_rdkit_substruct": 1.8932,
+        "rmsd_nosym": 2.1928,
+        "centroid_dist_A": 0.967,
+        "hf": {
+          "e_hf": -3.7979,
+          "e_sink": 10.5734,
+          "e_lrt": -0.2477,
+          "e_pi": -0.712,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": -0.1796
+        }
+      },
+      "v4s1_best_of_9": {
+        "mode": 3,
+        "score": -3.6,
+        "rmsd_sym": 0.792,
+        "rmsd_rdkit_substruct": 0.792,
+        "rmsd_nosym": 0.792,
+        "centroid_dist_A": 0.4,
+        "hf": {
+          "e_hf": -3.5649,
+          "e_sink": 10.5339,
+          "e_lrt": -0.4216,
+          "e_pi": -0.5991,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": -0.1252
+        }
+      },
+      "pocket_feats": {
+        "pkt_burial_ratio": 0.962,
+        "pkt_bfac_mean_8A": 17.29,
+        "n_metals_8A": 0,
+        "na_atom_frac_10A": 0.0,
+        "is_macrocycle": 0,
+        "s1_score_gap_1_2": 0.1,
+        "s1_top3_rmsd_spread": 2.949
+      },
+      "rcsb_quality": {
+        "pdb_id": "8V7R",
+        "ccd_id": "YG9",
+        "pdb_lig_n_atoms_parsed": 36,
+        "pdb_lig_min_occ": 1.0,
+        "pdb_lig_mean_occ": 1.0,
+        "pdb_lig_mean_bfac": 35.54,
+        "pdb_prot_mean_bfac": 19.9,
+        "cryst_waters_within_3_5A": 9,
+        "cryst_waters_within_5_0A": 22,
+        "metals_within_6A": [],
+        "r_work": 0.16838,
+        "r_free": 0.20624,
+        "lig_chem_name": "(5R)-5-[2-(4-methoxyphenyl)ethyl]-5-methylimidazolidine-2,4-dione",
+        "rcsb_validation_instances": [
+          {
+            "chain": "A",
+            "RSCC": 0.782,
+            "RSR": 0.141,
+            "avg_occ": 1.0
+          },
+          {
+            "chain": "A",
+            "RSCC": 0.79,
+            "RSR": 0.143,
+            "avg_occ": 1.0
+          }
+        ]
+      }
+    },
+    "8QYR": {
+      "pdb_id": "8QYR",
+      "ccd_id": "XB2",
+      "uniprot_id": "Q9BE39",
+      "stratum": "medium",
+      "rot_bonds": 4,
+      "heavy_atoms": 20,
+      "smiles": "CC(C)n1c(=O)cc(N[C@@H](C)c2ccccc2)[nH]c1=O",
+      "n_automorphisms_custom": 4,
+      "n_automorphisms_rdkit": 4,
+      "v0_top1_rmsd": 8.0442,
+      "v4s1_raw_rmsd": 0.6357,
+      "v91_top1_rmsd": 0.6357,
+      "delta_v91_minus_v0": -7.4085,
+      "v0_pb": 1,
+      "v91_pb": 1,
+      "p_solv": 0.51647,
+      "escalated": 1,
+      "v0_top1_detail": {
+        "mode": 1,
+        "score": -8.1,
+        "rmsd_sym": 8.0442,
+        "rmsd_rdkit_substruct": 8.0442,
+        "rmsd_nosym": 8.0442,
+        "centroid_dist_A": 7.192,
+        "hf": null
+      },
+      "v0_best_of_9": {
+        "mode": 3,
+        "score": -8.0,
+        "rmsd_sym": 0.6538,
+        "rmsd_rdkit_substruct": 0.6538,
+        "rmsd_nosym": 1.4899,
+        "centroid_dist_A": 0.314,
+        "hf": null
+      },
+      "v4s1_top1_detail": {
+        "mode": 1,
+        "score": -4.8,
+        "rmsd_sym": 0.6357,
+        "rmsd_rdkit_substruct": 0.6357,
+        "rmsd_nosym": 1.4805,
+        "centroid_dist_A": 0.31,
+        "hf": {
+          "e_hf": -4.8411,
+          "e_sink": 10.6588,
+          "e_lrt": -0.1742,
+          "e_pi": -0.1418,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": -0.179
+        }
+      },
+      "v4s1_best_of_9": {
+        "mode": 1,
+        "score": -4.8,
+        "rmsd_sym": 0.6357,
+        "rmsd_rdkit_substruct": 0.6357,
+        "rmsd_nosym": 1.4805,
+        "centroid_dist_A": 0.31,
+        "hf": {
+          "e_hf": -4.8411,
+          "e_sink": 10.6588,
+          "e_lrt": -0.1742,
+          "e_pi": -0.1418,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": -0.179
+        }
+      },
+      "pocket_feats": {
+        "pkt_burial_ratio": 1.0,
+        "pkt_bfac_mean_8A": 29.09,
+        "n_metals_8A": 0,
+        "na_atom_frac_10A": 0.0,
+        "is_macrocycle": 0,
+        "s1_score_gap_1_2": 0.0,
+        "s1_top3_rmsd_spread": 1.462
+      },
+      "rcsb_quality": {
+        "pdb_id": "8QYR",
+        "ccd_id": "XB2",
+        "pdb_lig_n_atoms_parsed": 20,
+        "pdb_lig_min_occ": 1.0,
+        "pdb_lig_mean_occ": 1.0,
+        "pdb_lig_mean_bfac": 29.58,
+        "pdb_prot_mean_bfac": 38.45,
+        "cryst_waters_within_3_5A": 1,
+        "cryst_waters_within_5_0A": 12,
+        "metals_within_6A": [],
+        "r_work": 0.187,
+        "r_free": 0.227,
+        "lig_chem_name": "Mavacamten",
+        "rcsb_validation_instances": [
+          {
+            "chain": "B",
+            "RSCC": 0.915,
+            "RSR": 0.084,
+            "avg_occ": 1.0
+          }
+        ]
+      }
+    },
+    "8Q0T": {
+      "pdb_id": "8Q0T",
+      "ccd_id": "IJJ",
+      "uniprot_id": "I6X8D2",
+      "stratum": "flexible",
+      "rot_bonds": 9,
+      "heavy_atoms": 30,
+      "smiles": "COc1ccc(CCNC(=O)c2nc(-c3ccc(OC)c(OC)c3)no2)cc1OC",
+      "n_automorphisms_custom": 1,
+      "n_automorphisms_rdkit": 1,
+      "v0_top1_rmsd": 1.6945,
+      "v4s1_raw_rmsd": 11.613,
+      "v91_top1_rmsd": 11.613,
+      "delta_v91_minus_v0": 9.9185,
+      "v0_pb": 1,
+      "v91_pb": 1,
+      "p_solv": 0.18523,
+      "escalated": 1,
+      "v0_top1_detail": {
+        "mode": 1,
+        "score": -10.0,
+        "rmsd_sym": 1.6945,
+        "rmsd_rdkit_substruct": 1.6945,
+        "rmsd_nosym": 1.6945,
+        "centroid_dist_A": 0.943,
+        "hf": null
+      },
+      "v0_best_of_9": {
+        "mode": 1,
+        "score": -10.0,
+        "rmsd_sym": 1.6945,
+        "rmsd_rdkit_substruct": 1.6945,
+        "rmsd_nosym": 1.6945,
+        "centroid_dist_A": 0.943,
+        "hf": null
+      },
+      "v4s1_top1_detail": {
+        "mode": 1,
+        "score": -7.1,
+        "rmsd_sym": 11.613,
+        "rmsd_rdkit_substruct": 11.613,
+        "rmsd_nosym": 11.613,
+        "centroid_dist_A": 1.08,
+        "hf": {
+          "e_hf": -7.1366,
+          "e_sink": 10.2418,
+          "e_lrt": -0.2553,
+          "e_pi": -0.6452,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": -0.168
+        }
+      },
+      "v4s1_best_of_9": {
+        "mode": 2,
+        "score": -7.1,
+        "rmsd_sym": 1.7472,
+        "rmsd_rdkit_substruct": 1.7472,
+        "rmsd_nosym": 1.7472,
+        "centroid_dist_A": 1.514,
+        "hf": {
+          "e_hf": -7.1196,
+          "e_sink": 10.3108,
+          "e_lrt": -0.3195,
+          "e_pi": -2.1602,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": -0.0881
+        }
+      },
+      "pocket_feats": {
+        "pkt_burial_ratio": 1.0,
+        "pkt_bfac_mean_8A": 20.64,
+        "n_metals_8A": 0,
+        "na_atom_frac_10A": 0.0,
+        "is_macrocycle": 0,
+        "s1_score_gap_1_2": 0.0,
+        "s1_top3_rmsd_spread": 11.707
+      },
+      "rcsb_quality": {
+        "pdb_id": "8Q0T",
+        "ccd_id": "IJJ",
+        "pdb_lig_n_atoms_parsed": 60,
+        "pdb_lig_min_occ": 1.0,
+        "pdb_lig_mean_occ": 1.0,
+        "pdb_lig_mean_bfac": 26.82,
+        "pdb_prot_mean_bfac": 32.03,
+        "cryst_waters_within_3_5A": 6,
+        "cryst_waters_within_5_0A": 24,
+        "metals_within_6A": [],
+        "r_work": 0.18611,
+        "r_free": 0.2242,
+        "lig_chem_name": "3-(3,4-dimethoxyphenyl)-~{N}-[2-(3,4-dimethoxyphenyl)ethyl]-1,2,4-oxadiazole-5-carboxamide",
+        "rcsb_validation_instances": [
+          {
+            "chain": "B",
+            "RSCC": 0.955,
+            "RSR": 0.067,
+            "avg_occ": 1.0
+          },
+          {
+            "chain": "A",
+            "RSCC": 0.953,
+            "RSR": 0.064,
+            "avg_occ": 1.0
+          }
+        ]
+      }
+    },
+    "8T68": {
+      "pdb_id": "8T68",
+      "ccd_id": "ZKI",
+      "uniprot_id": "Q4FZB7",
+      "stratum": "rigid",
+      "rot_bonds": 3,
+      "heavy_atoms": 24,
+      "smiles": "Clc1cc2c(N[C@@H]3CCOC3)nnc(-c3ccncc3)c2cc1Cl",
+      "n_automorphisms_custom": 2,
+      "n_automorphisms_rdkit": 2,
+      "v0_top1_rmsd": 1.007,
+      "v4s1_raw_rmsd": 6.4749,
+      "v91_top1_rmsd": 6.4749,
+      "delta_v91_minus_v0": 5.4679,
+      "v0_pb": 1,
+      "v91_pb": 1,
+      "p_solv": 0.60126,
+      "escalated": 0,
+      "v0_top1_detail": {
+        "mode": 1,
+        "score": -10.4,
+        "rmsd_sym": 1.007,
+        "rmsd_rdkit_substruct": 1.007,
+        "rmsd_nosym": 1.007,
+        "centroid_dist_A": 0.513,
+        "hf": null
+      },
+      "v0_best_of_9": {
+        "mode": 1,
+        "score": -10.4,
+        "rmsd_sym": 1.007,
+        "rmsd_rdkit_substruct": 1.007,
+        "rmsd_nosym": 1.007,
+        "centroid_dist_A": 0.513,
+        "hf": null
+      },
+      "v4s1_top1_detail": {
+        "mode": 1,
+        "score": -7.4,
+        "rmsd_sym": 6.4749,
+        "rmsd_rdkit_substruct": 6.4749,
+        "rmsd_nosym": 6.4749,
+        "centroid_dist_A": 0.726,
+        "hf": {
+          "e_hf": -7.3574,
+          "e_sink": 10.454,
+          "e_lrt": -2.0124,
+          "e_pi": -3.1686,
+          "e_hal": -0.0584,
+          "e_sb": 0.0,
+          "e_whb": -0.2974
+        }
+      },
+      "v4s1_best_of_9": {
+        "mode": 2,
+        "score": -7.3,
+        "rmsd_sym": 0.8273,
+        "rmsd_rdkit_substruct": 0.8273,
+        "rmsd_nosym": 1.2598,
+        "centroid_dist_A": 0.288,
+        "hf": {
+          "e_hf": -7.3396,
+          "e_sink": 10.7824,
+          "e_lrt": -1.8436,
+          "e_pi": -3.3058,
+          "e_hal": -0.0945,
+          "e_sb": 0.0,
+          "e_whb": 0.0
+        }
+      },
+      "pocket_feats": {
+        "pkt_burial_ratio": 0.923,
+        "pkt_bfac_mean_8A": 24.37,
+        "n_metals_8A": 0,
+        "na_atom_frac_10A": 0.0,
+        "is_macrocycle": 0,
+        "s1_score_gap_1_2": 0.1,
+        "s1_top3_rmsd_spread": 3.894
+      },
+      "rcsb_quality": {
+        "pdb_id": "8T68",
+        "ccd_id": "ZKI",
+        "pdb_lig_n_atoms_parsed": 24,
+        "pdb_lig_min_occ": 1.0,
+        "pdb_lig_mean_occ": 1.0,
+        "pdb_lig_mean_bfac": 24.24,
+        "pdb_prot_mean_bfac": 31.71,
+        "cryst_waters_within_3_5A": 2,
+        "cryst_waters_within_5_0A": 5,
+        "metals_within_6A": [],
+        "r_work": 0.22578,
+        "r_free": 0.26393,
+        "lig_chem_name": "6,7-dichloro-N-[(3R)-oxolan-3-yl]-4-(pyridin-4-yl)phthalazin-1-amine",
+        "rcsb_validation_instances": [
+          {
+            "chain": "A",
+            "RSCC": 0.973,
+            "RSR": 0.061,
+            "avg_occ": 1.0
+          }
+        ]
+      }
+    },
+    "27JO": {
+      "pdb_id": "27JO",
+      "ccd_id": "MK1",
+      "uniprot_id": "Q53RT3",
+      "stratum": "flexible",
+      "rot_bonds": 11,
+      "heavy_atoms": 45,
+      "smiles": "CC(C)(C)NC(=O)[C@@H]1CN(Cc2cccnc2)CCN1C[C@@H](O)C[C@@H](Cc1ccccc1)C(=O)N[C@H]1c2ccccc2C[C@H]1O",
+      "n_automorphisms_custom": 12,
+      "n_automorphisms_rdkit": 12,
+      "v0_top1_rmsd": 4.1988,
+      "v4s1_raw_rmsd": 6.9226,
+      "v91_top1_rmsd": 6.9226,
+      "delta_v91_minus_v0": 2.7238,
+      "v0_pb": 1,
+      "v91_pb": 1,
+      "p_solv": 0.05092,
+      "escalated": 1,
+      "v0_top1_detail": {
+        "mode": 1,
+        "score": -7.5,
+        "rmsd_sym": 4.1988,
+        "rmsd_rdkit_substruct": 4.1988,
+        "rmsd_nosym": 4.2824,
+        "centroid_dist_A": 1.143,
+        "hf": null
+      },
+      "v0_best_of_9": {
+        "mode": 4,
+        "score": -7.1,
+        "rmsd_sym": 3.5977,
+        "rmsd_rdkit_substruct": 3.5977,
+        "rmsd_nosym": 3.6363,
+        "centroid_dist_A": 0.551,
+        "hf": null
+      },
+      "v4s1_top1_detail": {
+        "mode": 1,
+        "score": -3.9,
+        "rmsd_sym": 6.9226,
+        "rmsd_rdkit_substruct": 6.9226,
+        "rmsd_nosym": 6.955,
+        "centroid_dist_A": 2.519,
+        "hf": {
+          "e_hf": -3.9419,
+          "e_sink": 9.0702,
+          "e_lrt": -0.3059,
+          "e_pi": -0.1066,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": -0.2104
+        }
+      },
+      "v4s1_best_of_9": {
+        "mode": 5,
+        "score": -3.8,
+        "rmsd_sym": 4.0845,
+        "rmsd_rdkit_substruct": 4.0845,
+        "rmsd_nosym": 4.1021,
+        "centroid_dist_A": 1.155,
+        "hf": {
+          "e_hf": -3.7759,
+          "e_sink": 9.5763,
+          "e_lrt": -0.0925,
+          "e_pi": -0.3228,
+          "e_hal": 0.0,
+          "e_sb": 0.0,
+          "e_whb": -1.1207
+        }
+      },
+      "pocket_feats": {
+        "pkt_burial_ratio": 0.769,
+        "pkt_bfac_mean_8A": 35.36,
+        "n_metals_8A": 0,
+        "na_atom_frac_10A": 0.0,
+        "is_macrocycle": 0,
+        "s1_score_gap_1_2": 0.0,
+        "s1_top3_rmsd_spread": 3.22
+      },
+      "rcsb_quality": {
+        "pdb_id": "27JO",
+        "ccd_id": "MK1",
+        "pdb_lig_n_atoms_parsed": 45,
+        "pdb_lig_min_occ": 1.0,
+        "pdb_lig_mean_occ": 1.0,
+        "pdb_lig_mean_bfac": 39.77,
+        "pdb_prot_mean_bfac": 46.0,
+        "cryst_waters_within_3_5A": 4,
+        "cryst_waters_within_5_0A": 8,
+        "metals_within_6A": [],
+        "r_work": 0.1968,
+        "r_free": 0.2276,
+        "lig_chem_name": "N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY\nBUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",
+        "rcsb_validation_instances": [
+          {
+            "chain": "A",
+            "RSCC": 0.944,
+            "RSR": 0.091,
+            "avg_occ": 1.0
+          }
+        ]
+      }
+    }
+  }
+}

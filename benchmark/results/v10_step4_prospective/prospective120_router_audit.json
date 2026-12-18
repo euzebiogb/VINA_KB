@@ -1,0 +1,33 @@
+{
+  "n_total": 120,
+  "hashes_verified_unchanged": {
+    "rescorer": "87632e9f806670c311e9ffb87c47cff2ca03b7001a60abef0503fafe7bc8c4fe",
+    "router_json": "39e0716f99801ff4400d3684f9e86ea30b508810c5515b810f864104682af08a",
+    "v22_weights": "f6b650fa599d74dceac80019f667e6e203f8bf3da68be7c8ef8614a7d49471b1"
+  },
+  "max_json_vs_joblib_diff": 5.551115123125783e-17,
+  "v4s1_raw_top1_pct": 43.33,
+  "vinardo_raw_top1_pct": 35.83,
+  "vinardo_soft_raw_top1_pct": 30.83,
+  "oracle_15pose_pool_top1_pct": 60.0,
+  "router_6f_prospective_auroc": 0.7653,
+  "router_6f_prospective_auroc_ci95": [
+    0.6738,
+    0.8458
+  ],
+  "tau_esc_locked": 0.555,
+  "n_non_escalated": 41,
+  "pct_non_escalated": 34.2,
+  "non_esc_v4s1_raw_top1_pct": 73.2,
+  "non_esc_v91_top1_pct": 73.2,
+  "non_esc_v10_always_top1_pct": 73.2,
+  "n_escalated": 79,
+  "pct_escalated": 65.8,
+  "esc_v91_top1_pct": 27.8,
+  "esc_v10_always_top1_pct": 27.8,
+  "chosen_engine_counts": {
+    "vinardo": 80,
+    "v4_s1": 29,
+    "vinardo_soft": 11
+  }
+}

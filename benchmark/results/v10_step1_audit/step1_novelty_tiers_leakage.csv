@@ -1,0 +1,12 @@
+cohort,novelty_tier,n,pct_of_cohort,v0_top1_pct,v4_s1_top1_pct,delta_pp
+Bank2_40,Tier1_HardNovel (Seq<30% & Tan<0.35),29,72.5,10.3,13.8,3.4
+Bank2_40,Tier2_OneNovel (Seq<30% OR Tan<0.35),11,27.5,36.4,27.3,-9.1
+Bank2_40,ALL,40,100.0,17.5,17.5,0.0
+Bank4_50,Tier1_HardNovel (Seq<30% & Tan<0.35),24,48.0,45.8,45.8,0.0
+Bank4_50,Tier2_OneNovel (Seq<30% OR Tan<0.35),23,46.0,47.8,47.8,0.0
+Bank4_50,Tier3_Similar (Seq>=30% & Tan>=0.35),3,6.0,66.7,33.3,-33.3
+Bank4_50,ALL,50,100.0,48.0,46.0,-2.0
+PoseBusters_227,Tier1_HardNovel (Seq<30% & Tan<0.35),110,48.5,78.2,81.8,3.6
+PoseBusters_227,Tier2_OneNovel (Seq<30% OR Tan<0.35),108,47.6,71.3,72.2,0.9
+PoseBusters_227,Tier3_Similar (Seq>=30% & Tan>=0.35),9,4.0,44.4,88.9,44.4
+PoseBusters_227,ALL,227,100.0,73.6,77.5,4.0
